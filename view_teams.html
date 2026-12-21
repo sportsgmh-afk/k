@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Score Sheet Overall</title>
+<title>Overall Score Sheet & Team Ranking - LiSpo</title>
 <style>
-@page{size:A4 landscape;margin:5mm}
+@page{size:A4 landscape;margin:4mm}
 body{font-family:sans-serif;margin:0;background:#fff8f1;color:#222}
 .top-header{background:linear-gradient(135deg,#d84315,#ef6c00);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .top-header h2{margin:0;font-size:19px}
@@ -13,7 +13,7 @@ body{font-family:sans-serif;margin:0;background:#fff8f1;color:#222}
 .nav-tabs{background:#bf360c;padding:7px 15px;display:flex;gap:8px;flex-wrap:wrap}
 .nav-btn{background:rgba(255,255,255,0.15);color:#fff;text-decoration:none;padding:7px 13px;border-radius:4px;font-weight:bold;font-size:12.5px}
 .nav-btn.active{background:#fff;color:#bf360c}
-.container{max-width:1400px;margin:14px auto;padding:0 10px}
+.container{max-width:1420px;margin:14px auto;padding:0 10px}
 .card{background:#fff;padding:14px;border-radius:8px;box-shadow:0 2px 10px rgba(216,67,21,0.1);border:1.5px solid #e65100}
 .action-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .btn-saffron{background:#e65100;color:#fff;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;font-weight:bold;font-size:12.5px}
@@ -23,21 +23,25 @@ body{font-family:sans-serif;margin:0;background:#fff8f1;color:#222}
 .sheet-header h3{margin:0;font-size:17px;color:#bf360c;text-transform:uppercase}
 .sheet-header p{margin:2px 0 0;font-size:12.5px;font-weight:bold;color:#333}
 .table-wrap{overflow-x:auto}
-table.score-table{width:100%;border-collapse:collapse;min-width:1280px}
+table.score-table{width:100%;border-collapse:collapse;min-width:1180px}
 table.score-table th,table.score-table td{border:1px solid #000;padding:2px;font-size:10px;text-align:center;vertical-align:middle}
 table.score-table th{background:#ffe0b2;color:#000;font-weight:bold}
 .grp-hd{background:#ef6c00!important;color:#fff!important;font-size:11px!important}
 .gen-hd{background:#fff3e0!important;font-size:10px!important}
 .ev-vert{writing-mode:vertical-rl;transform:rotate(180deg);height:78px;white-space:nowrap;font-size:9px;padding:3px 1px;margin:auto}
 .sum-hd{background:#e8f5e9!important;color:#1b5e20!important}
-.team-col{text-align:left!important;padding-left:6px!important;font-weight:bold;min-width:135px;background:#fafafa}
-.pt-cell{font-weight:bold;font-size:10.5px;height:26px}
+
+/* ক্যামেরার ছবির মতো সরু প্রস্থ ও লম্বা উচ্চতায় উপর-নিচ দলের নাম */
+.team-col{width:30px!important;min-width:30px!important;max-width:30px!important;padding:3px 1px!important;text-align:center!important;background:#fafafa;vertical-align:middle!important}
+.team-rot{writing-mode:vertical-rl;transform:rotate(180deg);height:115px;max-height:115px;white-space:normal;word-break:break-word;font-size:9.5px;font-weight:bold;margin:auto;display:flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}
+.pt-cell{font-weight:bold;font-size:11px;height:115px}
+
 .tot-ath{background:#e3f2fd;font-weight:bold;color:#0d47a1}
 .tot-yg{background:#f3e5f5;font-weight:bold;color:#4a148c}
 .tot-rel{background:#fff3e0;font-weight:bold;color:#e65100}
 .tot-grand{background:#e8f5e9;font-weight:900;color:#1b5e20;font-size:11.5px!important}
 .rk-badge{font-weight:900;color:#b71c1c}
-.sig-row{display:none;justify-content:space-between;margin-top:32px;padding:0 20px;font-weight:bold;font-size:12.5px}
+.sig-row{display:none;justify-content:space-between;margin-top:28px;padding:0 20px;font-weight:bold;font-size:12px}
 
 @media print{
   .no-print{display:none!important}
@@ -46,11 +50,10 @@ table.score-table th{background:#ffe0b2;color:#000;font-weight:bold}
   .card{box-shadow:none;border:none;padding:0}
   table.score-table{min-width:100%;table-layout:fixed}
   table.score-table th,table.score-table td{font-size:7.5px;padding:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ev-vert{height:60px;font-size:7px}
-  .team-col{width:34px!important;min-width:34px!important;max-width:34px!important;padding:4px 2px!important;text-align:center!important;background:#fafafa;vertical-align:middle!important}
-.team-rot{writing-mode:vertical-rl;transform:rotate(180deg);height:130px;white-space:nowrap;font-size:10px;font-weight:bold;margin:auto;display:flex;align-items:center;justify-content:center;line-height:1.15}
-
-
+  .ev-vert{height:58px;font-size:7px}
+  .team-col{width:22px!important;min-width:22px!important;max-width:22px!important;padding:2px 0!important}
+  .team-rot{height:95px;max-height:95px;font-size:8px;line-height:1.05}
+  .pt-cell{height:95px;font-size:8.5px}
   .sig-row{display:flex!important}
 }
 </style>
@@ -59,7 +62,7 @@ table.score-table th{background:#ffe0b2;color:#000;font-weight:bold}
 
 <div class="top-header no-print">
   <div>
-    <h2 id="sportTitle">Score Sheet(Overall)</h2>
+    <h2 id="sportTitle">Overall Score Sheet</h2>
     <p id="sportSub">Loading...</p>
   </div>
   <a href="admin.html" style="background:#fff;color:#bf360c;text-decoration:none;padding:7px 13px;border-radius:4px;font-weight:bold;font-size:12.5px;">⬅️ Dashboard</a>
@@ -165,17 +168,17 @@ function buildTableHeader() {
   const thead = document.getElementById('scoreThead');
   thead.innerHTML = `
     <tr>
-      <th rowspan="3" style="width:28px;">SL</th>
-      <th rowspan="3" class="team-col"><div class="team-rot">TEAM / CIRCLE</div></th>
+      <th rowspan="3" style="width:20px;">SL</th>
+      <th rowspan="3" class="team-col"><div class="team-rot" style="height:78px;">SUB-DIVISION</div></th>
       <th colspan="8" class="grp-hd">GROUP - A</th>
       <th colspan="12" class="grp-hd">GROUP - B</th>
       <th colspan="12" class="grp-hd">GROUP - C</th>
       <th colspan="2" class="grp-hd">RELAY</th>
-      <th rowspan="3" class="sum-hd" style="width:42px;"><div class="ev-vert">Athletics Total</div></th>
-      <th rowspan="3" class="sum-hd" style="width:42px;"><div class="ev-vert">Yoga &amp; Gym Total</div></th>
-      <th rowspan="3" class="sum-hd" style="width:38px;"><div class="ev-vert">Relay Total</div></th>
-      <th rowspan="3" class="sum-hd" style="width:44px;"><div class="ev-vert">GRAND TOTAL</div></th>
-      <th rowspan="3" class="sum-hd" style="width:42px;">RANK</th>
+      <th rowspan="3" class="sum-hd" style="width:32px;"><div class="ev-vert">Athletics Total</div></th>
+      <th rowspan="3" class="sum-hd" style="width:32px;"><div class="ev-vert">Yoga &amp; Gym Total</div></th>
+      <th rowspan="3" class="sum-hd" style="width:28px;"><div class="ev-vert">Relay Total</div></th>
+      <th rowspan="3" class="sum-hd" style="width:34px;"><div class="ev-vert">GRAND TOTAL</div></th>
+      <th rowspan="3" class="sum-hd" style="width:32px;">RANK</th>
     </tr>
     <tr>
       <th colspan="4" class="gen-hd">BOYS</th>
@@ -279,8 +282,7 @@ async function loadScoreSheet() {
       tbody.innerHTML += `
         <tr style="${rowBg}">
           <td><strong>${idx + 1}</strong></td>
-                    <td class="team-col"><div class="team-rot">${row.team}</div></td>
-
+          <td class="team-col"><div class="team-rot">${row.team}</div></td>
           ${cellsHtml}
           <td class="tot-ath">${row.athTotal}</td>
           <td class="tot-yg">${row.ygTotal}</td>
@@ -299,7 +301,7 @@ document.getElementById('dlPdfBtn').onclick = () => window.print();
 
 document.getElementById('dlExcelBtn').onclick = function() {
   if (latestTeamRows.length === 0) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই!");
-  const headers = ["SL", "Team Name", ...scoreColumns.map(c => c.sec + " - " + c.label), "Athletics Total", "Yoga & Gym Total", "Relay Total", "Grand Total", "Rank"];
+  const headers = ["SL", "Sub-Division / Team", ...scoreColumns.map(c => c.sec + " - " + c.label), "Athletics Total", "Yoga & Gym Total", "Relay Total", "Grand Total", "Rank"];
   let csv = "\uFEFF" + headers.map(h => `"${h}"`).join(",") + "\n";
 
   let rk = 0;
