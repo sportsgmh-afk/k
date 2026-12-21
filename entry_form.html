@@ -62,7 +62,7 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
     </div>
 
     <div style="background:#fff3e0;border:1.5px dashed #e65100;padding:9px 14px;border-radius:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-      <div style="font-size:13px;font-weight:bold;color:#bf360c;">⚡ BULK Upload (Excel / CSV দিয়ে একসাথে ডেটা জমা দিন):</div>
+      <div style="font-size:13px;font-weight:bold;color:#bf360c;">⚡ BULK Upload (Excel / CSV দিয়ে আগে ফর্মের ঘরে ডেটা বসান):</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" id="dlBulkCsvBtn" class="btn-dark" style="font-size:12px;">📥 Download Sample CSV</button>
         <input type="file" id="bulkCsvInput" accept=".csv" style="display:none;">
@@ -78,17 +78,17 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
       <table class="web-table">
         <thead>
           <tr>
-            <th style="width:6.5%;">Group</th>
-            <th style="width:9%;">Events</th>
-            <th style="width:13.5%;">Name of the Student</th>
-            <th style="width:12.5%;">Father's Name</th>
-            <th style="width:14%;">Name of the School</th>
-            <th style="width:5.5%;">Class</th>
-            <th style="width:10%;">Name of the Circle</th>
-            <th style="width:8.5%;">Contact No</th>
-            <th style="width:8.5%;">Date of Birth</th>
-            <th style="width:4.5%;">Shoe Size</th>
-            <th style="width:5.5%;">Student Id</th>
+            <th style="width:6%;">Group</th>
+            <th style="width:8.5%;">Events</th>
+            <th style="width:13%;">Name of the Student</th>
+            <th style="width:12%;">Father's Name</th>
+            <th style="width:19%;">Name of the School</th>
+            <th style="width:4.5%;">Class</th>
+            <th style="width:9.5%;">Name of the Circle</th>
+            <th style="width:8%;">Contact No</th>
+            <th style="width:8%;">Date of Birth</th>
+            <th style="width:4%;">Shoe Size</th>
+            <th style="width:5%;">Student Id</th>
             <th style="width:4.5%;">Picture</th>
           </tr>
         </thead>
@@ -112,7 +112,7 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
 </div>
 
 <script>
-const DB_URL = "https://lispo8609-default-rtdb.firebaseio.com";
+const DB_URL = "https://firebaseio.com";
 const sportsId = new URLSearchParams(window.location.search).get('sportsId');
 
 const groupsData = [
@@ -297,47 +297,79 @@ document.getElementById('dlBulkCsvBtn').onclick = function() {
 };
 
 document.getElementById('upBulkCsvBtn').onclick = function() {
-  if (!sportsId) return alert("❌ ভুল লিংক! Sports ID পাওয়া যায়নি।");
   document.getElementById('bulkCsvInput').value = '';
   document.getElementById('bulkCsvInput').click();
 };
 
+// Bulk CSV ফাইল থেকে কলাম টাইটেল ম্যাচ করে সরাসরি ওয়েব ফর্মের ঘরে ডেটা বসানো
 document.getElementById('bulkCsvInput').onchange = function() {
   const file = this.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = async function(e) {
+  reader.onload = function(e) {
     const lines = e.target.result.split(/\r?\n/).filter(function(l) { return l.trim() !== ''; });
     if (lines.length < 2) return alert("❌ CSV ফাইলটি খালি!");
-    const btn = document.getElementById('upBulkCsvBtn');
-    btn.innerText = "Uploading...";
-    btn.disabled = true;
-    const bulkRef = String(Math.floor(1000 + Math.random() * 9000));
-    let count = 0;
-    try {
-      for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(function(v) { return v.replace(/^"|"$/g, '').trim(); });
-        const subDiv = (cols[0] || '').toUpperCase();
-        const stName = (cols[5] || '').toUpperCase();
-        if (!subDiv || !stName) continue;
-        const payload = {
-          refId: bulkRef, school: subDiv, hmName: (cols[1] || '').toUpperCase(), hmPhone: cols[2] || '',
-          section: cols[3] || '', eventName: cols[4] || '', name: stName, fatherName: (cols[6] || '').toUpperCase(),
-          originalSchool: (cols[7] || '').toUpperCase(), studentClass: (cols[8] || '').toUpperCase(),
-          circleName: (cols[9] || '').toUpperCase(), contactPhone: cols[10] || '', dob: cols[11] || '',
-          shoeSize: (cols[12] || '').toUpperCase(), studentId: cols[13] || '', photo: ''
-        };
-        const res = await fetch(DB_URL + "/entries/" + sportsId + ".json", { method: 'POST', body: JSON.stringify(payload) });
-        if (!res.ok) throw new Error("টুর্নামেন্ট LOCK করা থাকতে পারে!");
-        count++;
+
+    const headers = lines[0].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(function(h) {
+      return h.replace(/^\uFEFF|^"|"$/g, '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    });
+
+    const getColIdx = function(keywords) {
+      return headers.findIndex(function(h) { return keywords.some(function(k) { return h.includes(k); }); });
+    };
+
+    const idxSub = getColIdx(['subdivision', 'team']);
+    const idxCoord = getColIdx(['coordinatorname', 'coordname', 'hmname']);
+    const idxPhone = getColIdx(['coordinatormobile', 'coordmobile', 'hmphone']);
+    const idxGrp = getColIdx(['group', 'section']);
+    const idxEv = getColIdx(['event']);
+    const idxName = getColIdx(['nameofthestudent', 'studentname', 'name']);
+    const idxFather = getColIdx(['father']);
+    const idxSchool = getColIdx(['school']);
+    const idxClass = getColIdx(['class']);
+    const idxCircle = getColIdx(['nameofthecircle', 'circle']);
+    const idxContact = getColIdx(['contact']);
+    const idxDob = getColIdx(['dob', 'birth']);
+    const idxShoe = getColIdx(['shoe']);
+    const idxId = getColIdx(['studentid', 'bsp']);
+
+    const webRows = Array.from(document.querySelectorAll('#entryTableBody tr'));
+    let filledCount = 0;
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(function(v) { return v.replace(/^"|"$/g, '').trim(); });
+      if (i === 1) {
+        if (idxSub !== -1 && cols[idxSub]) document.getElementById('circleTeamInput').value = cols[idxSub].toUpperCase();
+        if (idxCoord !== -1 && cols[idxCoord]) document.getElementById('coordNameInput').value = cols[idxCoord].toUpperCase();
+        if (idxPhone !== -1 && cols[idxPhone]) document.getElementById('coordPhoneInput').value = cols[idxPhone];
       }
-      alert("✅ দারুণ! BULK Upload সম্পন্ন হয়েছে!\n\n🔑 আপনার 4-Digit Reference Number: " + bulkRef);
-    } catch (err) {
-      alert("❌ Upload Error: " + err.message);
-    } finally {
-      btn.innerText = "📤 Upload Bulk CSV";
-      btn.disabled = false;
+
+      const grpVal = idxGrp !== -1 ? (cols[idxGrp] || '').toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+      const evVal = idxEv !== -1 ? (cols[idxEv] || '').toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+      const stVal = idxName !== -1 ? (cols[idxName] || '').toUpperCase() : '';
+      if (!grpVal || !evVal || !stVal) continue;
+
+      const trMatch = webRows.find(function(r) {
+        const rGrp = r.dataset.group.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const rEv = r.dataset.event.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return rGrp === grpVal && rEv === evVal;
+      });
+
+      if (trMatch) {
+        trMatch.querySelector('.in-name').value = stVal;
+        if (idxFather !== -1) trMatch.querySelector('.in-father').value = (cols[idxFather] || '').toUpperCase();
+        if (idxSchool !== -1) trMatch.querySelector('.in-school').value = (cols[idxSchool] || '').toUpperCase();
+        if (idxClass !== -1) trMatch.querySelector('.in-class').value = (cols[idxClass] || '').toUpperCase();
+        if (idxCircle !== -1) trMatch.querySelector('.in-circle').value = (cols[idxCircle] || '').toUpperCase();
+        if (idxContact !== -1) trMatch.querySelector('.in-contact').value = cols[idxContact] || '';
+        if (idxDob !== -1 && cols[idxDob]) trMatch.querySelector('.in-dob').value = cols[idxDob];
+        if (idxShoe !== -1) trMatch.querySelector('.in-shoe').value = (cols[idxShoe] || '').toUpperCase();
+        if (idxId !== -1) trMatch.querySelector('.in-bsp').value = cols[idxId] || '';
+        filledCount++;
+      }
     }
+
+    alert("✅ CSV থেকে মোট " + filledCount + " জন প্রতিযোগীর তথ্য ফর্মের ঘরে বসানো হয়েছে!\n\nতথ্যগুলো যাচাই করে নিচের 'Submit Online Form' বাটনে ক্লিক করলে তবেই ডাটাবেসে সেভ হবে।");
   };
   reader.readAsText(file);
 };
@@ -370,11 +402,7 @@ document.getElementById('submitFormBtn').addEventListener('click', async functio
       if (dupEntry) {
         this.innerText = "✅ Submit Online Form";
         this.disabled = false;
-        alert(
-          "⚠️ ডুপ্লিকেট এন্ট্রি বন্ধ করা হয়েছে!\n\n" +
-          "এই Sub-Division (" + subDivVal + ") অথবা Mobile Number (" + coordPhone + ") দিয়ে আগেই ফর্ম জমা দেওয়া হয়েছে।\n\n" +
-          "নতুন করে ফর্ম না ভরে উপরে থাকা 4-Digit Reference Number বক্সে আপনার কোডটি লিখে 'Load Data' বাটনে ক্লিক করে এডিট করুন।"
-        );
+        alert("⚠️ ডুপ্লিকেট এন্ট্রি বন্ধ করা হয়েছে!\n\nএই Sub-Division (" + subDivVal + ") অথবা Mobile Number (" + coordPhone + ") দিয়ে আগেই ফর্ম জমা দেওয়া হয়েছে।\n\nনতুন করে ফর্ম না ভরে উপরে থাকা 4-Digit Reference Number বক্সে আপনার কোডটি লিখে 'Load Data' বাটনে ক্লিক করে এডিট করুন।");
         return;
       }
     } catch (e) {}
@@ -447,6 +475,7 @@ function formatDobPrint(d) {
   return p.length === 3 ? (p[2] + '/' + p[1] + '/' + p[0]) : d;
 }
 
+// শুধুমাত্র PDF ফর্মে ডানদিকের Shoe কলামটি ২ ভাগ (Class ও Shoe) করা হয়েছে
 function generateSixA4Pages(isBlankMode) {
   try {
     const rawSubDiv = document.getElementById('circleTeamInput').value.trim().toUpperCase();
@@ -470,17 +499,25 @@ function generateSixA4Pages(isBlankMode) {
         const picSlotHtml = photoData ? '<div class="passport-slot"><img src="' + photoData + '"></div>' : '<div class="passport-slot">Paste Passport<br>Size Photo</div>';
 
         rowsHtml +=
-          '<tr><td rowspan="5" class="ev-merged">' + ev + '</td><td colspan="2" class="sub-cell"><strong>Name of the Student:</strong> ' + stName + '</td><td rowspan="5" style="text-align:center;font-weight:bold;font-size:10px;">' + shoeVal + '</td><td rowspan="5" class="pic-merged">' + picSlotHtml + '</td></tr>' +
+          '<tr>' +
+            '<td rowspan="5" class="ev-merged">' + ev + '</td>' +
+            '<td colspan="2" class="sub-cell"><strong>Name of the Student:</strong> ' + stName + '</td>' +
+            '<td rowspan="2" style="text-align:center;font-size:9px;line-height:1.15;"><strong>Class</strong><br>' + clsName + '</td>' +
+            '<td rowspan="5" class="pic-merged">' + picSlotHtml + '</td>' +
+          '</tr>' +
           '<tr><td colspan="2" class="sub-cell"><strong>Father\'s Name:</strong> ' + fName + '</td></tr>' +
-          '<tr><td class="sub-cell"><strong>Name of the School:</strong> ' + schName + '</td><td class="sub-cell"><strong>Class:</strong> ' + clsName + '</td></tr>' +
-          '<tr><td class="sub-cell"><strong>Name of the Circle:</strong> ' + cirName + '</td><td class="sub-cell"><strong>Date of Birth:</strong> ' + dobFmt + '</td></tr>' +
-          '<tr><td class="sub-cell"><strong>Contact No:</strong> ' + contact + '</td><td class="sub-cell"><strong>Student Id:</strong> ' + bspId + '</td></tr>';
+          '<tr>' +
+            '<td colspan="2" class="sub-cell"><strong>Name of the School:</strong> ' + schName + '</td>' +
+            '<td rowspan="3" style="text-align:center;font-size:9px;line-height:1.15;"><strong>Shoe</strong><br>' + shoeVal + '</td>' +
+          '</tr>' +
+          '<tr><td colspan="2" class="sub-cell"><strong>Name of the Circle:</strong> ' + cirName + '</td></tr>' +
+          '<tr><td class="sub-cell"><strong>Contact No:</strong> ' + contact + '</td><td class="sub-cell"><strong>DOB:</strong> ' + dobFmt + ' &nbsp;|&nbsp; <strong>ID:</strong> ' + bspId + '</td></tr>';
       });
 
       allPagesHtml +=
         '<div class="a4-group-page"><div><div class="p-header"><div class="p-motto">“শরীরমাদ্যং খলু ধর্মসাধনম্”</div><h2 class="p-title">' + sportHeaderData.title + '</h2><p class="p-meta">Organised By: ' + sportHeaderData.organiser + ' | Venue: ' + sportHeaderData.venue + ' | Date: ' + sportHeaderData.date + (sportsId ? ' | ID: ' + sportsId : '') + '</p></div>' +
         '<div class="p-subbar"><span>Name of the Sub-Division: ' + subDivVal + '</span><span>Group: ' + g.group + '</span></div>' +
-        '<table class="print-table"><thead><tr><th style="width:14%;">Events</th><th colspan="2" style="width:64%;">Competitor Details</th><th style="width:5%;">Shoe</th><th style="width:17%;">Passport Picture</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+        '<table class="print-table"><thead><tr><th style="width:14%;">Events</th><th colspan="2" style="width:62.5%;">Competitor Details</th><th style="width:6.5%;">Class / Shoe</th><th style="width:17%;">Passport Picture</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
         '<div class="p-footer"><div><div>Coordinator Name: ' + coordName + '</div><div style="margin-top:4px;">Mobile Number: ' + coordPhone + '</div></div><div class="p-sig">Signature of Coordinator with Seal</div></div></div>';
     });
 
