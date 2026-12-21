@@ -314,34 +314,69 @@ document.getElementById('bulkCsvInput').onchange = function() {
       return h.replace(/^\uFEFF|^"|"$/g, '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
     });
 
-    const getColIdx = function(keywords) {
-      return headers.findIndex(function(h) { return keywords.some(function(k) { return h.includes(k); }); });
+    // একদম নিখুঁত কলাম ম্যাচিং (Sub_Division_Name যেন Name_of_the_Student এর সাথে না মেশে)
+    const findCol = function(exactList, fallbackList) {
+      let idx = headers.findIndex(function(h) { return exactList.includes(h); });
+      if (idx === -1 && fallbackList) {
+        idx = headers.findIndex(function(h) { return fallbackList.some(function(k) { return h.includes(k); }); });
+      }
+      return idx;
     };
 
-    const idxSub = getColIdx(['subdivision', 'team']);
-    const idxCoord = getColIdx(['coordinatorname', 'coordname', 'hmname']);
-    const idxPhone = getColIdx(['coordinatormobile', 'coordmobile', 'hmphone']);
-    const idxGrp = getColIdx(['group', 'section']);
-    const idxEv = getColIdx(['event']);
-    const idxName = getColIdx(['nameofthestudent', 'studentname', 'name']);
-    const idxFather = getColIdx(['father']);
-    const idxSchool = getColIdx(['school']);
-    const idxClass = getColIdx(['class']);
-    const idxCircle = getColIdx(['nameofthecircle', 'circle']);
-    const idxContact = getColIdx(['contact']);
-    const idxDob = getColIdx(['dob', 'birth']);
-    const idxShoe = getColIdx(['shoe']);
-    const idxId = getColIdx(['studentid', 'bsp']);
+    const idxSub = findCol(['subdivisionname', 'subdivision', 'teamname', 'team']);
+    const idxCoord = findCol(['coordinatorname', 'coordname', 'hmname']);
+    const idxPhone = findCol(['coordinatormobile', 'coordmobile', 'hmphone']);
+    const idxGrp = findCol(['group', 'section']);
+    const idxEv = findCol(['events', 'event', 'eventname']);
+    const idxName = findCol(['nameofthestudent', 'studentname', 'competitorname']);
+    const idxFather = findCol(['fathersname', 'fathername'], ['father']);
+    const idxSchool = findCol(['nameoftheschool', 'schoolname', 'school']);
+    const idxClass = findCol(['class', 'studentclass']);
+    const idxCircle = findCol(['nameofthecircle', 'circlename', 'circle']);
+    const idxContact = findCol(['contactno', 'contactphone', 'contact', 'mobile']);
+    const idxDob = findCol(['dateofbirthyyyymmdd', 'dateofbirth', 'dob'], ['birth', 'dob']);
+    const idxShoe = findCol(['shoesize', 'shoe']);
+    const idxId = findCol(['studentid', 'bspid', 'id']);
 
-    const webRows = Array.from(document.querySelectorAll('#entryTableBody tr'));
+    // যেকোনো তারিখের ফরম্যাট (DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD) ঠিক করা
+    const normalizeDate = function(raw) {
+      if (!raw) return '';
+      const clean = raw.trim().split(' ')[0];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+      const parts = clean.split(/[\/\-\.]/);
+      if (parts.length === 3) {
+        if (parts[2].length === 4) {
+          return parts[2] + '-' + parts[1].padStart(2, '0') + '-' + parts[0].padStart(2, '0');
+        }
+        if (parts[0].length === 4) {
+          return parts[0] + '-' + parts[1].padStart(2, '0') + '-' + parts[2].padStart(2, '0');
+        }
+      }
+      return '';
+    };
+
+    // Excel-এর 8.78E+11 ফরম্যাট থেকে আসল সংখ্যা বের করা
+    const normalizeId = function(raw) {
+      if (!raw) return '';
+      const s = raw.trim();
+      if (/e\+/i.test(s) && !isNaN(Number(s))) {
+        return Number(s).toLocaleString('fullwide', { useGrouping: false });
+      }
+      return s;
+    };
+
+    const webRows = Array.from(document.querySelectorAll('#entryTableBody tr, #formBody tr'));
     let filledCount = 0;
 
     for (let i = 1; i < lines.length; i++) {
       const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(function(v) { return v.replace(/^"|"$/g, '').trim(); });
       if (i === 1) {
-        if (idxSub !== -1 && cols[idxSub]) document.getElementById('circleTeamInput').value = cols[idxSub].toUpperCase();
-        if (idxCoord !== -1 && cols[idxCoord]) document.getElementById('coordNameInput').value = cols[idxCoord].toUpperCase();
-        if (idxPhone !== -1 && cols[idxPhone]) document.getElementById('coordPhoneInput').value = cols[idxPhone];
+        const subEl = document.getElementById('circleTeamInput') || document.getElementById('fTeam');
+        const cNmEl = document.getElementById('coordNameInput') || document.getElementById('fCoordName');
+        const cPhEl = document.getElementById('coordPhoneInput') || document.getElementById('fCoordPhone');
+        if (subEl && idxSub !== -1 && cols[idxSub]) subEl.value = cols[idxSub].toUpperCase();
+        if (cNmEl && idxCoord !== -1 && cols[idxCoord]) cNmEl.value = cols[idxCoord].toUpperCase();
+        if (cPhEl && idxPhone !== -1 && cols[idxPhone]) cPhEl.value = cols[idxPhone];
       }
 
       const grpVal = idxGrp !== -1 ? (cols[idxGrp] || '').toLowerCase().replace(/[^a-z0-9]/g, '') : '';
@@ -356,23 +391,28 @@ document.getElementById('bulkCsvInput').onchange = function() {
       });
 
       if (trMatch) {
-        trMatch.querySelector('.in-name').value = stVal;
-        if (idxFather !== -1) trMatch.querySelector('.in-father').value = (cols[idxFather] || '').toUpperCase();
-        if (idxSchool !== -1) trMatch.querySelector('.in-school').value = (cols[idxSchool] || '').toUpperCase();
-        if (idxClass !== -1) trMatch.querySelector('.in-class').value = (cols[idxClass] || '').toUpperCase();
-        if (idxCircle !== -1) trMatch.querySelector('.in-circle').value = (cols[idxCircle] || '').toUpperCase();
-        if (idxContact !== -1) trMatch.querySelector('.in-contact').value = cols[idxContact] || '';
-        if (idxDob !== -1 && cols[idxDob]) trMatch.querySelector('.in-dob').value = cols[idxDob];
-        if (idxShoe !== -1) trMatch.querySelector('.in-shoe').value = (cols[idxShoe] || '').toUpperCase();
-        if (idxId !== -1) trMatch.querySelector('.in-bsp').value = cols[idxId] || '';
+        const setF = function(cls1, cls2, val) {
+          const el = trMatch.querySelector(cls1) || trMatch.querySelector(cls2);
+          if (el) el.value = val;
+        };
+        setF('.in-name', '.n', stVal);
+        if (idxFather !== -1) setF('.in-father', '.f', (cols[idxFather] || '').toUpperCase());
+        if (idxSchool !== -1) setF('.in-school', '.s', (cols[idxSchool] || '').toUpperCase());
+        if (idxClass !== -1) setF('.in-class', '.cl', (cols[idxClass] || '').toUpperCase());
+        if (idxCircle !== -1) setF('.in-circle', '.cr', (cols[idxCircle] || '').toUpperCase());
+        if (idxContact !== -1) setF('.in-contact', '.ct', cols[idxContact] || '');
+        if (idxDob !== -1) setF('.in-dob', '.d', normalizeDate(cols[idxDob]));
+        if (idxShoe !== -1) setF('.in-shoe', '.sh', (cols[idxShoe] || '').toUpperCase());
+        if (idxId !== -1) setF('.in-bsp', '.id', normalizeId(cols[idxId]));
         filledCount++;
       }
     }
 
-    alert("✅ CSV থেকে মোট " + filledCount + " জন প্রতিযোগীর তথ্য ফর্মের ঘরে বসানো হয়েছে!\n\nতথ্যগুলো যাচাই করে নিচের 'Submit Online Form' বাটনে ক্লিক করলে তবেই ডাটাবেসে সেভ হবে।");
+    alert("✅ CSV থেকে মোট " + filledCount + " জন প্রতিযোগীর তথ্য সঠিকভাবে ফর্মের ঘরে বসানো হয়েছে!\n\nতথ্যগুলো যাচাই করে নিচের Submit / Save বাটনে ক্লিক করুন।");
   };
   reader.readAsText(file);
 };
+
 
 document.getElementById('submitFormBtn').addEventListener('click', async function() {
   if (!sportsId) return alert("❌ ভুল লিংক! Sports ID পাওয়া যায়নি।");
