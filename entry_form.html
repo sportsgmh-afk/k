@@ -498,7 +498,7 @@ function generateSixA4Pages(isBlankMode) {
         const photoData = (!isBlankMode && trMatch) ? (trMatch.dataset.photo || '') : '';
         const picSlotHtml = photoData ? '<div class="passport-slot"><img src="' + photoData + '"></div>' : '<div class="passport-slot">Paste Passport<br>Size Photo</div>';
 
-        rowsHtml +=
+              rowsHtml +=
           '<tr>' +
             '<td rowspan="5" class="ev-merged">' + ev + '</td>' +
             '<td colspan="2" class="sub-cell"><strong>Name of the Student:</strong> ' + stName + '</td>' +
@@ -510,8 +510,9 @@ function generateSixA4Pages(isBlankMode) {
             '<td colspan="2" class="sub-cell"><strong>Name of the School:</strong> ' + schName + '</td>' +
             '<td rowspan="3" style="text-align:center;font-size:9px;line-height:1.15;"><strong>Shoe</strong><br>' + shoeVal + '</td>' +
           '</tr>' +
-          '<tr><td colspan="2" class="sub-cell"><strong>Name of the Circle:</strong> ' + cirName + '</td></tr>' +
-          '<tr><td class="sub-cell"><strong>Contact No:</strong> ' + contact + '</td><td class="sub-cell"><strong>DOB:</strong> ' + dobFmt + ' &nbsp;|&nbsp; <strong>ID:</strong> ' + bspId + '</td></tr>';
+          '<tr><td class="sub-cell"><strong>Name of the Circle:</strong> ' + cirName + '</td><td class="sub-cell"><strong>Date of Birth:</strong> ' + dobFmt + '</td></tr>' +
+          '<tr><td class="sub-cell"><strong>Contact No:</strong> ' + contact + '</td><td class="sub-cell"><strong>Student Id:</strong> ' + bspId + '</td></tr>';
+
       });
 
       allPagesHtml +=
