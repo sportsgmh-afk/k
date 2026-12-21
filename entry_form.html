@@ -9,7 +9,7 @@
 body{font-family:sans-serif;margin:0;background:#fff8f1;color:#222}
 .top-bar{background:linear-gradient(135deg,#d84315,#ef6c00);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .top-bar a{color:#fff;text-decoration:none;font-weight:bold;background:rgba(255,255,255,0.2);padding:6px 12px;border-radius:4px;font-size:13px}
-.container{max-width:1260px;margin:16px auto;padding:0 10px}
+.container{max-width:1340px;margin:16px auto;padding:0 10px}
 .form-sheet{background:#fff;border:2px solid #bf360c;padding:16px;border-radius:8px;box-shadow:0 3px 12px rgba(216,67,21,0.12)}
 .official-header{text-align:center;border-bottom:2px solid #bf360c;padding-bottom:8px;margin-bottom:10px}
 .motto{font-size:14.5px;font-weight:bold;color:#bf360c;margin-bottom:3px}
@@ -19,15 +19,15 @@ body{font-family:sans-serif;margin:0;background:#fff8f1;color:#222}
 .team-input-row{margin-bottom:10px;font-weight:bold;font-size:14.5px;color:#bf360c}
 .team-input-row input{width:65%;max-width:500px;border:none;border-bottom:1.8px dotted #bf360c;padding:4px 6px;font-size:14.5px;font-weight:bold;text-transform:uppercase;outline:none;background:transparent}
 .table-wrap{overflow-x:auto}
-table.web-table{width:100%;border-collapse:collapse;min-width:1080px}
-table.web-table th,table.web-table td{border:1.2px solid #000;padding:4px 5px;font-size:12px;vertical-align:middle}
+table.web-table{width:100%;border-collapse:collapse;min-width:1240px}
+table.web-table th,table.web-table td{border:1.2px solid #000;padding:4px 4px;font-size:11.5px;vertical-align:middle}
 table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:center}
-.grp-cell{text-align:center;font-weight:bold;background:#fff3e0;color:#bf360c;width:85px}
-.ev-cell{font-weight:bold;width:115px;background:#fafafa}
-.cell-in{width:100%;border:none;padding:4px;box-sizing:border-box;font-size:12px;text-transform:uppercase;outline:none;background:transparent}
+.grp-cell{text-align:center;font-weight:bold;background:#fff3e0;color:#bf360c;width:75px}
+.ev-cell{font-weight:bold;width:105px;background:#fafafa}
+.cell-in{width:100%;border:none;padding:4px 3px;box-sizing:border-box;font-size:11.5px;text-transform:uppercase;outline:none;background:transparent}
 .cell-in:focus{background:#fff8e1}
-.pic-btn{background:#e65100;color:#fff;border:none;padding:4px 7px;border-radius:3px;cursor:pointer;font-size:11px;font-weight:bold}
-.thumb-preview{width:34px;height:40px;object-fit:cover;border:1px solid #bf360c;border-radius:2px;display:block;margin:2px auto 0}
+.pic-btn{background:#e65100;color:#fff;border:none;padding:4px 6px;border-radius:3px;cursor:pointer;font-size:10.5px;font-weight:bold}
+.thumb-preview{width:32px;height:38px;object-fit:cover;border:1px solid #bf360c;border-radius:2px;display:block;margin:2px auto 0}
 .footer-grid{margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;font-weight:bold;font-size:14px;color:#bf360c}
 .footer-grid input{border:none;border-bottom:1.8px dotted #bf360c;width:230px;padding:3px 5px;font-size:14px;font-weight:bold;text-transform:uppercase;outline:none;background:transparent}
 .action-bar{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -53,7 +53,6 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
       <p id="formSportMeta">Organised By: ... | Venue: ... | Date: ...</p>
     </div>
 
-    <!-- Reference Number Search & Edit Box -->
     <div id="refEditBox" class="ref-box">
       <div style="font-size:13.5px;font-weight:bold;color:#1b5e20;">🔑 আগে ফর্ম জমা দিয়ে থাকলে 4-Digit Reference Number দিয়ে এডিট করুন:</div>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -62,7 +61,6 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
       </div>
     </div>
 
-    <!-- BULK Upload -->
     <div style="background:#fff3e0;border:1.5px dashed #e65100;padding:9px 14px;border-radius:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div style="font-size:13px;font-weight:bold;color:#bf360c;">⚡ BULK Upload (Excel / CSV দিয়ে একসাথে ডেটা জমা দিন):</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -73,23 +71,25 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
     </div>
 
     <div class="team-input-row">
-      Circle / Team Name :- <input type="text" id="circleTeamInput" placeholder="ENTER CIRCLE OR TEAM NAME">
+      Name of the Sub-Division :- <input type="text" id="circleTeamInput" placeholder="ENTER SUB-DIVISION NAME">
     </div>
     <input type="file" id="rowPhotoInput" accept="image/*" style="display:none;">
     <div class="table-wrap">
       <table class="web-table">
         <thead>
           <tr>
-            <th style="width:8%;">Group</th>
-            <th style="width:11%;">Events</th>
-            <th style="width:15%;">Name of the Student</th>
-            <th style="width:14%;">Father's Name</th>
-            <th style="width:16%;">Name of the School</th>
-            <th style="width:10%;">Contact No</th>
-            <th style="width:10%;">Date of Birth</th>
-            <th style="width:5%;">Shoe Size</th>
-            <th style="width:6%;">Student Id</th>
-            <th style="width:5%;">Picture</th>
+            <th style="width:6.5%;">Group</th>
+            <th style="width:9%;">Events</th>
+            <th style="width:13.5%;">Name of the Student</th>
+            <th style="width:12.5%;">Father's Name</th>
+            <th style="width:14%;">Name of the School</th>
+            <th style="width:5.5%;">Class</th>
+            <th style="width:10%;">Name of the Circle</th>
+            <th style="width:8.5%;">Contact No</th>
+            <th style="width:8.5%;">Date of Birth</th>
+            <th style="width:4.5%;">Shoe Size</th>
+            <th style="width:5.5%;">Student Id</th>
+            <th style="width:4.5%;">Picture</th>
           </tr>
         </thead>
         <tbody id="entryTableBody"></tbody>
@@ -148,6 +148,8 @@ function buildFormTable() {
         '<td><input type="text" class="cell-in in-name"></td>' +
         '<td><input type="text" class="cell-in in-father"></td>' +
         '<td><input type="text" class="cell-in in-school"></td>' +
+        '<td><input type="text" class="cell-in in-class" style="text-align:center;"></td>' +
+        '<td><input type="text" class="cell-in in-circle"></td>' +
         '<td><input type="number" class="cell-in in-contact"></td>' +
         '<td><input type="date" class="cell-in in-dob"></td>' +
         '<td><input type="text" class="cell-in in-shoe" style="text-align:center;"></td>' +
@@ -215,7 +217,9 @@ document.getElementById('loadByRefBtn').onclick = async function() {
         tr.dataset.photo = m.photo || '';
         tr.querySelector('.in-name').value = m.name || '';
         tr.querySelector('.in-father').value = m.fatherName || '';
-        tr.querySelector('.in-school').value = m.originalSchool || m.school || '';
+        tr.querySelector('.in-school').value = m.originalSchool || '';
+        tr.querySelector('.in-class').value = m.studentClass || '';
+        tr.querySelector('.in-circle').value = m.circleName || '';
         tr.querySelector('.in-contact').value = m.contactPhone || '';
         tr.querySelector('.in-dob').value = m.dob || '';
         tr.querySelector('.in-shoe').value = m.shoeSize || '';
@@ -258,7 +262,6 @@ document.getElementById('rowPhotoInput').addEventListener('change', function() {
   reader.readAsDataURL(file);
 });
 
-
 async function loadSportsHeader() {
   buildFormTable();
   checkFormEditLock();
@@ -278,10 +281,10 @@ async function loadSportsHeader() {
 }
 
 document.getElementById('dlBulkCsvBtn').onclick = function() {
-  let csv = "\uFEFFCircle_Name,Coordinator_Name,Coordinator_Mobile,Group,Events,Name_of_the_Student,Fathers_Name,Name_of_the_School,Class,Contact_No,Date_of_Birth(YYYY-MM-DD),Shoe_Size,Student_Id\n";
+  let csv = "\uFEFFSub_Division_Name,Coordinator_Name,Coordinator_Mobile,Group,Events,Name_of_the_Student,Fathers_Name,Name_of_the_School,Class,Name_of_the_Circle,Contact_No,Date_of_Birth(YYYY-MM-DD),Shoe_Size,Student_Id\n";
   groupsData.forEach(function(g) {
     g.events.forEach(function(ev) {
-      csv += '"BAMANHAT CIRCLE","SANJAY SAHA","9932966063","' + g.group + '","' + ev + '","","","","","","2016-05-15","",""\n';
+      csv += '"DINHATA SUB-DIVISION","SANJAY SAHA","9932966063","' + g.group + '","' + ev + '","","","","","","","2016-05-15","",""\n';
     });
   });
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -314,15 +317,15 @@ document.getElementById('bulkCsvInput').onchange = function() {
     try {
       for (let i = 1; i < lines.length; i++) {
         const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(function(v) { return v.replace(/^"|"$/g, '').trim(); });
-        const circle = (cols[0] || '').toUpperCase();
+        const subDiv = (cols[0] || '').toUpperCase();
         const stName = (cols[5] || '').toUpperCase();
-        if (!circle || !stName) continue;
+        if (!subDiv || !stName) continue;
         const payload = {
-          refId: bulkRef, school: circle, circleName: circle, hmName: (cols[1] || '').toUpperCase(), hmPhone: cols[2] || '',
+          refId: bulkRef, school: subDiv, hmName: (cols[1] || '').toUpperCase(), hmPhone: cols[2] || '',
           section: cols[3] || '', eventName: cols[4] || '', name: stName, fatherName: (cols[6] || '').toUpperCase(),
-          originalSchool: (cols[7] || circle).toUpperCase(), studentClass: (cols[8] || '').toUpperCase(),
-          contactPhone: cols[9] || '', dob: cols[10] || '', shoeSize: (cols[11] || '').toUpperCase(),
-          studentId: cols[12] || '', photo: ''
+          originalSchool: (cols[7] || '').toUpperCase(), studentClass: (cols[8] || '').toUpperCase(),
+          circleName: (cols[9] || '').toUpperCase(), contactPhone: cols[10] || '', dob: cols[11] || '',
+          shoeSize: (cols[12] || '').toUpperCase(), studentId: cols[13] || '', photo: ''
         };
         const res = await fetch(DB_URL + "/entries/" + sportsId + ".json", { method: 'POST', body: JSON.stringify(payload) });
         if (!res.ok) throw new Error("টুর্নামেন্ট LOCK করা থাকতে পারে!");
@@ -339,18 +342,17 @@ document.getElementById('bulkCsvInput').onchange = function() {
   reader.readAsText(file);
 };
 
-// ৪-ডিজিট Reference Number সহ সাবমিট ও আপডেট
 document.getElementById('submitFormBtn').addEventListener('click', async function() {
   if (!sportsId) return alert("❌ ভুল লিংক! Sports ID পাওয়া যায়নি।");
   if (activeRefId && isFormEditLocked) return alert("🔒 অ্যাডমিন কর্তৃক ফর্ম এডিট LOCK করা হয়েছে!");
 
-  const teamVal = document.getElementById('circleTeamInput').value.trim().toUpperCase();
+  const subDivVal = document.getElementById('circleTeamInput').value.trim().toUpperCase();
   const coordName = document.getElementById('coordNameInput').value.trim().toUpperCase();
   const coordPhone = document.getElementById('coordPhoneInput').value.trim();
 
-  if (!teamVal) return alert("অনুগ্রহ করে Circle / Team Name লিখুন!");
+  if (!subDivVal) return alert("অনুগ্রহ করে Name of the Sub-Division লিখুন!");
   if (!coordName || !coordPhone) return alert("অনুগ্রহ করে Coordinator Name এবং Mobile Number লিখুন!");
-  // একই Circle Name বা Coordinator Mobile Number দিয়ে ডুপ্লিকেট সাবমিশন বন্ধ করা
+
   if (!activeRefId) {
     this.innerText = "Checking duplicate...";
     this.disabled = true;
@@ -360,9 +362,9 @@ document.getElementById('submitFormBtn').addEventListener('click', async functio
       const existingList = Object.values(existingData).filter(Boolean);
 
       const dupEntry = existingList.find(function(item) {
-        const sameCircle = (item.school || '').trim().toUpperCase() === teamVal;
+        const sameSubDiv = (item.school || '').trim().toUpperCase() === subDivVal;
         const samePhone = String(item.hmPhone || '').trim() === coordPhone;
-        return sameCircle || samePhone;
+        return sameSubDiv || samePhone;
       });
 
       if (dupEntry) {
@@ -370,7 +372,7 @@ document.getElementById('submitFormBtn').addEventListener('click', async functio
         this.disabled = false;
         alert(
           "⚠️ ডুপ্লিকেট এন্ট্রি বন্ধ করা হয়েছে!\n\n" +
-          "এই Circle Name (" + teamVal + ") অথবা Mobile Number (" + coordPhone + ") দিয়ে আগেই ফর্ম জমা দেওয়া হয়েছে।\n\n" +
+          "এই Sub-Division (" + subDivVal + ") অথবা Mobile Number (" + coordPhone + ") দিয়ে আগেই ফর্ম জমা দেওয়া হয়েছে।\n\n" +
           "নতুন করে ফর্ম না ভরে উপরে থাকা 4-Digit Reference Number বক্সে আপনার কোডটি লিখে 'Load Data' বাটনে ক্লিক করে এডিট করুন।"
         );
         return;
@@ -392,12 +394,12 @@ document.getElementById('submitFormBtn').addEventListener('click', async functio
       const stName = tr.querySelector('.in-name').value.trim().toUpperCase();
 
       if (stName !== '') {
-        const schVal = tr.querySelector('.in-school').value.trim().toUpperCase();
         const payload = {
           refId: finalRefId,
-          school: teamVal,
-          originalSchool: schVal || teamVal,
-          circleName: teamVal,
+          school: subDivVal,
+          originalSchool: tr.querySelector('.in-school').value.trim().toUpperCase(),
+          studentClass: tr.querySelector('.in-class').value.trim().toUpperCase(),
+          circleName: tr.querySelector('.in-circle').value.trim().toUpperCase(),
           hmName: coordName,
           hmPhone: coordPhone,
           section: tr.dataset.group,
@@ -447,8 +449,8 @@ function formatDobPrint(d) {
 
 function generateSixA4Pages(isBlankMode) {
   try {
-    const rawTeam = document.getElementById('circleTeamInput').value.trim().toUpperCase();
-    const teamVal = isBlankMode ? "_____________________________________" : (rawTeam || "_____________________");
+    const rawSubDiv = document.getElementById('circleTeamInput').value.trim().toUpperCase();
+    const subDivVal = isBlankMode ? "_____________________________________" : (rawSubDiv || "_____________________");
     const coordName = isBlankMode ? "____________________________" : (document.getElementById('coordNameInput').value.trim().toUpperCase() || "_____________________");
     const coordPhone = isBlankMode ? "______________________" : (document.getElementById('coordPhoneInput').value.trim() || "_____________________");
     const webRows = Array.from(document.querySelectorAll('#entryTableBody tr'));
@@ -460,6 +462,7 @@ function generateSixA4Pages(isBlankMode) {
         const trMatch = webRows.find(function(r) { return r.dataset.group === g.group && r.dataset.event === ev; });
         const getVal = function(cls) { if (isBlankMode || !trMatch) return ''; const el = trMatch.querySelector(cls); return el ? el.value.trim().toUpperCase() : ''; };
         const stName = getVal('.in-name'), fName = getVal('.in-father'), schName = getVal('.in-school');
+        const clsName = getVal('.in-class'), cirName = getVal('.in-circle');
         const dobEl = (!isBlankMode && trMatch) ? trMatch.querySelector('.in-dob') : null;
         const dobFmt = dobEl ? formatDobPrint(dobEl.value) : '';
         const contact = getVal('.in-contact'), shoeVal = getVal('.in-shoe'), bspId = getVal('.in-bsp');
@@ -467,22 +470,22 @@ function generateSixA4Pages(isBlankMode) {
         const picSlotHtml = photoData ? '<div class="passport-slot"><img src="' + photoData + '"></div>' : '<div class="passport-slot">Paste Passport<br>Size Photo</div>';
 
         rowsHtml +=
-          '<tr><td rowspan="5" class="ev-merged">' + ev + '</td><td colspan="2" class="sub-cell"><strong>Name of the Student:</strong> ' + stName + '</td><td rowspan="5" style="text-align:center;font-weight:bold;font-size:11px;">' + shoeVal + '</td><td rowspan="5" class="pic-merged">' + picSlotHtml + '</td></tr>' +
+          '<tr><td rowspan="5" class="ev-merged">' + ev + '</td><td colspan="2" class="sub-cell"><strong>Name of the Student:</strong> ' + stName + '</td><td rowspan="5" style="text-align:center;font-weight:bold;font-size:10px;">' + shoeVal + '</td><td rowspan="5" class="pic-merged">' + picSlotHtml + '</td></tr>' +
           '<tr><td colspan="2" class="sub-cell"><strong>Father\'s Name:</strong> ' + fName + '</td></tr>' +
-          '<tr><td colspan="2" class="sub-cell"><strong>Name of the School:</strong> ' + schName + '</td></tr>' +
-          '<tr><td class="sub-cell"><strong>Class:</strong> </td><td class="sub-cell"><strong>Date of Birth:</strong> ' + dobFmt + '</td></tr>' +
+          '<tr><td class="sub-cell"><strong>Name of the School:</strong> ' + schName + '</td><td class="sub-cell"><strong>Class:</strong> ' + clsName + '</td></tr>' +
+          '<tr><td class="sub-cell"><strong>Name of the Circle:</strong> ' + cirName + '</td><td class="sub-cell"><strong>Date of Birth:</strong> ' + dobFmt + '</td></tr>' +
           '<tr><td class="sub-cell"><strong>Contact No:</strong> ' + contact + '</td><td class="sub-cell"><strong>Student Id:</strong> ' + bspId + '</td></tr>';
       });
 
       allPagesHtml +=
         '<div class="a4-group-page"><div><div class="p-header"><div class="p-motto">“শরীরমাদ্যং খলু ধর্মসাধনম্”</div><h2 class="p-title">' + sportHeaderData.title + '</h2><p class="p-meta">Organised By: ' + sportHeaderData.organiser + ' | Venue: ' + sportHeaderData.venue + ' | Date: ' + sportHeaderData.date + (sportsId ? ' | ID: ' + sportsId : '') + '</p></div>' +
-        '<div class="p-subbar"><span>Circle / Team Name: ' + teamVal + '</span><span>Group: ' + g.group + '</span></div>' +
-        '<table class="print-table"><thead><tr><th style="width:15%;">Events</th><th colspan="2" style="width:60%;">Competitor Details</th><th style="width:8%;">Shoe</th><th style="width:17%;">Passport Picture</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+        '<div class="p-subbar"><span>Name of the Sub-Division: ' + subDivVal + '</span><span>Group: ' + g.group + '</span></div>' +
+        '<table class="print-table"><thead><tr><th style="width:14%;">Events</th><th colspan="2" style="width:64%;">Competitor Details</th><th style="width:5%;">Shoe</th><th style="width:17%;">Passport Picture</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
         '<div class="p-footer"><div><div>Coordinator Name: ' + coordName + '</div><div style="margin-top:4px;">Mobile Number: ' + coordPhone + '</div></div><div class="p-sig">Signature of Coordinator with Seal</div></div></div>';
     });
 
     const pWin = window.open('', '_blank', 'width=900,height=850');
-    pWin.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Entry_Form_PDF</title><style>@page{size:A4 portrait;margin:6mm}body{font-family:sans-serif;margin:0;padding:0;background:#fff;color:#000}.a4-group-page{page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;border:2px solid #000;padding:7px 9px;box-sizing:border-box;height:281mm;max-height:281mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.a4-group-page:last-child{page-break-after:auto;break-after:auto}.p-header{text-align:center;border-bottom:1.5px solid #000;padding-bottom:3px;margin-bottom:4px}.p-motto{font-size:12.5px;font-weight:bold;margin-bottom:1px}.p-title{font-size:15.5px;font-weight:bold;margin:0;text-transform:uppercase}.p-meta{font-size:10.5px;font-weight:bold;margin:2px 0 0}.p-subbar{display:flex;justify-content:space-between;font-size:11.5px;font-weight:bold;margin-bottom:4px;padding:3px 6px;background:#f2f2f2;border:1px solid #000}table.print-table{width:100%;border-collapse:collapse;table-layout:fixed}table.print-table th,table.print-table td{border:1.1px solid #000;padding:1.5px 4px;font-size:9.8px;vertical-align:middle;word-wrap:break-word}table.print-table th{background:#eaeaea;text-align:center;font-weight:bold;height:20px}.sub-cell{height:6.3mm;max-height:6.3mm;overflow:hidden;line-height:1.2}.ev-merged{font-weight:bold;text-align:center;background:#fafafa;font-size:10.5px}.pic-merged{text-align:center;padding:1.5px}.passport-slot{width:26mm;height:31mm;border:1px dashed #444;margin:auto;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#555;text-align:center;line-height:1.15}.passport-slot img{width:100%;height:100%;object-fit:cover}.p-footer{margin-top:4px;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:bold}.p-sig{border-top:1.3px solid #000;width:200px;text-align:center;padding-top:2px;margin-top:16px}</style></head><body>' + allPagesHtml + '</body></html>');
+    pWin.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Entry_Form_PDF</title><style>@page{size:A4 portrait;margin:6mm}body{font-family:sans-serif;margin:0;padding:0;background:#fff;color:#000}.a4-group-page{page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;border:2px solid #000;padding:7px 9px;box-sizing:border-box;height:281mm;max-height:281mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.a4-group-page:last-child{page-break-after:auto;break-after:auto}.p-header{text-align:center;border-bottom:1.5px solid #000;padding-bottom:3px;margin-bottom:4px}.p-motto{font-size:12.5px;font-weight:bold;margin-bottom:1px}.p-title{font-size:15.5px;font-weight:bold;margin:0;text-transform:uppercase}.p-meta{font-size:10.5px;font-weight:bold;margin:2px 0 0}.p-subbar{display:flex;justify-content:space-between;font-size:11.5px;font-weight:bold;margin-bottom:4px;padding:3px 6px;background:#f2f2f2;border:1px solid #000}table.print-table{width:100%;border-collapse:collapse;table-layout:fixed}table.print-table th,table.print-table td{border:1.1px solid #000;padding:1.5px 4px;font-size:9.5px;vertical-align:middle;word-wrap:break-word}table.print-table th{background:#eaeaea;text-align:center;font-weight:bold;height:20px}.sub-cell{height:6.3mm;max-height:6.3mm;overflow:hidden;line-height:1.2}.ev-merged{font-weight:bold;text-align:center;background:#fafafa;font-size:10.5px}.pic-merged{text-align:center;padding:1.5px}.passport-slot{width:26mm;height:31mm;border:1px dashed #444;margin:auto;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#555;text-align:center;line-height:1.15}.passport-slot img{width:100%;height:100%;object-fit:cover}.p-footer{margin-top:4px;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:bold}.p-sig{border-top:1.3px solid #000;width:200px;text-align:center;padding-top:2px;margin-top:16px}</style></head><body>' + allPagesHtml + '</body></html>');
     pWin.document.close();
     setTimeout(function() { pWin.focus(); pWin.print(); }, 400);
   } catch (err) {
