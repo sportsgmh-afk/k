@@ -87,7 +87,7 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
             <th style="width:9.5%;">Name of the Circle</th>
             <th style="width:8%;">Contact No</th>
             <th style="width:8%;">Date of Birth</th>
-            <th style="width:4%;">Shoe Size</th>
+            <th style="width:4%;">Chest No</th>
             <th style="width:5%;">Student Id</th>
             <th style="width:4.5%;">Picture</th>
           </tr>
@@ -105,8 +105,8 @@ table.web-table th{background:#ffe0b2;color:#bf360c;font-weight:bold;text-align:
 
     <div class="action-bar">
       <button type="button" id="submitFormBtn" class="btn-submit">✅ Submit Online Form</button>
-      <button type="button" id="printFilledBtn" class="btn-filled-pdf">📥 Download Filled Form PDF (6 A4 Pages)</button>
-      <button type="button" id="printBlankBtn" class="btn-blank-pdf">📄 Download Blank Offline Form (6 A4 Pages)</button>
+      <button type="button" id="printFilledBtn" class="btn-filled-pdf">📥 Download Filled Form</button>
+      <button type="button" id="printBlankBtn" class="btn-blank-pdf">📄 Download Blank Offline Form </button>
     </div>
   </div>
 </div>
@@ -548,7 +548,7 @@ function generateSixA4Pages(isBlankMode) {
           '<tr><td colspan="2" class="sub-cell"><strong>Father\'s Name:</strong> ' + fName + '</td></tr>' +
           '<tr>' +
             '<td colspan="2" class="sub-cell"><strong>Name of the School:</strong> ' + schName + '</td>' +
-            '<td rowspan="3" style="text-align:center;font-size:9px;line-height:1.15;"><strong>Shoe</strong><br>' + shoeVal + '</td>' +
+            '<td rowspan="3" style="text-align:center;font-size:9px;line-height:1.15;"><strong>Chest</strong><br>' + shoeVal + '</td>' +
           '</tr>' +
           '<tr><td class="sub-cell"><strong>Name of the Circle:</strong> ' + cirName + '</td><td class="sub-cell"><strong>Date of Birth:</strong> ' + dobFmt + '</td></tr>' +
           '<tr><td class="sub-cell"><strong>Contact No:</strong> ' + contact + '</td><td class="sub-cell"><strong>Student Id:</strong> ' + bspId + '</td></tr>';
