@@ -317,6 +317,133 @@
     display: none; width: 100%; margin-top: 14px; padding: 11px; background: #16a34a; color: #fff;
     border: 2px solid #000; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
   }
+
+
+   /* Results Loop ও Group-wise Results-এর জন্য টিভি লোয়ার-থার্ড বার */
+  .tv-lower-wrapper {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 12;
+  }
+  .tv-event-pill {
+    background: #ffffff;
+    color: #111827;
+    border: 3px solid #000000;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 2px 28px;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.4);
+  }
+  .tv-lower-bar {
+    width: 96%;
+    height: 114px;
+    display: flex;
+    align-items: stretch;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.75);
+  }
+  .tv-side-red {
+    width: 140px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px solid #000;
+    flex-shrink: 0;
+    text-shadow: 1px 1px 3px #000;
+  }
+  .tv-pos-purple {
+    width: 120px;
+    background: #9333ea;
+    border: 2.5px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: -12px;
+    height: 126px;
+    border-radius: 6px 6px 0 0;
+  }
+  .tv-pos-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 3px solid #ffffff;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  .tv-center-orange {
+    flex: 1;
+    background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+    border: 2.5px solid #000;
+    border-radius: 14px;
+    margin: 0 4px;
+    padding: 6px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    overflow: hidden;
+  }
+  .tv-anim-content {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+  .tv-anim-content.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tv-cand-name {
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tv-mid-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+  }
+  .tv-subdiv { font-size: 20px; font-weight: 700; color: #1e3a8a; }
+  .tv-circle-name { font-size: 20px; font-weight: 700; color: #7f1d00; padding-right: 10px; }
+  .tv-school-name { font-size: 17px; font-weight: 700; color: #111827; line-height: 1.1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tv-photo-lavender {
+    width: 120px;
+    background: #c7d2fe;
+    border: 2.5px solid #000;
+    margin-top: -12px;
+    height: 126px;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    flex-shrink: 0;
+  }
+  .tv-photo-lavender img { width: 100%; height: 100%; object-fit: contain; }
+
 </style>
 </head>
 
@@ -369,10 +496,10 @@
       <select id="selOption">
         <option value="">Select Option</option>
         <option value="COMP_LIST">Competitor List (Single)</option>
-        <option value="COMP_LOOP">🔄 Eventwise Competitor Loop (12s)</option>
-        <option value="RESULTS_123">Event Results (5x Loop)</option>
-        <option value="GROUP_RESULTS">🏅 Group-wise Results (5x Loop)</option>
-        <option value="TEAM_RESULTS">🛡️ Team-wise Results (5x Loop)</option>
+        <option value="COMP_LOOP">Eventwise Competitor Loop (12s)</option>
+        <option value="RESULTS_123">Event Results</option>
+        <option value="GROUP_RESULTS">Group-wise Results</option>
+        <option value="TEAM_RESULTS">Team-wise Results</option>
       </select>
       <button class="btn-show-ev" onclick="handleDropdownShow()">Show</button>
     </div>
@@ -386,7 +513,7 @@
 
     <div class="mode-grid">
       <button class="mode-btn active" id="btnVisText" onclick="setVisualLayer('TEXT')">Only Text animation</button>
-      <button class="mode-btn" id="btnVisVid" onclick="setVisualLayer('VIDEO')">only video</button>
+      <button class="mode-btn" id="btnVisVid" onclick="setVisualLayer('VIDEO')">Only Video</button>
       <button class="mode-btn" id="btnVisBg" onclick="setVisualLayer('BG')">Video As Background</button>
     </div>
 
@@ -414,7 +541,8 @@
     </div>
 
     <div class="bottom-controls">
-      <button class="bot-btn" id="btnAbout" onclick="openAboutPopup()">Point Table</button>
+      <button class="bot-btn" id="btnAbout" onclick="openAboutPopup()">About Sports</button>
+      <button class="bot-btn" id="btnOthers" onclick="showOthersThankYou()">Point Table</button>
       <!-- Others (Master Result Sheet) ৫টি অপশন পপ-আপ মোডাল -->
 <div class="about-modal-overlay" id="othersModalOverlay">
   <div class="about-modal-box">
