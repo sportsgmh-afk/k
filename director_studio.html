@@ -67,36 +67,154 @@
   .sm-track { display: flex; width: max-content; animation: smScroll 45s linear infinite; color: #111827; font-size: 21px; font-weight: 700; padding-left: 20px; }
   @keyframes smScroll { 100% { transform: translateX(-50%); } }
 
-  /* Gold, Silver, Bronze পেডেস্টাল কার্ড (ছবির উপরে Team Name) */
-  .bp-pedestal-grid { width: 88%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: end; }
-  .ped-col { display: flex; flex-direction: column; align-items: center; opacity: 0; transform: translateY(30px); transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-  .ped-col.show { opacity: 1; transform: translateY(0); }
+  /* ১ম ব্লুপ্রিন্ট অনুযায়ী নিখুঁত ও সমান প্রস্থের Breaking পেডেস্টাল বক্স */
+  .bp-pedestal-grid {
+    width: 84%;
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: end;
+  }
+  .ped-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.45s ease-out;
+  }
+  .ped-col.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .ped-team-tag {
-    width: 78%; background: #84cc16; color: #111827; border: 2px solid #000; border-bottom: none;
-    padding: 2px 10px; font-size: 16.5px; font-weight: 700; border-radius: 6px 6px 0 0;
-    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    width: 76%;
+    background: #84cc16;
+    color: #111827;
+    border: 3px solid #000000;
+    border-bottom: none;
+    padding: 3px 10px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .ped-photo-box {
-    width: 68%; height: 165px; background: rgba(255,255,255,0.94); border: 3px solid #0284c7; border-bottom: none;
-    object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 56px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    width: 76%;
+    height: 175px;
+    background: #ffffff;
+    border: 3px solid #000000;
+    border-bottom: none;
+    object-fit: cover;
+    object-position: top center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
   }
   .ped-base-card {
-    width: 100%; border: 3px solid #000; border-radius: 10px; padding: 8px 12px;
-    display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    width: 100%;
+    min-height: 82px;
+    border: 3px solid #000000;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
   }
-  .ped-base-card.gold { background: linear-gradient(135deg, #fef08a 0%, #eab308 100%); }
-  .ped-base-card.silver { background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%); }
-  .ped-base-card.bronze { background: linear-gradient(135deg, #fed7aa 0%, #d97706 100%); }
-
+  .ped-base-card.gold {
+    background: linear-gradient(135deg, #fef08a 0%, #eab308 100%);
+  }
+  .ped-base-card.silver {
+    background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+  }
+  .ped-base-card.bronze {
+    background: linear-gradient(135deg, #fed7aa 0%, #d97706 100%);
+  }
   .ped-rank-circle {
-    width: 54px; height: 54px; border-radius: 50%; background: #ffffff; border: 3px solid #000;
-    color: #111827; font-size: 21px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #000000;
+    color: #111827;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
-  .ped-info { text-align: left; flex: 1; overflow: hidden; }
-  .ped-name { font-size: 21px; font-weight: 700; color: #111827; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ped-circle { font-size: 16px; font-weight: 700; color: #1e3a8a; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ped-school { font-size: 14.5px; font-weight: 700; color: #7f1d00; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ped-info {
+    text-align: left;
+    flex: 1;
+    overflow: hidden;
+  }
+  .ped-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ped-circle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e3a8a;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ped-school {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7f1d00;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ৭ম ছবির Master Result Matrix Table (others বাটনের জন্য) */
+  .master-matrix-wrap {
+    width: 96%;
+    max-height: 410px;
+    overflow: auto;
+    background: rgba(255, 255, 255, 0.97);
+    border: 3px solid #000;
+    border-radius: 8px;
+    padding: 6px;
+  }
+  .master-matrix-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .master-matrix-tbl th, .master-matrix-tbl td {
+    border: 1.5px solid #000;
+    padding: 4px 6px;
+  }
+  .master-matrix-tbl th {
+    background: #ea580c;
+    color: #fff;
+  }
+  .master-matrix-tbl td.team-col {
+    text-align: left;
+    background: #fef9c3;
+    color: #111;
+  }
 
   /* Competitor List কার্ড */
   .bp3-comp-grid { width: 94%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 36px; align-items: center; }
@@ -801,10 +919,37 @@ async function handleDropdownShow() {
 }
 
 function showOthersThankYou() {
-  activeLoopId++; setActiveBtn('btnOthers'); broadcastSyncCommand({ action: 'OTHERS' });
+  activeLoopId++;
+  setActiveBtn('btnOthers');
+  broadcastSyncCommand({ action: 'OTHERS' });
   document.getElementById('defaultIframe').style.display = 'none';
-  updateBannerHeader("SPECIAL THANKS", "");
-  document.getElementById('stageArea').innerHTML = `<div class="top-team-card"><div style="font-family:'Galada',cursive;font-size:44px;color:#dc2626;">Thank You</div><div style="font-size:28px;font-weight:700;color:#1e3a8a;">LiSpo, Live Sports & Results Management</div><div style="font-size:24px;font-weight:700;margin-top:8px;">Presented By Bamanhat Circle</div><div style="font-size:22px;font-weight:700;color:#b91c1c;margin-top:8px;">Contact - 8609184459, 9832587212</div></div>`;
+  updateBannerHeader("MASTER RESULT SHEET", "Sub-Division & Event Wise Points");
+
+  const teams = [...new Set(rawEntriesList.map(it => (it.school || '').trim()).filter(Boolean))];
+  const events = [...new Set(rawEntriesList.map(it => `${(it.section||'').trim()} - ${(it.eventName||'').trim()}`))];
+
+  const rowsHTML = teams.map((tm, idx) => {
+    let totalPts = 0;
+    const evCells = events.map(evKey => {
+      const match = rawEntriesList.find(it => (it.school||'').trim() === tm && `${(it.section||'').trim()} - ${(it.eventName||'').trim()}` === evKey);
+      const r = match ? normalizeRank(match.rank || match.position || match.result) : '';
+      const pts = r === '1' ? 5 : (r === '2' ? 3 : (r === '3' ? 1 : 0));
+      totalPts += pts;
+      return `<td>${pts > 0 ? pts : ''}</td>`;
+    }).join('');
+    return { tm, evCells, totalPts };
+  }).sort((a, b) => b.totalPts - a.totalPts);
+
+  const thead = `<tr><th>SL</th><th>SUB DIVISION / TEAM</th>${events.map(e => `<th>${e}</th>`).join('')}<th>TOTAL</th><th>RANK</th></tr>`;
+  const tbody = rowsHTML.map((r, i) => `<tr><td>${i + 1}</td><td class="team-col">${r.tm}</td>${r.evCells}<td style="background:#dcfce7;">${r.totalPts}</td><td>${r.totalPts > 0 ? (i + 1) : '-'}</td></tr>`).join('');
+
+  document.getElementById('stageArea').innerHTML = `
+    <div class="master-matrix-wrap">
+      <table class="master-matrix-tbl">
+        <thead>${thead}</thead>
+        <tbody>${tbody}</tbody>
+      </table>
+    </div>`;
 }
 
 function setVisualLayer(type) {
