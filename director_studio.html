@@ -543,39 +543,12 @@
     <div class="bottom-controls">
       <button class="bot-btn" id="btnAbout" onclick="openAboutPopup()">About Sports</button>
       <button class="bot-btn" id="btnOthers" onclick="showOthersThankYou()">Point Table</button>
-      <!-- Others (Master Result Sheet) ৫টি অপশন পপ-আপ মোডাল -->
-<div class="about-modal-overlay" id="othersModalOverlay">
-  <div class="about-modal-box">
-    <div class="about-modal-title">
-      <span>📊 Master Result Sheet বেছে নিন</span>
-      <span style="cursor:pointer;color:#dc2626;" onclick="closeOthersPopup()">✖</span>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('ATHLETICS')">🏃 1. Athletics (Run & Jump: 5, 3, 2)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('GYMNASTICS')">🤸 2. Gymnastics (5, 3, 2)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('YOGA')">🧘 3. Yoga (5, 3, 2)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('RELAY')">🏅 4. Relay (8, 5, 3)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;background:#fef08a;border-color:#ca8a04;" onclick="selectOthersSheet('OVERALL')">🏆 5. Overall (Athletics + Gym + Yoga + Relay)</button>
-    </div>
-  </div>
-</div>
 
-      <div class="media-box">
-        <label style="cursor:pointer;text-decoration:underline;">
-          Media Photo/Video Browse
-          <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelect(this)">
-        </label>
-        <button class="btn-media-show" id="btnMediaToggle" onclick="toggleUploadedMedia()">Show</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- About Sports কাস্টম টেক্সট পপ-আপ মোডাল -->
+     <!-- ১. About Sports পপ-আপ মোডাল -->
 <div class="about-modal-overlay" id="aboutModalOverlay">
   <div class="about-modal-box">
     <div class="about-modal-title">
-      <span>📢 About Sports / Custom Text</span>
+      <span>📢 About Sports</span>
       <span style="cursor:pointer;color:#dc2626;" onclick="closeAboutPopup()">✖</span>
     </div>
     <textarea id="aboutCustomInput" class="about-textarea" placeholder="স্ক্রিনে যা দেখাতে চান তা এখানে লিখুন..."></textarea>
@@ -597,6 +570,36 @@
     <button type="button" class="about-show-btn" id="btnAboutConfirmShow" onclick="applyAboutCustomText()">✅ Show on Live Screen</button>
   </div>
 </div>
+
+<!-- ২. Others (Master Result Sheet) ৫টি অপশন পপ-আপ মোডাল -->
+<div class="about-modal-overlay" id="othersModalOverlay">
+  <div class="about-modal-box">
+    <div class="about-modal-title">
+      <span>Point Table</span>
+      <span style="cursor:pointer;color:#dc2626;" onclick="closeOthersPopup()">✖</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('ATHLETICS')">🏃 1. Athletics (Run & Jump: 5, 3, 2)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('GYMNASTICS')">🤸 2. Gymnastics (5, 3, 2)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('YOGA')">🧘 3. Yoga (5, 3, 2)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('RELAY')">🏅 4. Relay (8, 5, 3)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;background:#fef08a;border-color:#ca8a04;" onclick="selectOthersSheet('OVERALL')">🏆 5. Overall (Athletics + Gym + Yoga + Relay)</button>
+    </div>
+  </div>
+</div>
+
+
+      <div class="media-box">
+        <label style="cursor:pointer;text-decoration:underline;">
+          Media Photo/Video Browse
+          <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelect(this)">
+        </label>
+        <button class="btn-media-show" id="btnMediaToggle" onclick="toggleUploadedMedia()">Show</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <script>
 const DB_URL = "https://lispo8609-default-rtdb.firebaseio.com";
@@ -781,28 +784,40 @@ function getPicHTML(p, cls) {
   return (p && (p.photo || p.image)) ? `<img src="${p.photo || p.image}" class="${cls}">` : `<div class="${cls}">🏃</div>`;
 }
 
+// ================= ১. ABOUT SPORTS ফাংশনসমূহ =================
 function openAboutPopup() {
+  closeOthersPopup();
   pickedAboutLocation = "";
-  document.querySelectorAll('.about-opt-item').forEach(el => {
+  document.querySelectorAll('#aboutModalOverlay .about-opt-item').forEach(el => {
     el.classList.remove('picked');
-    el.querySelector('input').checked = false;
+    const inp = el.querySelector('input');
+    if (inp) inp.checked = false;
   });
   document.getElementById('btnAboutConfirmShow').style.display = 'none';
   document.getElementById('aboutModalOverlay').style.display = 'flex';
 }
+
 function closeAboutPopup() {
-  document.getElementById('aboutModalOverlay').style.display = 'none';
+  const el = document.getElementById('aboutModalOverlay');
+  if (el) el.style.display = 'none';
 }
+
 function pickAboutTarget(loc) {
   pickedAboutLocation = loc;
-  document.querySelectorAll('.about-opt-item').forEach(el => {
+  document.querySelectorAll('#aboutModalOverlay .about-opt-item').forEach(el => {
     el.classList.remove('picked');
-    el.querySelector('input').checked = false;
+    const inp = el.querySelector('input');
+    if (inp) inp.checked = false;
   });
   const box = document.getElementById('optLoc-' + loc);
-  if (box) { box.classList.add('picked'); box.querySelector('input').checked = true; }
+  if (box) {
+    box.classList.add('picked');
+    const inp = box.querySelector('input');
+    if (inp) inp.checked = true;
+  }
   document.getElementById('btnAboutConfirmShow').style.display = 'block';
 }
+
 function applyAboutCustomText() {
   const txt = document.getElementById('aboutCustomInput').value.trim();
   if (!txt) return alert("⚠️ অনুগ্রহ করে টেক্সট বক্সে কিছু লিখুন!");
@@ -812,6 +827,7 @@ function applyAboutCustomText() {
   renderAboutCustomOverlay(pickedAboutLocation, txt);
   broadcastSyncCommand({ action: 'ABOUT_CUSTOM', loc: pickedAboutLocation, text: txt });
 }
+
 function renderAboutCustomOverlay(loc, txt) {
   document.getElementById('defaultIframe').style.display = 'none';
   reset2MinDefaultTimer();
@@ -825,7 +841,10 @@ function renderAboutCustomOverlay(loc, txt) {
   } else if (loc === 'MIDDLE') {
     activeLoopId++;
     updateBannerHeader("NOTICE / INFO", "");
-    document.getElementById('stageArea').innerHTML = `<div class="top-team-card"><div style="font-size:34px;font-weight:700;color:#7f1d00;line-height:1.3;">${txt}</div></div>`;
+    document.getElementById('stageArea').innerHTML = `
+      <div class="top-team-card">
+        <div style="font-size:34px;font-weight:700;color:#7f1d00;line-height:1.3;">${txt}</div>
+      </div>`;
   }
 }
 
