@@ -185,15 +185,16 @@
     text-overflow: ellipsis;
   }
 
-  /* ৭ম ছবির Master Result Matrix Table (others বাটনের জন্য) */
+    /* দ্বিতীয় ছবির মতো কমপ্যাক্ট ৩-স্তরের মাস্টার রেজাল্ট শিট */
   .master-matrix-wrap {
-    width: 96%;
-    max-height: 410px;
+    width: 98%;
+    max-height: 430px;
     overflow: auto;
-    background: rgba(255, 255, 255, 0.97);
-    border: 3px solid #000;
-    border-radius: 8px;
-    padding: 6px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 2.5px solid #000;
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.65);
   }
   .master-matrix-tbl {
     width: 100%;
@@ -201,20 +202,41 @@
     font-size: 13px;
     font-weight: 700;
     text-align: center;
+    color: #111;
   }
   .master-matrix-tbl th, .master-matrix-tbl td {
-    border: 1.5px solid #000;
-    padding: 4px 6px;
+    border: 1.5px solid #334155;
+    padding: 3px 4px;
   }
-  .master-matrix-tbl th {
-    background: #ea580c;
-    color: #fff;
+  .m-hdr-grp { background: #ea580c; color: #fff; font-size: 12px; letter-spacing: 0.4px; }
+  .m-hdr-sub { background: #ffedd5; color: #7c2d12; font-size: 11px; }
+  .m-hdr-ev {
+    background: #fef9c3;
+    color: #111827;
+    height: 82px;
+    padding: 4px 2px !important;
+    vertical-align: bottom;
+  }
+  .m-vert-txt {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    margin: 0 auto;
+    font-size: 11.5px;
+    line-height: 1.1;
   }
   .master-matrix-tbl td.team-col {
     text-align: left;
-    background: #fef9c3;
+    background: #fffbeb;
     color: #111;
+    white-space: nowrap;
+    padding: 5px 8px;
+    font-size: 13.5px;
   }
+  .col-tot-blue { background: #e0f2fe !important; color: #0369a1 !important; font-size: 14px; }
+  .col-tot-green { background: #dcfce7 !important; color: #15803d !important; font-size: 15px; }
+  .col-rank-gold { background: #fef08a !important; color: #854d0e !important; white-space: nowrap; }
+
 
   /* Competitor List কার্ড */
   .bp3-comp-grid { width: 94%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 36px; align-items: center; }
@@ -888,6 +910,9 @@ function renderMasterSheetByCategory(catType) {
   document.getElementById('defaultIframe').style.display = 'none';
   const teams = [...new Set(rawEntriesList.map(it => (it.school || '').trim()).filter(Boolean))];
 
+  const rankBadge = idx => idx === 0 ? '🏆 1st' : (idx === 1 ? '🥈 2nd' : (idx === 2 ? '🥉 3rd' : `#${idx + 1}`));
+
+  // ৫. OVERALL শিট (Athletics + Gymnastics + Yoga + Relay = Grand Total)
   if (catType === 'OVERALL') {
     updateBannerHeader("OVERALL RESULT SHEET", "Athletics + Gymnastics + Yoga + Relay");
     const rows = teams.map(tm => {
@@ -905,17 +930,22 @@ function renderMasterSheetByCategory(catType) {
       return { tm, ath, gym, yoga, rel, grand };
     }).sort((a, b) => b.grand - a.grand);
 
-    const thead = `<tr><th>SL</th><th>SUB DIVISION / TEAM</th><th>ATHLETICS</th><th>GYMNASTICS</th><th>YOGA</th><th>RELAY</th><th style="background:#15803d;">GRAND TOTAL</th><th>RANK</th></tr>`;
+    const thead = `
+      <tr class="m-hdr-grp">
+        <th>SL</th><th>SUB DIVISION / TEAM</th>
+        <th>ATHLETICS</th><th>GYMNASTICS</th><th>YOGA</th><th>RELAY</th>
+        <th style="background:#15803d;">GRAND TOTAL</th><th>RANK</th>
+      </tr>`;
     const tbody = rows.map((r, i) => `
       <tr>
         <td>${i + 1}</td>
         <td class="team-col">${r.tm}</td>
-        <td>${r.ath}</td>
+        <td class="col-tot-blue">${r.ath}</td>
         <td>${r.gym}</td>
         <td>${r.yoga}</td>
         <td>${r.rel}</td>
-        <td style="background:#dcfce7;font-size:15px;">${r.grand}</td>
-        <td style="background:#fef08a;">${r.grand > 0 ? '#' + (i + 1) : '-'}</td>
+        <td class="col-tot-green">${r.grand}</td>
+        <td class="col-rank-gold">${r.grand > 0 ? rankBadge(i) : '-'}</td>
       </tr>`).join('');
 
     document.getElementById('stageArea').innerHTML = `
@@ -925,6 +955,7 @@ function renderMasterSheetByCategory(catType) {
     return;
   }
 
+  // ১-৪. নির্দিষ্ট ক্যাটাগরি শিট (৩-স্তরের গ্রুপড হেডার ও লম্বালম্বি ইভেন্ট নামসহ)
   const titleMap = {
     ATHLETICS: "ATHLETICS RESULT SHEET (Run & Jump: 5, 3, 2)",
     GYMNASTICS: "GYMNASTICS RESULT SHEET (5, 3, 2)",
@@ -933,18 +964,56 @@ function renderMasterSheetByCategory(catType) {
   };
   updateBannerHeader(titleMap[catType] || catType, "Sub-Division Wise Points");
 
-  const catEvents = [...new Set(
-    rawEntriesList
-      .filter(it => classifyEventCategory(it.eventName) === catType)
-      .map(it => `${(it.section || '').trim()} - ${(it.eventName || '').trim()}`)
-  )];
+  // প্রতিটি ইউনিক (section + eventName) বের করে Group (A/B/C) ও Gender (BOYS/GIRLS) ভাগ করা
+  const rawEvPairs = [];
+  const seenKeys = new Set();
+  rawEntriesList.forEach(it => {
+    if (classifyEventCategory(it.eventName) !== catType) return;
+    const sec = (it.section || 'General').trim();
+    const ev = (it.eventName || 'Event').trim();
+    const key = `${sec}__${ev}`;
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+
+    // Group (A/B/C) এবং Boys/Girls আলাদা করা
+    let mainGrp = 'GENERAL', subGrp = sec.toUpperCase();
+    const m = sec.match(/['"]?([A-C])['"]?/i);
+    if (m) mainGrp = `GROUP - ${m[1].toUpperCase()}`;
+    if (/girl/i.test(sec)) subGrp = 'GIRLS';
+    else if (/boy/i.test(sec)) subGrp = 'BOYS';
+
+    rawEvPairs.push({ key, sec, ev, mainGrp, subGrp });
+  });
+
+  // Group (A -> B -> C) ও Boys -> Girls ক্রমানুসারে সাজানো
+  rawEvPairs.sort((a, b) => a.mainGrp.localeCompare(b.mainGrp) || a.subGrp.localeCompare(b.subGrp));
+
+  // ১ম সারি (Group colspan) ও ২য় সারি (SubGroup colspan) তৈরি
+  const grpSpans = [];
+  rawEvPairs.forEach(item => {
+    const last = grpSpans[grpSpans.length - 1];
+    if (last && last.label === item.mainGrp) last.span++;
+    else grpSpans.push({ label: item.mainGrp, span: 1 });
+  });
+
+  const subSpans = [];
+  rawEvPairs.forEach(item => {
+    const last = subSpans[subSpans.length - 1];
+    if (last && last.mainGrp === item.mainGrp && last.label === item.subGrp) last.span++;
+    else subSpans.push({ mainGrp: item.mainGrp, label: item.subGrp, span: 1 });
+  });
+
+  const row1 = `<tr class="m-hdr-grp"><th rowspan="3">SL</th><th rowspan="3">SUB-DIVISION</th>${grpSpans.map(g => `<th colspan="${g.span}">${g.label}</th>`).join('')}<th rowspan="3" style="background:#0369a1;">TOTAL</th><th rowspan="3" style="background:#b45309;">RANK</th></tr>`;
+  const row2 = `<tr class="m-hdr-sub">${subSpans.map(s => `<th colspan="${s.span}">${s.label}</th>`).join('')}</tr>`;
+  const row3 = `<tr>${rawEvPairs.map(e => `<th class="m-hdr-ev"><div class="m-vert-txt">${e.ev}</div></th>`).join('')}</tr>`;
 
   const rows = teams.map(tm => {
     let totalPts = 0;
-    const cells = catEvents.map(evKey => {
+    const cells = rawEvPairs.map(pair => {
       const matches = rawEntriesList.filter(it =>
         (it.school || '').trim() === tm &&
-        `${(it.section || '').trim()} - ${(it.eventName || '').trim()}` === evKey
+        (it.section || '').trim() === pair.sec &&
+        (it.eventName || '').trim() === pair.ev
       );
       let evPts = 0;
       matches.forEach(m => { evPts += getPointsForRank(m.rank || m.position || m.result, catType); });
@@ -954,21 +1023,24 @@ function renderMasterSheetByCategory(catType) {
     return { tm, cells, totalPts };
   }).sort((a, b) => b.totalPts - a.totalPts);
 
-  const thead = `<tr><th>SL</th><th>SUB DIVISION / TEAM</th>${catEvents.map(e => `<th>${e}</th>`).join('')}<th style="background:#15803d;">TOTAL</th><th>RANK</th></tr>`;
   const tbody = rows.map((r, i) => `
     <tr>
       <td>${i + 1}</td>
       <td class="team-col">${r.tm}</td>
       ${r.cells}
-      <td style="background:#dcfce7;font-size:15px;">${r.totalPts}</td>
-      <td style="background:#fef08a;">${r.totalPts > 0 ? '#' + (i + 1) : '-'}</td>
+      <td class="col-tot-blue">${r.totalPts}</td>
+      <td class="col-rank-gold">${r.totalPts > 0 ? rankBadge(i) : '-'}</td>
     </tr>`).join('');
 
   document.getElementById('stageArea').innerHTML = `
     <div class="master-matrix-wrap">
-      <table class="master-matrix-tbl"><thead>${thead}</thead><tbody>${tbody}</tbody></table>
+      <table class="master-matrix-tbl">
+        <thead>${row1}${row2}${row3}</thead>
+        <tbody>${tbody}</tbody>
+      </table>
     </div>`;
 }
+
 
   async function playBreakingPedestal5x(ev, runId, modeTitle = "Breaking Update") {
   if (!ev || runId !== activeLoopId) return;
