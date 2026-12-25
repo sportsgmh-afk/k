@@ -874,23 +874,63 @@ function renderAboutCustomOverlay(loc, txt) {
 async function playHorizontalCardAnim(ev, runId, modeTitle = "Recent Results") {
   if (!ev || runId !== activeLoopId) return;
   document.getElementById('defaultIframe').style.display = 'none';
-  updateBannerHeader(modeTitle, `${ev.section} — ${ev.eventName}`);
+  updateBannerHeader("", ""); // মাঝখানের স্ক্রিন পরিষ্কার রাখতে ব্যানার লুকানো থাকবে
+
   const stage = document.getElementById('stageArea');
+  const winners = [
+    { pos: "1st", data: ev.first, time: 4500 },
+    { pos: "2nd", data: ev.second, time: 3500 },
+    { pos: "3rd", data: ev.third, time: 3500 }
+  ].filter(w => w.data);
 
-  const makeRow = (p, rankTxt) => {
-    if (!p) return `<div class="recent-bar"><div class="recent-oval-badge">${rankTxt}</div><div class="recent-text"><div class="rt-name">—</div></div></div><div class="recent-square-photo">-</div>`;
-    return `<div class="recent-bar"><div class="recent-oval-badge">${rankTxt}</div><div class="recent-text"><div class="rt-name">${p.name}</div><div class="rt-circle">${p.school}</div></div></div>${getPicHTML(p, 'recent-square-photo')}`;
-  };
+  if (winners.length === 0) return;
 
-  stage.innerHTML = `<div class="bp-recent-list"><div class="recent-row-wrap" id="recRow1">${makeRow(ev.first, "1st")}</div><div class="recent-row-wrap" id="recRow2">${makeRow(ev.second, "2nd")}</div><div class="recent-row-wrap" id="recRow3">${makeRow(ev.third, "3rd")}</div></div>`;
+  const sideLeft = modeTitle.toLowerCase().includes("group") ? "Group" : "Recent";
+  const sideRight = "Results";
 
-  document.getElementById('recRow1')?.classList.add('visible');
-  if (!(await safeWait(2000, runId))) return;
-  document.getElementById('recRow2')?.classList.add('visible');
-  if (!(await safeWait(2000, runId))) return;
-  document.getElementById('recRow3')?.classList.add('visible');
-  await safeWait(6000, runId);
+  stage.innerHTML = `
+    <div class="tv-lower-wrapper">
+      <div class="tv-event-pill">${ev.section} — ${ev.eventName}</div>
+      <div class="tv-lower-bar">
+        <div class="tv-side-red">${sideLeft}</div>
+        <div class="tv-pos-purple"><div class="tv-pos-circle" id="tvPosBadge">1st</div></div>
+        <div class="tv-center-orange"><div class="tv-anim-content" id="tvAnimTextBox"></div></div>
+        <div class="tv-photo-lavender" id="tvPhotoBox">🏃</div>
+        <div class="tv-side-red">${sideRight}</div>
+      </div>
+    </div>`;
+
+  for (const item of winners) {
+    if (runId !== activeLoopId) return;
+    const p = item.data;
+    const subDiv = p.subDivision || p.subdivision || sportMeta.subDivision || ev.section;
+    const circle = p.school || "";
+    const sch = p.originalSchool || "";
+
+    const badge = document.getElementById('tvPosBadge');
+    const txtBox = document.getElementById('tvAnimTextBox');
+    const picBox = document.getElementById('tvPhotoBox');
+
+    if (txtBox) txtBox.classList.remove('show');
+    await safeWait(180, runId);
+
+    if (badge) badge.innerText = item.pos;
+    if (picBox) picBox.innerHTML = (p.photo || p.image) ? `<img src="${p.photo || p.image}">` : `🏃`;
+    if (txtBox) {
+      txtBox.innerHTML = `
+        <div class="tv-cand-name">${p.name}</div>
+        <div class="tv-mid-row">
+          <span class="tv-subdiv">${subDiv}</span>
+          <span class="tv-circle-name">${circle}</span>
+        </div>
+        <div class="tv-school-name">${sch}</div>`;
+      txtBox.classList.add('show');
+    }
+
+    if (!(await safeWait(item.time, runId))) return;
+  }
 }
+
 
 function setActiveBtn(id) {
   if (aboutInactivityTimer) clearTimeout(aboutInactivityTimer);
