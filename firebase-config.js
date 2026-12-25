@@ -1,5 +1,5 @@
 // ১. প্রাইমারি ও ব্যাকআপ Firebase Database URL
-const PRIMARY_DB_URL = "https://live-sports-49b3c-default-rtdb.firebaseio.com";
+const PRIMARY_DB_URL = "https://lispo8609-default-rtdb.firebaseio.com";
 const BACKUP_DB_URL  = "https://lispo-2-default-rtdb.firebaseio.com"; // দ্বিতীয় ব্যাকআপ প্রজেক্ট থাকলে তার লিংক এখানে দিন
 
 // জরুরি প্রয়োজনে নিচের লাইনটি BACKUP_DB_URL করে দিলেই পুরো সাইট ব্যাকআপ সার্ভারে চলবে
