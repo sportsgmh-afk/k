@@ -414,8 +414,24 @@
     </div>
 
     <div class="bottom-controls">
-      <button class="bot-btn" id="btnAbout" onclick="openAboutPopup()">About Sports</button>
-      <button class="bot-btn" id="btnOthers" onclick="showOthersThankYou()">others</button>
+      <button class="bot-btn" id="btnAbout" onclick="openAboutPopup()">Point Table</button>
+      <!-- Others (Master Result Sheet) ৫টি অপশন পপ-আপ মোডাল -->
+<div class="about-modal-overlay" id="othersModalOverlay">
+  <div class="about-modal-box">
+    <div class="about-modal-title">
+      <span>📊 Master Result Sheet বেছে নিন</span>
+      <span style="cursor:pointer;color:#dc2626;" onclick="closeOthersPopup()">✖</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('ATHLETICS')">🏃 1. Athletics (Run & Jump: 5, 3, 2)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('GYMNASTICS')">🤸 2. Gymnastics (5, 3, 2)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('YOGA')">🧘 3. Yoga (5, 3, 2)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('RELAY')">🏅 4. Relay (8, 5, 3)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;background:#fef08a;border-color:#ca8a04;" onclick="selectOthersSheet('OVERALL')">🏆 5. Overall (Athletics + Gym + Yoga + Relay)</button>
+    </div>
+  </div>
+</div>
+
       <div class="media-box">
         <label style="cursor:pointer;text-decoration:underline;">
           Media Photo/Video Browse
@@ -918,39 +934,128 @@ async function handleDropdownShow() {
   stage.innerHTML = `<div class="bp3-comp-grid">${flagHTML}${cardsHTML}</div>`;
 }
 
-function showOthersThankYou() {
+function openOthersPopup() {
+  document.getElementById('othersModalOverlay').style.display = 'flex';
+}
+function closeOthersPopup() {
+  document.getElementById('othersModalOverlay').style.display = 'none';
+}
+
+function selectOthersSheet(catType) {
+  closeOthersPopup();
   activeLoopId++;
   setActiveBtn('btnOthers');
-  broadcastSyncCommand({ action: 'OTHERS' });
+  renderMasterSheetByCategory(catType);
+  broadcastSyncCommand({ action: 'OTHERS_SHEET', catType });
+}
+
+function classifyEventCategory(evNameRaw) {
+  const name = String(evNameRaw || '').toLowerCase();
+  if (name.includes('relay')) return 'RELAY';
+  if (name.includes('gym')) return 'GYMNASTICS';
+  if (name.includes('yoga')) return 'YOGA';
+  if (name.includes('run') || name.includes('jump') || name.includes('shuttle') || name.includes('75') || name.includes('100') || name.includes('200') || name.includes('throw')) {
+    return 'ATHLETICS';
+  }
+  return 'ATHLETICS';
+}
+
+function getPointsForRank(rankStr, cat) {
+  const r = normalizeRank(rankStr);
+  if (cat === 'RELAY') {
+    return r === '1' ? 8 : (r === '2' ? 5 : (r === '3' ? 3 : 0));
+  }
+  return r === '1' ? 5 : (r === '2' ? 3 : (r === '3' ? 2 : 0));
+}
+
+function renderMasterSheetByCategory(catType) {
   document.getElementById('defaultIframe').style.display = 'none';
-  updateBannerHeader("MASTER RESULT SHEET", "Sub-Division & Event Wise Points");
-
   const teams = [...new Set(rawEntriesList.map(it => (it.school || '').trim()).filter(Boolean))];
-  const events = [...new Set(rawEntriesList.map(it => `${(it.section||'').trim()} - ${(it.eventName||'').trim()}`))];
 
-  const rowsHTML = teams.map((tm, idx) => {
+  // ৫. OVERALL শিট (Athletics + Gymnastics + Yoga + Relay = Overall)
+  if (catType === 'OVERALL') {
+    updateBannerHeader("OVERALL RESULT SHEET", "Athletics + Gymnastics + Yoga + Relay");
+    const rows = teams.map(tm => {
+      let ath = 0, gym = 0, yoga = 0, rel = 0;
+      rawEntriesList.forEach(it => {
+        if ((it.school || '').trim() !== tm) return;
+        const cat = classifyEventCategory(it.eventName);
+        const pts = getPointsForRank(it.rank || it.position || it.result, cat);
+        if (cat === 'ATHLETICS') ath += pts;
+        else if (cat === 'GYMNASTICS') gym += pts;
+        else if (cat === 'YOGA') yoga += pts;
+        else if (cat === 'RELAY') rel += pts;
+      });
+      const grand = ath + gym + yoga + rel;
+      return { tm, ath, gym, yoga, rel, grand };
+    }).sort((a, b) => b.grand - a.grand);
+
+    const thead = `<tr><th>SL</th><th>SUB DIVISION / TEAM</th><th>ATHLETICS</th><th>GYMNASTICS</th><th>YOGA</th><th>RELAY</th><th style="background:#15803d;">GRAND TOTAL</th><th>RANK</th></tr>`;
+    const tbody = rows.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td class="team-col">${r.tm}</td>
+        <td>${r.ath}</td>
+        <td>${r.gym}</td>
+        <td>${r.yoga}</td>
+        <td>${r.rel}</td>
+        <td style="background:#dcfce7;font-size:15px;">${r.grand}</td>
+        <td style="background:#fef08a;">${r.grand > 0 ? '#' + (i + 1) : '-'}</td>
+      </tr>`).join('');
+
+    document.getElementById('stageArea').innerHTML = `
+      <div class="master-matrix-wrap">
+        <table class="master-matrix-tbl"><thead>${thead}</thead><tbody>${tbody}</tbody></table>
+      </div>`;
+    return;
+  }
+
+  // ১-৪. নির্দিষ্ট ক্যাটাগরি শিট (ATHLETICS / GYMNASTICS / YOGA / RELAY)
+  const titleMap = {
+    ATHLETICS: "ATHLETICS RESULT SHEET (Run & Jump: 5, 3, 2)",
+    GYMNASTICS: "GYMNASTICS RESULT SHEET (5, 3, 2)",
+    YOGA: "YOGA RESULT SHEET (5, 3, 2)",
+    RELAY: "RELAY RESULT SHEET (8, 5, 3)"
+  };
+  updateBannerHeader(titleMap[catType] || catType, "Sub-Division Wise Points");
+
+  const catEvents = [...new Set(
+    rawEntriesList
+      .filter(it => classifyEventCategory(it.eventName) === catType)
+      .map(it => `${(it.section || '').trim()} - ${(it.eventName || '').trim()}`)
+  )];
+
+  const rows = teams.map(tm => {
     let totalPts = 0;
-    const evCells = events.map(evKey => {
-      const match = rawEntriesList.find(it => (it.school||'').trim() === tm && `${(it.section||'').trim()} - ${(it.eventName||'').trim()}` === evKey);
-      const r = match ? normalizeRank(match.rank || match.position || match.result) : '';
-      const pts = r === '1' ? 5 : (r === '2' ? 3 : (r === '3' ? 1 : 0));
-      totalPts += pts;
-      return `<td>${pts > 0 ? pts : ''}</td>`;
+    const cells = catEvents.map(evKey => {
+      const matches = rawEntriesList.filter(it =>
+        (it.school || '').trim() === tm &&
+        `${(it.section || '').trim()} - ${(it.eventName || '').trim()}` === evKey
+      );
+      let evPts = 0;
+      matches.forEach(m => { evPts += getPointsForRank(m.rank || m.position || m.result, catType); });
+      totalPts += evPts;
+      return `<td>${evPts > 0 ? evPts : ''}</td>`;
     }).join('');
-    return { tm, evCells, totalPts };
+    return { tm, cells, totalPts };
   }).sort((a, b) => b.totalPts - a.totalPts);
 
-  const thead = `<tr><th>SL</th><th>SUB DIVISION / TEAM</th>${events.map(e => `<th>${e}</th>`).join('')}<th>TOTAL</th><th>RANK</th></tr>`;
-  const tbody = rowsHTML.map((r, i) => `<tr><td>${i + 1}</td><td class="team-col">${r.tm}</td>${r.evCells}<td style="background:#dcfce7;">${r.totalPts}</td><td>${r.totalPts > 0 ? (i + 1) : '-'}</td></tr>`).join('');
+  const thead = `<tr><th>SL</th><th>SUB DIVISION / TEAM</th>${catEvents.map(e => `<th>${e}</th>`).join('')}<th style="background:#15803d;">TOTAL</th><th>RANK</th></tr>`;
+  const tbody = rows.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td class="team-col">${r.tm}</td>
+      ${r.cells}
+      <td style="background:#dcfce7;font-size:15px;">${r.totalPts}</td>
+      <td style="background:#fef08a;">${r.totalPts > 0 ? '#' + (i + 1) : '-'}</td>
+    </tr>`).join('');
 
   document.getElementById('stageArea').innerHTML = `
     <div class="master-matrix-wrap">
-      <table class="master-matrix-tbl">
-        <thead>${thead}</thead>
-        <tbody>${tbody}</tbody>
-      </table>
+      <table class="master-matrix-tbl"><thead>${thead}</thead><tbody>${tbody}</tbody></table>
     </div>`;
 }
+
 
 function setVisualLayer(type) {
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -991,7 +1096,7 @@ function applyIncomingSyncState(msg) {
   else if (msg.action === 'LOOP_2') fetchFirebaseOnce().then(() => startResultsLoop());
   else if (msg.action === 'DEFAULT') showDefaultLivepage(true);
   else if (msg.action === 'TOP_TEAMS') fetchFirebaseOnce().then(() => showTopTeamsAnim());
-  else if (msg.action === 'OTHERS') showOthersThankYou();
+   else if (msg.action === 'OTHERS_SHEET') renderMasterSheetByCategory(msg.catType);
   else if (msg.action === 'VIS_LAYER') setVisualLayer(msg.visType);
   else if (msg.action === 'BREAKING' && msg.event) { activeLoopId++; playBreakingPedestal5x(msg.event, activeLoopId, "Breaking Update"); }
   else if (msg.action === 'GROUP_RESULTS' && msg.events) {
