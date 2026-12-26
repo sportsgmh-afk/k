@@ -1356,19 +1356,6 @@ async function playBreakingPedestal5x(ev, runId, modeTitle = "Breaking Update", 
   }
 }
 
-async function runBreakingRecent() {
-  activeLoopId++; const runId = activeLoopId; setActiveBtn('btnNum1');
-  document.getElementById('defaultIframe').style.display = 'none';
-  await fetchFirebaseOnce();
-  if (!recentUpdatedEvent) {
-    updateBannerHeader("Breaking Update", "অপেক্ষমান...");
-    document.getElementById('stageArea').innerHTML = `<div class="top-team-card"><div style="font-size:24px;font-weight:700;color:#b91c1c;">⏳ এখনো কোনো রেজাল্ট আপডেট হয়নি</div></div>`;
-    return;
-  }
-  broadcastSyncCommand({ action: 'BREAKING', event: recentUpdatedEvent });
-  await playBreakingPedestal5x(recentUpdatedEvent, runId, "Breaking Update", true);
-}
-
 
 async function playHorizontalCardAnim(ev, runId, modeTitle = "Recent Results") {
   if (!ev || runId !== activeLoopId) return;
@@ -1447,8 +1434,10 @@ async function runBreakingRecent() {
     return;
   }
   broadcastSyncCommand({ action: 'BREAKING', event: recentUpdatedEvent });
-  await playBreakingPedestal5x(recentUpdatedEvent, runId, "Breaking Update");
+  await playBreakingPedestal5x(recentUpdatedEvent, runId, "Breaking Update", true);
 }
+
+
 
 async function startResultsLoop() {
   activeLoopId++; const runId = activeLoopId; setActiveBtn('btnNum2');
@@ -1579,12 +1568,18 @@ async function handleDropdownShow() {
       page = ((page + 1) * 5 >= comps.length) ? 0 : page + 1;
       if (!(await safeWait(5000, runId))) return;
     }
-  } else {
+   } else {
+    // নির্দিষ্ট ইভেন্টের রেজাল্ট: Loop 1 (সিঙ্গেল বড় কার্ড) + Loop 2 (৩-কলাম পেডেস্টাল) চলবে
     const ev = completedEvents.find(x => x.section === gVal && x.eventName === eVal);
-    if (!ev) { stage.innerHTML = `<div class="top-team-card"><div style="font-size:24px;font-weight:700;">রেজাল্ট এখনো প্রকাশিত হয়নি</div></div>`; return; }
-    broadcastSyncCommand({ action: 'BREAKING', event: ev });
-    await playBreakingPedestal5x(ev, runId, "Event Results");
+    if (!ev) {
+      stage.innerHTML = `<div class="top-team-card"><div style="font-size:24px;font-weight:700;">রেজাল্ট এখনো প্রকাশিত হয়নি</div></div>`;
+      return;
+    }
+    broadcastSyncCommand({ action: 'EVENT_RESULTS', event: ev });
+    await playBreakingPedestal5x(ev, runId, "Event Results", true);
   }
+
+ 
 }
 
 
@@ -1668,6 +1663,11 @@ function applyIncomingSyncState(msg) {
    else if (msg.action === 'OTHERS_SHEET') renderMasterSheetByCategory(msg.catType);
   else if (msg.action === 'VIS_LAYER') setVisualLayer(msg.visType);
   else if (msg.action === 'BREAKING' && msg.event) { activeLoopId++; playBreakingPedestal5x(msg.event, activeLoopId, "Breaking Update"); }
+     else if (msg.action === 'EVENT_RESULTS' && msg.event) {
+    activeLoopId++;
+    playBreakingPedestal5x(msg.event, activeLoopId, "Event Results", true);
+  }
+
   else if (msg.action === 'GROUP_RESULTS' && msg.events) {
     activeLoopId++; const rId = activeLoopId;
     (async () => { for (let rep = 0; rep < 5; rep++) { for (const ev of msg.events) { if (rId !== activeLoopId) return; await playHorizontalCardAnim(ev, rId, `Group Results (${msg.gVal})`); } } })();
