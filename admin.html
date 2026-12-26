@@ -128,6 +128,9 @@ body.print-sheet-mode .screen-only-title{display:none!important}
 
       <div style="text-align:right;margin-top:12px;">
         <button type="button" id="downloadSheetPdfBtn" style="background:#e65100;color:#fff;border:none;padding:9px 18px;border-radius:4px;font-weight:bold;font-size:14px;cursor:pointer;">📥 Download PDF</button>
+     
+      <button type="button" id="downloadAllEventsBtn" style="background:#1b5e20;color:#fff;border:none;padding:10px 18px;border-radius:4px;font-weight:bold;cursor:pointer;font-size:14px;margin-left:8px;">📚 Download All Events PDF</button>
+
       </div>
     </div>
   </div>
@@ -535,6 +538,124 @@ async function saveRelayResultsToDB() {
     btn.disabled = false;
   }
 }
+
+
+  document.getElementById('downloadAllEventsBtn').addEventListener('click', async function() {
+  const adm = JSON.parse(localStorage.getItem('lispoAdmin') || 'null');
+  if (!adm || !adm.sportsId) return alert("Admin session পাওয়া যায়নি!");
+
+  const btn = this;
+  const oldText = btn.innerText;
+  btn.innerText = "⏳ Preparing All Pages...";
+  btn.disabled = true;
+
+  try {
+    const dbLink = (typeof DB_URL !== 'undefined') ? DB_URL : "https://lispo8609-default-rtdb.firebaseio.com";
+    const res = await fetch(dbLink + "/entries/" + adm.sportsId + ".json?t=" + Date.now());
+    const data = (await res.json()) || {};
+    const allList = Object.values(data).filter(Boolean);
+
+    if (allList.length === 0) {
+      alert("❌ কোনো প্রতিযোগীর ডেটা পাওয়া যায়নি!");
+      return;
+    }
+
+    const groupsList = [
+      { group: "Boys 'A'", oldGroup: "বালক 'ক'", events: ["75m Run", "Long Jump", "Shuttle Race", "Yoga"], oldEvents: ['৭৫ মিটার দৌড়', 'দীর্ঘ লম্ফন', 'আলু দৌড়', 'যোগা'] },
+      { group: "Boys 'B'", oldGroup: "বালক 'খ'", events: ["100m Run", "200m Run", "High Jump", "Long Jump", "Yoga", "Gymnastics"], oldEvents: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক'] },
+      { group: "Boys 'C'", oldGroup: "বালক 'গ'", events: ["100m Run", "200m Run", "High Jump", "Long Jump", "Yoga", "Gymnastics"], oldEvents: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক'] },
+      { group: "Girls 'A'", oldGroup: "বালিকা 'ক'", events: ["75m Run", "Long Jump", "Shuttle Race", "Yoga"], oldEvents: ['৭৫ মিটার দৌড়', 'দীর্ঘ লম্ফন', 'আলু দৌড়', 'যোগা'] },
+      { group: "Girls 'B'", oldGroup: "বালিকা 'খ'", events: ["100m Run", "200m Run", "High Jump", "Long Jump", "Yoga", "Gymnastics"], oldEvents: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক'] },
+      { group: "Girls 'C'", oldGroup: "বালিকা 'গ'", events: ["100m Run", "200m Run", "High Jump", "Long Jump", "Yoga", "Gymnastics"], oldEvents: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক'] }
+    ];
+
+    let allPagesHtml = '';
+    let pageCount = 0;
+
+    groupsList.forEach(function(g) {
+      g.events.forEach(function(ev, idx) {
+        const oldEv = g.oldEvents[idx];
+        const matched = allList.filter(function(item) {
+          return (item.section === g.group || item.section === g.oldGroup) &&
+                 (item.eventName === ev || item.eventName === oldEv);
+        });
+
+        if (matched.length > 0) {
+          pageCount++;
+          let rowsHtml = '';
+          matched.forEach(function(c, i) {
+            rowsHtml += `
+              <tr>
+                <td style="text-align:center;">${i + 1}</td>
+                <td><strong>${c.name || ''}</strong></td>
+                <td>${c.fatherName || ''}</td>
+                <td>${c.originalSchool || c.school || ''}</td>
+                <td><strong>${c.school || ''}</strong></td>
+                <td style="text-align:center;">${c.dob || ''}</td>
+                <td></td>
+              </tr>`;
+          });
+
+          allPagesHtml += `
+            <div class="sheet-page">
+              <div class="sheet-top">
+                <h2>${(adm.title || '').toUpperCase()}</h2>
+                <p>Organised By: ${adm.organiser || ''} | Venue: ${adm.venue || ''} | Date: ${adm.date || ''}</p>
+                <div class="sub-tag">Group: ${g.group} &nbsp;|&nbsp; Event: ${ev}</div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:35px;">SL</th>
+                    <th>Competitor Name</th>
+                    <th>Father's Name</th>
+                    <th>School Name</th>
+                    <th>Team Name</th>
+                    <th style="width:85px;">Date of Birth</th>
+                    <th style="width:110px;">Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>`;
+        }
+      });
+    });
+
+    if (pageCount === 0) return alert("❌ কোনো ইভেন্টে প্রতিযোগী পাওয়া যায়নি!");
+
+    const w = window.open('', '_blank', 'width=950,height=850');
+    w.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>All_Events_List_${adm.sportsId}</title>
+        <style>
+          @page { size: A4 portrait; margin: 10mm; }
+          body { font-family: sans-serif; margin: 0; padding: 0; color: #000; background: #fff; }
+          .sheet-page { page-break-after: always; break-after: page; }
+          .sheet-page:last-child { page-break-after: auto; break-after: auto; }
+          .sheet-top { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 6px; margin-bottom: 10px; }
+          .sheet-top h2 { margin: 0; font-size: 18px; }
+          .sheet-top p { margin: 3px 0 5px; font-size: 12px; font-weight: bold; }
+          .sub-tag { font-size: 14px; font-weight: bold; background: #f2f2f2; display: inline-block; padding: 3px 14px; border: 1px solid #000; }
+          table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+          th, td { border: 1px solid #000; padding: 6px 5px; font-size: 11.5px; text-align: left; }
+          th { background: #eaeaea; text-align: center; font-weight: bold; }
+        </style>
+      </head>
+      <body>${allPagesHtml}</body>
+      </html>`);
+    w.document.close();
+    setTimeout(function() { w.focus(); w.print(); }, 400);
+  } catch (err) {
+    alert("❌ PDF Error: " + err.message);
+  } finally {
+    btn.innerText = oldText;
+    btn.disabled = false;
+  }
+});
 
 </script>
 </body>
