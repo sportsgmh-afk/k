@@ -56,6 +56,8 @@ body.print-sheet-mode .screen-only-title{display:none!important}
     <button type="button" id="pubFinalBtn" style="background:#ffb300;color:#000;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;font-weight:bold;">🏆 Publish Final Result</button>
     <button type="button" id="adminLockBtn" style="background:#37474f;color:#fff;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;font-weight:bold;">🔓 Lock Result</button>
     <button type="button" id="logoutBtn" style="background:#212121;color:#fff;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;font-weight:bold;">Logout</button>
+  <button type="button" class="menu-btn" onclick="openRelayPanel()">🏅 Relay Results</button>
+
   </div>
 </div>
 
@@ -159,6 +161,30 @@ body.print-sheet-mode .screen-only-title{display:none!important}
         <tbody id="rankingTableBody"></tbody>
       </table>
     </div>
+    <!-- Relay Results Upload Panel -->
+<div id="panelRelayResults" class="panel-box" style="display:none; background:#fff; padding:16px; border-radius:8px; border:2px solid #0284c7; margin-top:14px;">
+  <h3 style="margin:0 0 12px; color:#0369a1; border-bottom:2px solid #e0f2fe; padding-bottom:6px;">
+    🏅 Relay Race Results Upload (8, 5, 3 Points)
+  </h3>
+
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+    <label style="font-weight:bold; font-size:14px;">Select Relay Event:</label>
+    <select id="relayEventSelect" onchange="loadRelayTeamList()" style="flex:1; min-width:210px; padding:9px; border:2px solid #0284c7; border-radius:6px; font-weight:bold; font-size:14px;">
+      <option value="">-- Choose Relay Option --</option>
+      <option value="REL_1">Relay 1 — Relay Race Boys (B & C)</option>
+      <option value="REL_2">Relay 2 — Relay Race Girls (B & C)</option>
+    </select>
+  </div>
+
+  <div id="relayTeamsTableWrap">
+    <p style="color:#64748b; font-size:13.5px;">উপরের ড্রপডাউন থেকে <strong>Relay 1</strong> অথবা <strong>Relay 2</strong> সিলেক্ট করলে দলের তালিকা চলে আসবে।</p>
+  </div>
+
+  <button type="button" id="saveRelayBtn" onclick="saveRelayResultsToDB()" style="display:none; width:100%; margin-top:14px; padding:12px; background:#15803d; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:15px; cursor:pointer;">
+    ✅ Save Relay Results
+  </button>
+</div>
+
   </div>
 </div>
 
@@ -364,6 +390,152 @@ document.addEventListener("DOMContentLoaded", function() {
 
   fetchAllEntries();
 });
+
+  // ================= RELAY RESULTS UPLOAD LOGIC =================
+function openRelayPanel() {
+  document.querySelectorAll('.panel-box').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panelRelayResults');
+  if (panel) panel.style.display = 'block';
+  loadRelayTeamList();
+}
+
+async function loadRelayTeamList() {
+  const relType = document.getElementById('relayEventSelect').value;
+  const wrap = document.getElementById('relayTeamsTableWrap');
+  const saveBtn = document.getElementById('saveRelayBtn');
+
+  if (!relType) {
+    wrap.innerHTML = '<p style="color:#64748b;font-size:13.5px;">উপরের ড্রপডাউন থেকে <strong>Relay 1</strong> অথবা <strong>Relay 2</strong> সিলেক্ট করুন।</p>';
+    saveBtn.style.display = 'none';
+    return;
+  }
+
+  wrap.innerHTML = '<p style="color:#0369a1;font-weight:bold;">দলের তালিকা লোড হচ্ছে...</p>';
+  saveBtn.style.display = 'none';
+
+  try {
+    const res = await fetch(DB_URL + "/entries/" + adminData.sportsId + ".json?t=" + Date.now());
+    const data = (await res.json()) || {};
+    const entries = Object.values(data).filter(Boolean);
+
+    // টুর্নামেন্টে অংশগ্রহণকারী সব ইউনিক দল (Team / Sub-Division) সংগ্রহ করা
+    const uniqueTeams = [...new Set(entries.map(e => (e.school || '').trim().toUpperCase()).filter(Boolean))].sort();
+
+    if (uniqueTeams.length === 0) {
+      wrap.innerHTML = '<p style="color:#dc2626;font-weight:bold;">এখনো কোনো দল নিবন্ধিত হয়নি!</p>';
+      return;
+    }
+
+    const targetSec = relType === 'REL_1' ? 'Boys' : 'Girls';
+    const targetEv = relType === 'REL_1' ? 'Relay Race Boys' : 'Relay Race Girls';
+
+    // আগে থেকে সেভ করা রিলে রেজাল্ট থাকলে তা খুঁজে বের করা
+    const savedRanks = {};
+    entries.forEach(e => {
+      if ((e.eventName || '').trim() === targetEv && (e.section || '').trim() === targetSec && e.school) {
+        savedRanks[e.school.trim().toUpperCase()] = String(e.rank || '');
+      }
+    });
+
+    let rowsHtml = uniqueTeams.map((tm, idx) => {
+      const curRank = savedRanks[tm] || '';
+      return `
+        <tr>
+          <td style="text-align:center;font-weight:bold;padding:8px;border:1px solid #cbd5e1;">${idx + 1}</td>
+          <td style="font-weight:bold;padding:8px;border:1px solid #cbd5e1;color:#0f172a;">${tm}</td>
+          <td style="padding:6px;border:1px solid #cbd5e1;text-align:center;">
+            <select class="relay-rank-sel" data-team="${tm}" style="width:100%;padding:7px;border:1.5px solid #0284c7;border-radius:5px;font-weight:bold;">
+              <option value="">-- Select Position --</option>
+              <option value="1" ${curRank === '1' ? 'selected' : ''}>🥇 1st Position (8 Pts)</option>
+              <option value="2" ${curRank === '2' ? 'selected' : ''}>🥈 2nd Position (5 Pts)</option>
+              <option value="3" ${curRank === '3' ? 'selected' : ''}>🥉 3rd Position (3 Pts)</option>
+            </select>
+          </td>
+        </tr>`;
+    }).join('');
+
+    wrap.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead>
+          <tr style="background:#0369a1;color:#fff;">
+            <th style="width:45px;padding:8px;border:1px solid #0369a1;">SL</th>
+            <th style="text-align:left;padding:8px;border:1px solid #0369a1;">Team / Sub-Division Name</th>
+            <th style="width:190px;padding:8px;border:1px solid #0369a1;">Result Position</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
+
+    saveBtn.style.display = 'block';
+  } catch (err) {
+    wrap.innerHTML = `<p style="color:#dc2626;">Error: ${err.message}</p>`;
+  }
+}
+
+async function saveRelayResultsToDB() {
+  const relType = document.getElementById('relayEventSelect').value;
+  if (!relType) return alert("আগে Relay 1 অথবা Relay 2 সিলেক্ট করুন!");
+
+  const targetSec = relType === 'REL_1' ? 'Boys' : 'Girls';
+  const targetEv = relType === 'REL_1' ? 'Relay Race Boys' : 'Relay Race Girls';
+  const selects = document.querySelectorAll('.relay-rank-sel');
+
+  const chosenRanks = [];
+  selects.forEach(sel => {
+    if (sel.value) chosenRanks.push({ team: sel.getAttribute('data-team'), rank: sel.value });
+  });
+
+  // একই পজিশন একাধিক দলকে দেওয়া হয়েছে কি না চেক করা
+  const rankNums = chosenRanks.map(x => x.rank);
+  if (new Set(rankNums).size !== rankNums.length) {
+    return alert("⚠️ সতর্কতা: একই পজিশন (1st / 2nd / 3rd) দুটি দলকে দেওয়া যাবে না!");
+  }
+
+  const btn = document.getElementById('saveRelayBtn');
+  btn.innerText = "Saving...";
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(DB_URL + "/entries/" + adminData.sportsId + ".json?t=" + Date.now());
+    const data = (await res.json()) || {};
+
+    // আগের পুরনো রিলে এন্ট্রিগুলো মুছে নতুন রেজাল্ট সেভ করা
+    const updates = {};
+    Object.entries(data).forEach(([key, val]) => {
+      if (val && (val.eventName || '').trim() === targetEv && (val.section || '').trim() === targetSec) {
+        updates[key] = null;
+      }
+    });
+
+    const nowTs = Date.now();
+    chosenRanks.forEach((item, i) => {
+      const newKey = `RELAY_${relType}_${item.rank}_${nowTs}_${i}`;
+      updates[newKey] = {
+        name: `${item.team} Relay Team`,
+        school: item.team,
+        originalSchool: `${item.team} Sub-Division`,
+        section: targetSec,
+        eventName: targetEv,
+        rank: item.rank,
+        updatedAt: nowTs
+      };
+    });
+
+    await fetch(DB_URL + "/entries/" + adminData.sportsId + ".json", {
+      method: 'PATCH',
+      body: JSON.stringify(updates)
+    });
+
+    alert(`✅ ${targetEv}-এর রেজাল্ট সফলভাবে সেভ হয়েছে!`);
+  } catch (err) {
+    alert("সেভ করতে সমস্যা হয়েছে: " + err.message);
+  } finally {
+    btn.innerText = "✅ Save Relay Results";
+    btn.disabled = false;
+  }
+}
+
 </script>
 </body>
 </html>
