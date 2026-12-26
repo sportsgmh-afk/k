@@ -4,48 +4,244 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LiSpo - Live Sports Management & Results</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-body{font-family:sans-serif;margin:0;background:#f0f4f8;color:#222;display:flex;flex-direction:column;min-height:100vh}
-.navbar{background:linear-gradient(135deg,#f55810,#e918a0);color:#fff;padding:14px 18px;box-shadow:0 2px 6px rgba(0,0,0,0.15)}
-.nav-top{max-width:1050px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.navbar h1{margin:0;font-size:23px;letter-spacing:0.5px}
-.navbar span{font-size:12px;opacity:0.9;display:block}
-.top-switch-bar{display:flex;gap:8px;flex-wrap:wrap}
-.main-tab-btn{padding:9px 14px;border:2px solid #fff;background:rgba(255,255,255,0.15);color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;font-size:13px;transition:0.2s}
-.main-tab-btn.active{background:#fff;color:#1b5e20}
-.main-wrap{max-width:1050px;width:100%;margin:16px auto;padding:0 12px;box-sizing:border-box;flex:1}
-.view-section{display:none}
-.view-section.active{display:block}
-.card{background:#fff;padding:18px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.08);margin-bottom:18px}
-.card h2{margin-top:0;color:#1b5e20;font-size:18px;border-bottom:2px solid #e8f5e9;padding-bottom:7px;display:flex;align-items:center;gap:6px}
-.live-badge{background:#d32f2f;color:#fff;font-size:11px;padding:3px 8px;border-radius:12px;animation:pulse 1.5s infinite}
-@keyframes pulse{0%{opacity:1}50%{opacity:0.5}100%{opacity:1}}
-.sport-banner{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:1.5px solid #2e7d32;padding:14px;border-radius:8px;margin-bottom:15px;text-align:center}
-.sport-banner h3{margin:0 0 5px;color:#1b5e20;font-size:19px}
-.sport-banner p{margin:3px 0;font-size:13.5px;color:#333;font-weight:bold}
-.table-wrap{overflow-x:auto;margin-top:8px}
-.data-table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}
-.data-table th,.data-table td{border:1px solid #bbb;padding:7px 8px;text-align:left}
-.data-table th{background:#e8f5e9;color:#1b5e20;font-weight:bold;text-align:center}
-.upcoming-item{border:1.5px solid #1565c0;background:#f8fbff;padding:12px 14px;border-radius:6px;margin-bottom:10px;cursor:pointer;transition:0.2s}
-.upcoming-item:hover{background:#e3f2fd}
-.upcoming-title{font-weight:bold;color:#0d47a1;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
-.coming-soon-box{display:none;margin-top:10px;padding:12px;background:#fff8e1;border:1.5px dashed #ff8f00;border-radius:6px;font-size:13.5px;line-height:1.6}
-.coming-badge{display:inline-block;background:#ff6f00;color:#fff;padding:3px 10px;border-radius:12px;font-weight:bold;font-size:12px;margin-bottom:6px}
-.search-row{display:flex;gap:8px;margin-bottom:12px}
-.search-row input{flex:1;padding:9px;border:1.5px solid #1565c0;border-radius:4px;font-size:14px}
-.btn-sm-blue{background:#1565c0;color:#fff;border:none;padding:9px 16px;border-radius:4px;font-size:13.5px;font-weight:bold;cursor:pointer}
-.btn-sm-green{background:#2e7d32;color:#fff;border:none;padding:9px 16px;border-radius:4px;font-size:13.5px;font-weight:bold;cursor:pointer}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-bottom:16px}
-.menu-btn{padding:9px 8px;border:1.5px solid #1b5e20;background:#fff;color:#1b5e20;font-weight:bold;border-radius:5px;cursor:pointer;font-size:12.5px;text-align:center}
-.menu-btn.active{background:#1b5e20;color:#fff}
-.panel-box{display:none}
-.panel-box.active{display:block}
-.form-group{margin-bottom:11px}
-.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px;color:#444}
-.form-group input,.std-select{width:100%;padding:9px 10px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;font-size:14px}
-.footer{background:#144d18;color:#fff;text-align:center;padding:14px 10px;font-size:13px;margin-top:25px}
-.footer a{color:#ffeb3b;text-decoration:none;font-weight:bold;margin-left:6px}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: #eef2f6;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .navbar {
+    background: linear-gradient(135deg, #b91c1c 0%, #ea580c 100%);
+    color: #fff;
+    padding: 14px 18px;
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.25);
+    border-bottom: 3px solid #ffd700;
+  }
+  .nav-top {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .navbar h1 { font-size: 25px; font-weight: 700; letter-spacing: 0.5px; }
+  .navbar span { font-size: 12.5px; opacity: 0.92; display: block; }
+  .top-switch-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .main-tab-btn {
+    padding: 9px 15px;
+    border: 2px solid #fff;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: 0.2s;
+    text-decoration: none;
+  }
+  .main-tab-btn.active { background: #fff; color: #991b1b; }
+
+  /* সিঙ্গেল প্রিমিয়াম লাইভ স্ক্রিন (Director Studio Live Feed) */
+  .live-hero-wrap {
+    width: 100%;
+    max-width: 960px;
+    margin: 18px auto 6px;
+    padding: 0 12px;
+  }
+  .live-screen-header {
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    color: #ffd700;
+    padding: 8px 16px;
+    border-radius: 12px 12px 0 0;
+    font-weight: 700;
+    font-size: 14.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #0f172a;
+    border-bottom: none;
+  }
+  .live-dot-pill {
+    background: #dc2626;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    animation: pulse 1.4s infinite;
+  }
+  .single-iframe-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    border: 3px solid #0f172a;
+    background: radial-gradient(circle at center, #ff8c00 0%, #d9480f 55%, #5c0000 100%);
+  }
+  .single-iframe-box iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .main-wrap {
+    max-width: 1080px;
+    width: 100%;
+    margin: 14px auto;
+    padding: 0 12px;
+    flex: 1;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  .card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+  }
+  .card h2 {
+    color: #14532d;
+    font-size: 19px;
+    border-bottom: 2px solid #dcfce7;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .live-badge {
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.55; } 100% { opacity: 1; } }
+
+  .sport-banner {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 2px solid #16a34a;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .sport-banner h3 { margin-bottom: 5px; color: #14532d; font-size: 21px; }
+  .sport-banner p { margin: 3px 0; font-size: 14px; color: #334155; font-weight: 600; }
+
+  /* Group ও Event-wise রেজাল্ট ফিল্টার বক্স */
+  .ge-filter-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 16px 0;
+  }
+  .ge-filter-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ge-select-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .ge-select-grid { grid-template-columns: 1fr; }
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  .data-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13.5px; }
+  .data-table th, .data-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  .data-table th { background: #14532d; color: #fff; font-weight: 700; text-align: center; }
+  .data-table tr:nth-child(even) { background: #f8fafc; }
+
+  .upcoming-item {
+    border: 1.5px solid #2563eb;
+    background: #f8fafc;
+    padding: 13px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .upcoming-item:hover { background: #eff6ff; }
+  .upcoming-title {
+    font-weight: 700;
+    color: #1e3a8a;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .coming-soon-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background: #fffbeb;
+    border: 1.5px dashed #d97706;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .coming-badge {
+    display: inline-block;
+    background: #d97706;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .search-row input { flex: 1; padding: 10px; border: 1.5px solid #2563eb; border-radius: 6px; font-size: 14px; }
+  .btn-sm-blue { background: #1d4ed8; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .btn-sm-green { background: #15803d; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .menu-btn { padding: 10px 8px; border: 1.5px solid #14532d; background: #fff; color: #14532d; font-weight: 700; border-radius: 6px; cursor: pointer; font-size: 13px; text-align: center; }
+  .menu-btn.active { background: #14532d; color: #fff; }
+  .panel-box { display: none; }
+  .panel-box.active { display: block; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+  .form-group input, .std-select {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .footer { background: #0f172a; color: #e2e8f0; text-align: center; padding: 16px 10px; font-size: 13.5px; margin-top: 25px; border-top: 3px solid #ea580c; }
+  .footer a { color: #fde047; text-decoration: none; font-weight: 700; margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -56,74 +252,75 @@ body{font-family:sans-serif;margin:0;background:#f0f4f8;color:#222;display:flex;
       <h1>🏆 LiSpo</h1>
       <span>Live Sports Management & Results Portal</span>
     </div>
-            <div class="top-switch-bar">
+    <div class="top-switch-bar">
       <button type="button" class="main-tab-btn active" data-view="viewResults">🔴 Results & Upcoming Sports</button>
-      <a href="livepage.html" target="_blank" class="main-tab-btn" style="text-decoration:none;background:#d32f2f;border-color:#ffeb3b;">📺 Live Screen</a>
+      <a href="livepage.html" target="_blank" class="main-tab-btn" style="background:#991b1b;border-color:#fde047;">📺 Full Screen Live</a>
       <button type="button" class="main-tab-btn" data-view="viewAuth">🔐 Register & Login</button>
     </div>
-
   </div>
 </div>
 
-  <!-- লাইভ স্পোর্টস ব্রডকাস্ট স্ক্রিন -->
-<div style="width: 100%; max-width: 850px; margin: 15px auto; padding: 0 10px;">
-  <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.25); border: 2px solid #ffd700; background: #000;">
-    <iframe 
-      src="livepage.html" 
-      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
-      title="LiSpo Live Broadcast"
-      loading="lazy">
-    </iframe>
+<!-- ১টি মাত্র প্রিমিয়াম লাইভ স্ক্রিন (Director Studio Instant Live Feed) -->
+<div class="live-hero-wrap">
+  <div class="live-screen-header">
+    <span>📡 LISPO LIVE BROADCAST & FIELD FEED</span>
+    <span class="live-dot-pill">● LIVE SYNC</span>
   </div>
-</div>
-<!-- Live Screen 2 (Director Studio Feed) -->
-<div style="width: 100%; max-width: 850px; margin: 16px auto; padding: 0 10px;">
-  <div style="background: #1a237e; color: #ffd700; padding: 6px 14px; border-radius: 8px 8px 0 0; font-weight: bold; font-size: 14px; display: flex; justify-content: space-between;">
-    <span>📺 LIVE SCREEN 2 (Field Cam & Results)</span>
-    <span style="color: #4ade80;">● LIVE</span>
-  </div>
-  <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 0 0 10px 10px; overflow: hidden; border: 2px solid #1a237e; background: #000;">
-    <iframe 
-      src="director_studio.html?view=screen2" 
-      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+  <div class="single-iframe-box">
+    <iframe
+      id="mainLiveStudioFrame"
+      src="director_studio.html?mode=public"
       allow="camera; microphone; autoplay"
-      title="LiSpo Live Screen 2">
+      title="LiSpo Live Broadcast Screen">
     </iframe>
   </div>
 </div>
-
 
 <div class="main-wrap">
   <div id="viewResults" class="view-section active">
     <div class="card">
       <h2>🔴 Today's Live Sports <span class="live-badge">LIVE AUTO UPDATE</span></h2>
-      <div id="todayLiveContainer"><p style="color:#666;font-size:13.5px;">আজকের লাইভ স্পোর্টস লোড হচ্ছে...</p></div>
+      <div id="todayLiveContainer"><p style="color:#64748b;font-size:14px;">আজকের লাইভ স্পোর্টস লোড হচ্ছে...</p></div>
+
+      <!-- আজকের স্পোর্টসের Group ও Event-wise Results দেখার সরাসরি অপশন -->
+      <div class="ge-filter-card" id="liveGeFilterBox" style="display:none;">
+        <div class="ge-filter-title">🎯 Group & Event-wise Results (বিভাগ ও ইভেন্ট অনুযায়ী ফলাফল দেখুন)</div>
+        <div class="ge-select-grid">
+          <select id="liveGroupSelect" class="std-select">
+            <option value="">-- Select Group (বিভাগ বেছে নিন) --</option>
+          </select>
+          <select id="liveEventSelect" class="std-select">
+            <option value="">-- Select Event (ইভেন্ট বেছে নিন) --</option>
+          </select>
+        </div>
+        <div id="liveGeResultOutput"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2 style="color:#0d47a1;border-color:#e3f2fd;">📅 Upcoming Sports & Events</h2>
-      <div id="upcomingSportsContainer"><p style="color:#666;font-size:13.5px;">আসন্ন প্রতিযোগিতার তালিকা লোড হচ্ছে...</p></div>
+      <h2 style="color:#1e3a8a;border-color:#dbeafe;">📅 Upcoming Sports & Events</h2>
+      <div id="upcomingSportsContainer"><p style="color:#64748b;font-size:14px;">আসন্ন প্রতিযোগিতার তালিকা লোড হচ্ছে...</p></div>
     </div>
 
     <div class="card">
-      <h2 style="color:#1b5e20;">🔍 Search Sports Results (By Sports ID)</h2>
+      <h2 style="color:#14532d;">🔍 Search Previous Sports Results (By Sports ID)</h2>
       <div class="search-row">
         <input type="text" id="recentSearchId" placeholder="Sports ID লিখুন (যেমন: LISPO7192)">
         <button type="button" id="recentSearchBtn" class="btn-sm-blue">Search</button>
       </div>
       <div id="recentMainOutput"></div>
 
-      <div id="moreEventsSection" style="display:none;margin-top:15px;background:#f1f8e9;padding:12px;border-radius:6px;border:1px solid #c5e1a5;">
-        <strong style="display:block;margin-bottom:8px;color:#1b5e20;font-size:14px;">➕ More Events (অন্যান্য ইভেন্ট দেখুন):</strong>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div id="moreEventsSection" style="display:none;margin-top:15px;background:#f0fdf4;padding:12px;border-radius:8px;border:1.5px solid #86efac;">
+        <strong style="display:block;margin-bottom:8px;color:#14532d;font-size:14px;">➕ More Events (অন্যান্য ইভেন্ট দেখুন):</strong>
+        <div class="ge-select-grid">
           <select id="moreBivagSelect" class="std-select">
             <option value="">Select বিভাগ</option>
-            <option value="বালক 'ক'">বালক 'ক'</option>
-            <option value="বালক 'খ'">বালক 'খ'</option>
-            <option value="বালক 'গ'">বালক 'গ'</option>
-            <option value="বালিকা 'ক'">বালিকা 'ক'</option>
-            <option value="বালিকা 'খ'">বালিকা 'খ'</option>
-            <option value="বালিকা 'গ'">বালিকা 'গ'</option>
+            <option value="Boys 'A'">Boys 'A'</option>
+            <option value="Boys 'B'">Boys 'B'</option>
+            <option value="Boys 'C'">Boys 'C'</option>
+            <option value="Girls 'A'">Girls 'A'</option>
+            <option value="Girls 'B'">Girls 'B'</option>
+            <option value="Girls 'C'">Girls 'C'</option>
           </select>
           <select id="moreEventSelect" class="std-select"><option value="">Select Event</option></select>
         </div>
@@ -131,6 +328,7 @@ body{font-family:sans-serif;margin:0;background:#f0f4f8;color:#222;display:flex;
       </div>
     </div>
   </div>
+
   <div id="viewAuth" class="view-section">
     <div class="card" style="max-width:650px;margin:0 auto;">
       <div class="menu-grid">
@@ -141,7 +339,7 @@ body{font-family:sans-serif;margin:0;background:#f0f4f8;color:#222;display:flex;
       </div>
 
       <div id="panelAdminLogin" class="panel-box active">
-        <h2 style="color:#1565c0;">🛡️ Admin / Host Login</h2>
+        <h2 style="color:#1d4ed8;">🛡️ Admin / Host Login</h2>
         <div class="form-group"><label>Sports ID বা মোবাইল নম্বর:</label><input type="text" id="adminIdInput" placeholder="যেমন: LISPO7192"></div>
         <div class="form-group"><label>Admin Password:</label><input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড দিন"></div>
         <button type="button" class="btn-sm-blue" id="adminLoginBtn">Login to Dashboard</button>
@@ -182,11 +380,11 @@ body{font-family:sans-serif;margin:0;background:#f0f4f8;color:#222;display:flex;
 <div class="footer">
   © 2026 LiSpo Sports Portal. All Rights Reserved. | <a href="developer.html">⚙️ Developer Panel</a>
 </div>
-
-
-  <script>
-const DB_URL = "https://lispo8609-default-rtdb.firebaseio.com";
+<script>
+const DB_URL = "https://" + ["lispo8609-default-rtdb", "firebaseio", "com"].join(".");
 let openUpcomingIds = new Set();
+let activeLiveEntries = [];
+let activeLiveSportInfo = null;
 
 function getTodayStr() {
   const now = new Date();
@@ -195,9 +393,9 @@ function getTodayStr() {
   const d = String(now.getDate()).padStart(2, '0');
   return y + '-' + m + '-' + d;
 }
-    
+
 document.addEventListener("DOMContentLoaded", function() {
-  document.querySelectorAll('.main-tab-btn').forEach(function(btn) {
+  document.querySelectorAll('.main-tab-btn[data-view]').forEach(function(btn) {
     btn.addEventListener('click', function() {
       document.querySelectorAll('.main-tab-btn').forEach(function(b) { b.classList.remove('active'); });
       document.querySelectorAll('.view-section').forEach(function(v) { v.classList.remove('active'); });
@@ -215,6 +413,44 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
+  // আজকের লাইভ স্পোর্টসের Group & Event ফিল্টার লজিক
+  const liveGrpSel = document.getElementById('liveGroupSelect');
+  const liveEvSel = document.getElementById('liveEventSelect');
+  const liveGeOut = document.getElementById('liveGeResultOutput');
+
+  liveGrpSel.addEventListener('change', function() {
+    const chosenGrp = this.value;
+    liveEvSel.innerHTML = '<option value="">-- Select Event (ইভেন্ট বেছে নিন) --</option>';
+    liveGeOut.innerHTML = '';
+    if (!chosenGrp) return;
+
+    const evNames = [...new Set(
+      activeLiveEntries
+        .filter(e => e && (e.section || '').trim() === chosenGrp)
+        .map(e => (e.eventName || '').trim())
+        .filter(Boolean)
+    )];
+    evNames.forEach(ev => {
+      liveEvSel.innerHTML += `<option value="${ev}">${ev}</option>`;
+    });
+  });
+
+  liveEvSel.addEventListener('change', function() {
+    const chosenGrp = liveGrpSel.value;
+    const chosenEv = this.value;
+    if (!chosenGrp || !chosenEv || !activeLiveSportInfo) {
+      liveGeOut.innerHTML = '';
+      return;
+    }
+    const winners = activeLiveEntries.filter(e =>
+      e && (e.section || '').trim() === chosenGrp &&
+      (e.eventName || '').trim() === chosenEv &&
+      (e.rank == 1 || e.rank == 2 || e.rank == 3)
+    );
+    winners.sort((a, b) => Number(a.rank) - Number(b.rank));
+    liveGeOut.innerHTML = buildEventTableHtml(activeLiveSportInfo, chosenGrp, chosenEv, winners);
+  });
+
   async function loadLiveAndUpcoming() {
     const todayContainer = document.getElementById('todayLiveContainer');
     const upContainer = document.getElementById('upcomingSportsContainer');
@@ -230,24 +466,43 @@ document.addEventListener("DOMContentLoaded", function() {
       const allEntries = (await entRes.json()) || {};
       const todayList = [];
       const upcomingList = [];
+      const approvedList = [];
 
       Object.keys(allSports).forEach(function(k) {
         const sp = allSports[k];
-        if (!sp) return;
+        if (!sp || sp.status !== 'Approved') return;
         const sId = sp.sportsId || k;
-        if (sp.date === today) todayList.push({ sId: sId, ...sp });
-        else if (sp.date > today) upcomingList.push({ sId: sId, ...sp });
+        const item = { sId: sId, ...sp };
+        approvedList.push(item);
+        if (sp.date === today) todayList.push(item);
+        else if (sp.date > today) upcomingList.push(item);
       });
 
-      if (todayList.length === 0) {
-        todayContainer.innerHTML = '<p style="color:#666;font-size:14px;text-align:center;padding:12px;">আজ (' + today + ') কোনো নির্ধারিত লাইভ স্পোর্টস নেই। নিচে Upcoming Sports অথবা Search Sports দেখুন।</p>';
+      // আজকের তারিখে স্পোর্টস না থাকলে সর্বশেষ Approved স্পোর্টসটিকে সক্রিয় হিসেবে দেখাবে
+      const activeSportsToShow = todayList.length > 0 ? todayList : (approvedList.length > 0 ? [approvedList[approvedList.length - 1]] : []);
+
+      if (activeSportsToShow.length === 0) {
+        todayContainer.innerHTML = '<p style="color:#64748b;font-size:14px;text-align:center;padding:12px;">বর্তমানে কোনো লাইভ স্পোর্টস নেই। নিচে Upcoming Sports অথবা Search Sports দেখুন।</p>';
+        document.getElementById('liveGeFilterBox').style.display = 'none';
       } else {
         let liveHtml = '';
-        todayList.forEach(function(sp) {
-          const entries = Object.values(allEntries[sp.sId] || {});
+        activeSportsToShow.forEach(function(sp, idx) {
+          const entries = Object.values(allEntries[sp.sId] || {}).filter(Boolean);
+          if (idx === 0) {
+            activeLiveSportInfo = sp;
+            activeLiveEntries = entries;
+            const filterBox = document.getElementById('liveGeFilterBox');
+            filterBox.style.display = 'block';
+            const prevGrp = liveGrpSel.value;
+            const grps = [...new Set(entries.map(e => (e.section || '').trim()).filter(Boolean))];
+            liveGrpSel.innerHTML = '<option value="">-- Select Group (বিভাগ বেছে নিন) --</option>' +
+              grps.map(g => `<option value="${g}">${g}</option>`).join('');
+            if (prevGrp && grps.includes(prevGrp)) liveGrpSel.value = prevGrp;
+          }
+
           const teamMap = {};
           entries.forEach(function(e) {
-            if (!e || !e.school) return;
+            if (!e.school) return;
             const tName = e.school.trim();
             if (!teamMap[tName]) teamMap[tName] = { school: tName, first: 0, second: 0, third: 0, total: 0 };
             if (e.rank == "1") { teamMap[tName].first++; teamMap[tName].total++; }
@@ -255,128 +510,102 @@ document.addEventListener("DOMContentLoaded", function() {
             else if (e.rank == "3") { teamMap[tName].third++; teamMap[tName].total++; }
           });
 
-          const teamArr = Object.values(teamMap);
-          teamArr.sort(function(a, b) {
-            if (b.total !== a.total) return b.total - a.total;
-            if (b.first !== a.first) return b.first - a.first;
-            if (b.second !== a.second) return b.second - a.second;
-            return b.third - a.third;
-          });
+          const teamArr = Object.values(teamMap).sort((a, b) =>
+            (b.first - a.first) || (b.second - a.second) || (b.third - a.third)
+          );
 
           let rankRows = '';
           let winRank = 0;
           if (teamArr.length === 0) {
-            rankRows = '<tr><td colspan="6" style="text-align:center;color:#666;">এখনো কোনো দলের ডেটা যুক্ত হয়নি।</td></tr>';
+            rankRows = '<tr><td colspan="6" style="text-align:center;color:#64748b;">এখনো কোনো দলের ডেটা যুক্ত হয়নি।</td></tr>';
           } else {
             teamArr.forEach(function(tm) {
               let rBadge = '-', bg = '';
               if (tm.total > 0) {
                 winRank++;
                 rBadge = winRank === 1 ? '🏆 1st' : winRank === 2 ? '🥈 2nd' : winRank === 3 ? '🥉 3rd' : winRank;
-                if (winRank === 1) bg = 'background:#fffde7;';
+                if (winRank === 1) bg = 'background:#fefce8;';
               }
-              rankRows += '<tr style="' + bg + '"><td style="text-align:center;font-weight:bold;">' + rBadge + '</td><td><strong>' + tm.school + '</strong></td><td style="text-align:center;font-weight:bold;color:#b8860b;">' + tm.first + '</td><td style="text-align:center;font-weight:bold;">' + tm.second + '</td><td style="text-align:center;font-weight:bold;">' + tm.third + '</td><td style="text-align:center;font-weight:bold;background:#e8f5e9;color:#1b5e20;">' + tm.total + '</td></tr>';
+              rankRows += `<tr style="${bg}"><td style="text-align:center;font-weight:700;">${rBadge}</td><td><strong>${tm.school}</strong></td><td style="text-align:center;font-weight:700;color:#b45309;">${tm.first}</td><td style="text-align:center;font-weight:700;">${tm.second}</td><td style="text-align:center;font-weight:700;">${tm.third}</td><td style="text-align:center;font-weight:700;background:#dcfce7;color:#14532d;">${tm.total}</td></tr>`;
             });
           }
-          const winners = entries.filter(function(e) { return e && (e.rank == "1" || e.rank == "2" || e.rank == "3"); });
-          const secOrder = ["বালক 'ক'", "বালক 'খ'", "বালক 'গ'", "বালিকা 'ক'", "বালিকা 'খ'", "বালিকা 'গ'"];
-          winners.sort(function(a, b) {
-            const sd = secOrder.indexOf(a.section) - secOrder.indexOf(b.section);
-            if (sd !== 0) return sd;
-            if (a.eventName !== b.eventName) return (a.eventName || '').localeCompare(b.eventName || '');
-            return Number(a.rank) - Number(b.rank);
-          });
+
+          const winners = entries.filter(e => e.rank == "1" || e.rank == "2" || e.rank == "3");
+          winners.sort((a, b) => (a.section || '').localeCompare(b.section || '') || (a.eventName || '').localeCompare(b.eventName || '') || Number(a.rank) - Number(b.rank));
 
           let recentRows = '';
           if (winners.length === 0) {
-            recentRows = '<tr><td colspan="7" style="text-align:center;color:#666;">খেলা চলছে — ইভেন্ট শেষ হওয়ার সাথে সাথে এখানে ফলাফল যুক্ত হবে...</td></tr>';
+            recentRows = '<tr><td colspan="6" style="text-align:center;color:#64748b;">খেলা চলছে — ইভেন্ট শেষ হওয়ার সাথে সাথে এখানে ফলাফল যুক্ত হবে...</td></tr>';
           } else {
-            winners.forEach(function(w) {
+            winners.slice(0, 18).forEach(function(w) {
               const m = w.rank == 1 ? '🥇 1st' : w.rank == 2 ? '🥈 2nd' : '🥉 3rd';
-              recentRows += '<tr><td style="text-align:center;font-weight:bold;">' + (w.section || '') + '</td><td><strong>' + (w.eventName || '') + '</strong></td><td style="text-align:center;font-weight:bold;">' + m + '</td><td><strong>' + (w.name || '') + '</strong></td><td>' + (w.school || '') + '</td><td>' + (w.fatherName || '-') + '</td><td>' + (w.studentId || '-') + '</td></tr>';
+              recentRows += `<tr><td style="text-align:center;font-weight:700;">${w.section || ''}</td><td><strong>${w.eventName || ''}</strong></td><td style="text-align:center;font-weight:700;">${m}</td><td><strong>${w.name || ''}</strong></td><td>${w.school || ''}</td><td>${w.circleName || w.originalSchool || '-'}</td></tr>`;
             });
           }
 
-          liveHtml += '<div class="sport-banner">' +
-            '<h3>🏆 ' + (sp.title || 'Live Sports') + '</h3>' +
-            '<p>Organised By: ' + (sp.organiser || '') + '</p>' +
-            '<p style="font-size:12.5px;color:#1565c0;">Venue: ' + (sp.venue || '') + ' | Date: ' + sp.date + ' | ID: ' + sp.sId + '</p>' +
-            '<a href="livepage.html" target="_blank" style="display:inline-block;margin-top:8px;background:#d32f2f;color:#fff;padding:7px 16px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold;">📺 Watch Live Update Breaking Results</a>' +
-
-          '</div>' +
-          '<h4 style="margin:10px 0 5px;color:#1b5e20;">🏅 School-wise Ranking Table</h4>' +
-          '<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:60px;">Rank</th><th>School / Team Name</th><th style="width:55px;">1st</th><th style="width:55px;">2nd</th><th style="width:55px;">3rd</th><th style="width:65px;">Total</th></tr></thead><tbody>' + rankRows + '</tbody></table></div>' +
-          '<h4 style="margin:18px 0 5px;color:#1565c0;">📋 Recent Completed Events Results (Auto Updating)</h4>' +
-          '<div class="table-wrap"><table class="data-table" style="min-width:650px;"><thead><tr><th>বিভাগ</th><th>ইভেন্ট</th><th>Rank</th><th>Name</th><th>School Name</th><th>Father Name</th><th>ID</th></tr></thead><tbody>' + recentRows + '</tbody></table></div>';
+          liveHtml += `
+            <div class="sport-banner">
+              <h3>🏆 ${sp.title || 'Live Sports'}</h3>
+              <p>Organised By: ${sp.organiser || ''}</p>
+              <p style="font-size:13px;color:#1d4ed8;">Venue: ${sp.venue || ''} | Date: ${sp.date || ''} | ID: ${sp.sId}</p>
+            </div>
+            <h4 style="margin:10px 0 5px;color:#14532d;">🏅 Team / Circle Medal Ranking Table</h4>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th style="width:70px;">Rank</th><th>Team / Circle Name</th><th style="width:60px;">1st</th><th style="width:60px;">2nd</th><th style="width:60px;">3rd</th><th style="width:70px;">Total</th></tr></thead><tbody>${rankRows}</tbody></table></div>
+            <h4 style="margin:18px 0 5px;color:#1e3a8a;">📋 Recent Completed Events Results</h4>
+            <div class="table-wrap"><table class="data-table" style="min-width:620px;"><thead><tr><th>Group</th><th>Event</th><th>Rank</th><th>Name</th><th>Team</th><th>Circle / School</th></tr></thead><tbody>${recentRows}</tbody></table></div>`;
         });
         todayContainer.innerHTML = liveHtml;
       }
 
-      upcomingList.sort(function(a, b) { return (a.date || '').localeCompare(b.date || ''); });
+      upcomingList.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       if (upcomingList.length === 0) {
-        upContainer.innerHTML = '<p style="color:#666;font-size:13.5px;">বর্তমানে কোনো আসন্ন (Upcoming) স্পোর্টস তালিকাভুক্ত নেই।</p>';
+        upContainer.innerHTML = '<p style="color:#64748b;font-size:14px;">বর্তমানে কোনো আসন্ন (Upcoming) স্পোর্টস তালিকাভুক্ত নেই।</p>';
       } else {
         upContainer.innerHTML = '';
         upcomingList.forEach(function(up) {
           const isOpen = openUpcomingIds.has(up.sId);
           const div = document.createElement('div');
           div.className = 'upcoming-item';
-          div.innerHTML = '<div class="upcoming-title"><span>🏆 ' + (up.title || 'Upcoming Sports') + '</span><span style="font-size:12px;color:#1565c0;">▼ বিস্তারিত দেখুন</span></div>' +
-            '<div class="coming-soon-box" style="display:' + (isOpen ? 'block' : 'none') + ';">' +
-              '<span class="coming-badge">⏳ Coming Soon</span><br>' +
-              '<strong>Organised By:</strong> ' + (up.organiser || 'N/A') + '<br>' +
-              '<strong>📅 Date:</strong> ' + (up.date || 'TBA') + ' | <strong>⏰ Time:</strong> ' + (up.time || 'সকাল ১০ ঘটিকা') + '<br>' +
-              '<strong>📍 Venue:</strong> ' + (up.venue || 'TBA') + ' | <strong>Sports ID:</strong> ' + up.sId +
-            '</div>';
-
+          div.innerHTML = `<div class="upcoming-title"><span>🏆 ${up.title || 'Upcoming Sports'}</span><span style="font-size:12.5px;color:#1d4ed8;">▼ বিস্তারিত দেখুন</span></div>
+            <div class="coming-soon-box" style="display:${isOpen ? 'block' : 'none'};">
+              <span class="coming-badge">⏳ Coming Soon</span><br>
+              <strong>Organised By:</strong> ${up.organiser || 'N/A'}<br>
+              <strong>📅 Date:</strong> ${up.date || 'TBA'} | <strong>⏰ Time:</strong> ${up.time || 'সকাল ১০ ঘটিকা'}<br>
+              <strong>📍 Venue:</strong> ${up.venue || 'TBA'} | <strong>Sports ID:</strong> ${up.sId}
+            </div>`;
           div.addEventListener('click', function() {
             const box = div.querySelector('.coming-soon-box');
-            if (box.style.display === 'none') {
-              box.style.display = 'block';
-              openUpcomingIds.add(up.sId);
-            } else {
-              box.style.display = 'none';
-              openUpcomingIds.delete(up.sId);
-            }
+            if (box.style.display === 'none') { box.style.display = 'block'; openUpcomingIds.add(up.sId); }
+            else { box.style.display = 'none'; openUpcomingIds.delete(up.sId); }
           });
           upContainer.appendChild(div);
         });
       }
     } catch (err) {
-      todayContainer.innerHTML = '<p style="color:red;font-size:13px;">তথ্য লোড করতে সমস্যা হয়েছে: ' + err.message + '</p>';
+      todayContainer.innerHTML = '<p style="color:#dc2626;font-size:13.5px;">তথ্য লোড করতে সমস্যা হয়েছে: ' + err.message + '</p>';
     }
   }
 
   loadLiveAndUpcoming();
-  setInterval(loadLiveAndUpcoming, 10000);
-
-  const sections = [
-    {name: "বালক 'ক'", events: ['৭৫ মিটার দৌড়', 'দীর্ঘ লম্ফন', 'আলু দৌড়', 'যোগা']},
-    {name: "বালক 'খ'", events: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক']},
-    {name: "বালক 'গ'", events: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক']},
-    {name: "বালিকা 'ক'", events: ['৭৫ মিটার দৌড়', 'দীর্ঘ লম্ফন', 'আলু দৌড়', 'যোগা']},
-    {name: "বালিকা 'খ'", events: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক']},
-    {name: "বালিকা 'গ'", events: ['১০০ মিটার দৌড়', '২০০ মিটার দৌড়', 'উচ্চ লম্ফন', 'দীর্ঘ লম্ফন', 'যোগা', 'জিমন্যাস্টিক']}
-  ];
+  setInterval(loadLiveAndUpcoming, 8000);
 
   function buildEventTableHtml(sportInfo, bivag, evName, winnersList) {
     let rowsHtml = '';
     if (winnersList.length === 0) {
-      rowsHtml = '<tr><td colspan="5" style="text-align:center;color:#666;">এই ইভেন্টের ফলাফল এখনো প্রকাশিত হয়নি।</td></tr>';
+      rowsHtml = '<tr><td colspan="5" style="text-align:center;color:#64748b;">এই ইভেন্টের ফলাফল এখনো প্রকাশিত হয়নি।</td></tr>';
     } else {
       winnersList.forEach(function(w) {
         const medal = w.rank == 1 ? '🥇 1st' : w.rank == 2 ? '🥈 2nd' : '🥉 3rd';
-        rowsHtml += '<tr><td style="text-align:center;font-weight:bold;">' + medal + '</td><td><strong>' + (w.name || '') + '</strong></td><td>' + (w.school || '') + '</td><td>' + (w.fatherName || '-') + '</td><td>' + (w.studentId || '-') + '</td></tr>';
+        rowsHtml += `<tr><td style="text-align:center;font-weight:700;">${medal}</td><td><strong>${w.name || ''}</strong></td><td>${w.school || ''}</td><td>${w.circleName || '-'}</td><td>${w.originalSchool || '-'}</td></tr>`;
       });
     }
-    return '<div style="border:1.5px solid #1b5e20;border-radius:6px;padding:12px;margin-top:12px;background:#fff;">' +
-      '<div style="text-align:center;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:8px;">' +
-        '<h3 style="margin:0;color:#1b5e20;font-size:16px;">' + (sportInfo.title || 'Sports') + '</h3>' +
-        '<p style="margin:2px 0;font-size:13px;font-weight:bold;">Organized by - ' + (sportInfo.organiser || '') + '</p>' +
-        '<div style="font-size:12.5px;font-weight:bold;color:#1565c0;">বিভাগ: ' + bivag + ' | ইভেন্ট: ' + evName + '</div>' +
-      '</div>' +
-      '<div class="table-wrap"><table class="data-table"><thead><tr><th>Rank</th><th>Name</th><th>School Name</th><th>Father Name</th><th>ID</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
-    '</div>';
+    return `<div style="border:2px solid #15803d;border-radius:8px;padding:12px;margin-top:12px;background:#fff;">
+      <div style="text-align:center;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;margin-bottom:8px;">
+        <h3 style="color:#14532d;font-size:16.5px;">${sportInfo.title || 'Sports'}</h3>
+        <div style="font-size:13px;font-weight:700;color:#1d4ed8;">Group: ${bivag} | Event: ${evName}</div>
+      </div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Rank</th><th>Name</th><th>Team</th><th>Circle</th><th>School</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+    </div>`;
   }
 
   let searchedSportInfo = null;
@@ -389,7 +618,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const moreTables = document.getElementById('moreEventsTablesContainer');
 
     if (!sId) return alert("Sports ID লিখুন!");
-    out.innerHTML = '<p style="font-size:13px;color:#666;">খোঁজা হচ্ছে...</p>';
+    out.innerHTML = '<p style="font-size:13.5px;color:#64748b;">খোঁজা হচ্ছে...</p>';
     moreSec.style.display = 'none';
     moreTables.innerHTML = '';
 
@@ -397,7 +626,7 @@ document.addEventListener("DOMContentLoaded", function() {
       const reqRes = await fetch(DB_URL + "/sports_requests/" + sId + ".json");
       const info = await reqRes.json();
       if (!info) {
-        out.innerHTML = '<p style="color:#c62828;font-size:13.5px;font-weight:bold;">এই Sports ID-তে কোনো টুর্নামেন্ট পাওয়া যায়নি!</p>';
+        out.innerHTML = '<p style="color:#dc2626;font-size:14px;font-weight:700;">এই Sports ID-তে কোনো টুর্নামেন্ট পাওয়া যায়নি!</p>';
         return;
       }
       searchedSportInfo = info;
@@ -405,34 +634,37 @@ document.addEventListener("DOMContentLoaded", function() {
       const entData = await entRes.json();
       searchedSportEntries = entData ? Object.values(entData).filter(Boolean) : [];
 
-      const ranked = searchedSportEntries.filter(function(e) { return e.rank == 1 || e.rank == 2 || e.rank == 3; });
+      const grps = [...new Set(searchedSportEntries.map(e => (e.section || '').trim()).filter(Boolean))];
+      document.getElementById('moreBivagSelect').innerHTML = '<option value="">Select Group</option>' +
+        grps.map(g => `<option value="${g}">${g}</option>`).join('');
+
+      const ranked = searchedSportEntries.filter(e => e.rank == 1 || e.rank == 2 || e.rank == 3);
       if (ranked.length === 0) {
-        out.innerHTML = '<div style="border:1px solid #ccc;padding:12px;border-radius:6px;text-align:center;"><strong>' + info.title + '</strong><br><small>কোনো ইভেন্টের ফলাফল এখনো প্রকাশিত হয়নি।</small></div>';
+        out.innerHTML = `<div style="border:1.5px solid #cbd5e1;padding:12px;border-radius:8px;text-align:center;"><strong>${info.title}</strong><br><small>কোনো ইভেন্টের ফলাফল এখনো প্রকাশিত হয়নি।</small></div>`;
       } else {
         const firstEv = ranked[0];
-        const firstWinners = ranked.filter(function(e) { return e.section === firstEv.section && e.eventName === firstEv.eventName; });
-        firstWinners.sort(function(a, b) { return Number(a.rank) - Number(b.rank); });
+        const firstWinners = ranked.filter(e => e.section === firstEv.section && e.eventName === firstEv.eventName).sort((a, b) => Number(a.rank) - Number(b.rank));
         out.innerHTML = buildEventTableHtml(info, firstEv.section, firstEv.eventName, firstWinners);
       }
       moreSec.style.display = 'block';
     } catch (e) {
-      out.innerHTML = '<p style="color:red;">সমস্যা হয়েছে: ' + e.message + '</p>';
+      out.innerHTML = '<p style="color:#dc2626;">সমস্যা হয়েছে: ' + e.message + '</p>';
     }
   });
+
   document.getElementById('moreBivagSelect').addEventListener('change', function() {
     const sec = this.value;
     const evSel = document.getElementById('moreEventSelect');
     evSel.innerHTML = '<option value="">Select Event</option>';
-    const found = sections.find(function(s) { return s.name === sec; });
-    if (found) found.events.forEach(function(ev) { evSel.innerHTML += '<option value="' + ev + '">' + ev + '</option>'; });
+    const evs = [...new Set(searchedSportEntries.filter(e => (e.section || '').trim() === sec).map(e => (e.eventName || '').trim()).filter(Boolean))];
+    evs.forEach(ev => { evSel.innerHTML += `<option value="${ev}">${ev}</option>`; });
   });
 
   document.getElementById('moreEventSelect').addEventListener('change', function() {
     const sec = document.getElementById('moreBivagSelect').value;
     const evName = this.value;
     if (!sec || !evName || !searchedSportInfo) return;
-    const winners = searchedSportEntries.filter(function(e) { return e.section === sec && e.eventName === evName && (e.rank == 1 || e.rank == 2 || e.rank == 3); });
-    winners.sort(function(a, b) { return Number(a.rank) - Number(b.rank); });
+    const winners = searchedSportEntries.filter(e => (e.section || '').trim() === sec && (e.eventName || '').trim() === evName && (e.rank == 1 || e.rank == 2 || e.rank == 3)).sort((a, b) => Number(a.rank) - Number(b.rank));
     const div = document.createElement('div');
     div.innerHTML = buildEventTableHtml(searchedSportInfo, sec, evName, winners);
     document.getElementById('moreEventsTablesContainer').appendChild(div);
@@ -502,7 +734,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const adminPass = document.getElementById('hostPass').value;
 
     if (!title || !organiser || !venue || !date || !mobile || !adminPass) return alert("সবগুলো ঘর পূরণ করুন!");
-
     this.innerText = "Submitting...";
     this.disabled = true;
 
@@ -518,7 +749,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     try {
       await fetch(DB_URL + "/sports_requests/" + newSportsId + ".json", { method: 'PUT', body: JSON.stringify(reqObj) });
-      document.getElementById('hostSuccessOutput').innerHTML = '<div style="background:#e8f5e9;padding:10px;border-radius:4px;margin-top:10px;font-size:13px;">✅ আবেদন জমা হয়েছে! আপনার Sports ID: <strong>' + newSportsId + '</strong> (Status: Pending)</div>';
+      document.getElementById('hostSuccessOutput').innerHTML = '<div style="background:#dcfce7;padding:10px;border-radius:6px;margin-top:10px;font-size:13.5px;">✅ আবেদন জমা হয়েছে! আপনার Sports ID: <strong>' + newSportsId + '</strong> (Status: Pending)</div>';
     } catch (e) {
       alert("সমস্যা হয়েছে: " + e.message);
     } finally {
@@ -531,7 +762,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const query = document.getElementById('statusSearchInput').value.trim();
     const out = document.getElementById('statusResultOutput');
     if (!query) return alert("মোবাইল নম্বর অথবা Sports ID দিন!");
-    out.innerHTML = '<p style="font-size:12px;">খোঁজা হচ্ছে...</p>';
+    out.innerHTML = '<p style="font-size:12.5px;">খোঁজা হচ্ছে...</p>';
     const res = await fetch(DB_URL + "/sports_requests.json");
     const all = await res.json();
     out.innerHTML = '';
@@ -540,11 +771,11 @@ document.addEventListener("DOMContentLoaded", function() {
       Object.values(all).forEach(function(m) {
         if (m.sportsId === query || m.mobile === query) {
           count++;
-          out.innerHTML += '<div style="background:#f1f8e9;padding:10px;border-radius:4px;margin-top:8px;font-size:13px;"><strong>' + m.title + '</strong> (' + m.sportsId + ')<br>Status: <strong>' + (m.status || 'Pending') + '</strong></div>';
+          out.innerHTML += `<div style="background:#f0fdf4;padding:10px;border-radius:6px;margin-top:8px;font-size:13.5px;"><strong>${m.title}</strong> (${m.sportsId})<br>Status: <strong>${m.status || 'Pending'}</strong></div>`;
         }
       });
     }
-    if (count === 0) out.innerHTML = '<p style="color:red;font-size:13px;">কোনো আবেদন পাওয়া যায়নি!</p>';
+    if (count === 0) out.innerHTML = '<p style="color:#dc2626;font-size:13.5px;">কোনো আবেদন পাওয়া যায়নি!</p>';
   });
 
   document.getElementById('searchSportsBtn').addEventListener('click', async function() {
@@ -554,10 +785,10 @@ document.addEventListener("DOMContentLoaded", function() {
     const res = await fetch(DB_URL + "/sports_requests/" + sId + ".json");
     const info = await res.json();
     if (!info) {
-      out.innerHTML = '<p style="color:red;font-size:13px;">কোনো টুর্নামেন্ট পাওয়া যায়নি।</p>';
+      out.innerHTML = '<p style="color:#dc2626;font-size:13.5px;">কোনো টুর্নামেন্ট পাওয়া যায়নি।</p>';
       return;
     }
-    out.innerHTML = '<div style="background:#f1f8e9;padding:10px;border-radius:4px;margin-top:8px;font-size:13px;"><strong>🏆 ' + info.title + '</strong><br>Organised By: ' + info.organiser + '<br>Venue: ' + info.venue + ' | Date: ' + info.date + '<br>Status: ' + info.status + '</div>';
+    out.innerHTML = `<div style="background:#f0fdf4;padding:10px;border-radius:6px;margin-top:8px;font-size:13.5px;"><strong>🏆 ${info.title}</strong><br>Organised By: ${info.organiser}<br>Venue: ${info.venue} | Date: ${info.date}<br>Status: ${info.status}</div>`;
   });
 });
 </script>
