@@ -271,8 +271,8 @@
     width: 100%;
   }
   .bp3-cname {
-    font-size: 30px;
-    font-weight: 730;
+    font-size: 25px;
+    font-weight: 700;
     color: #111827;
     line-height: 1.1;
     white-space: nowrap;
@@ -566,6 +566,58 @@
   .tv-photo-lavender img {
     object-fit: contain !important;
     background: #ffffff !important;
+  }
+  /* Loop 1-এর সিঙ্গেল বড় পেডেস্টাল কার্ড (স্ক্রিনের ৭৫% জুড়ে ও বড় বোল্ড ফন্ট) */
+  .bp-single-ped-wrap {
+    width: 75% !important;
+    max-width: 940px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    animation: singlePedIn 0.4s ease-out;
+  }
+  @keyframes singlePedIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .bp-single-ped-wrap .ped-team-tag {
+    width: 240px !important;
+    font-size: 23px !important;
+    padding: 4px 14px !important;
+  }
+  .bp-single-ped-wrap .ped-photo-box {
+    width: 240px !important;
+    height: 245px !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    padding: 4px !important;
+  }
+  .bp-single-ped-wrap .ped-base-card {
+    width: 100% !important;
+    min-height: 118px !important;
+    padding: 12px 24px !important;
+    gap: 20px !important;
+    border-radius: 14px !important;
+  }
+  .bp-single-ped-wrap .ped-rank-circle {
+    width: 76px !important;
+    height: 76px !important;
+    font-size: 30px !important;
+    border-width: 3.5px !important;
+  }
+  .bp-single-ped-wrap .ped-name {
+    font-size: 38px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+  }
+  .bp-single-ped-wrap .ped-circle {
+    font-size: 24px !important;
+    margin-top: 2px !important;
+  }
+  .bp-single-ped-wrap .ped-school {
+    font-size: 20px !important;
+    margin-top: 2px !important;
   }
 
  
@@ -1234,15 +1286,14 @@ function renderMasterSheetByCategory(catType) {
     </div>`;
 }
 
-
-
-  async function playBreakingPedestal5x(ev, runId, modeTitle = "Breaking Update") {
+// Breaking Update: Loop 1 (4s, 3s, 3s) -> Loop 2 (3s, 3s, 3s + 3s + out = 12s) -> 10 বার পর Auto Results Loop
+async function playBreakingPedestal5x(ev, runId, modeTitle = "Breaking Update", autoFallbackToLoop = true) {
   if (!ev || runId !== activeLoopId) return;
   document.getElementById('defaultIframe').style.display = 'none';
   updateBannerHeader(modeTitle, `${ev.section} — ${ev.eventName}`);
   const stage = document.getElementById('stageArea');
 
-  const makePed = (p, rankStr, colorCls) => {
+  const makePedInner = (p, rankStr, colorCls) => {
     if (!p) return `<div class="ped-team-tag">-</div><div class="ped-photo-box">-</div><div class="ped-base-card ${colorCls}"><div class="ped-rank-circle">${rankStr}</div><div class="ped-info"><div class="ped-name">—</div></div></div>`;
     const teamTitle = p.school || p.team || "Team";
     const sch = p.originalSchool || "";
@@ -1259,24 +1310,65 @@ function renderMasterSheetByCategory(catType) {
       </div>`;
   };
 
-  for (let rep = 1; rep <= 5; rep++) {
+  // ১০ বার (10 Cycles) Loop 1 ও Loop 2 চলবে
+  for (let cycle = 1; cycle <= 10; cycle++) {
+    if (runId !== activeLoopId) return;
+
+    // === LOOP 1: 1st (4s) -> 2nd (3s) -> 3rd (3s) ===
+    const singles = [
+      { data: ev.first, rank: "1st", cls: "gold", dur: 4000 },
+      { data: ev.second, rank: "2nd", cls: "silver", dur: 3000 },
+      { data: ev.third, rank: "3rd", cls: "bronze", dur: 3000 }
+    ].filter(s => s.data);
+
+    for (const item of singles) {
+      if (runId !== activeLoopId) return;
+      stage.innerHTML = `<div class="bp-single-ped-wrap">${makePedInner(item.data, item.rank, item.cls)}</div>`;
+      if (!(await safeWait(item.dur, runId))) return;
+    }
+
+    // === LOOP 2: মোট ১২ সেকেন্ড (0s: 1st -> 3s: 2nd -> 6s: 3rd -> 9s: সবাই থাকবে 3s -> 12s: animate-out) ===
     if (runId !== activeLoopId) return;
     stage.innerHTML = `
-      <div class="bp-pedestal-grid">
-        <div class="ped-col" id="pedC1">${makePed(ev.first, "1st", "gold")}</div>
-        <div class="ped-col" id="pedC2">${makePed(ev.second, "2nd", "silver")}</div>
-        <div class="ped-col" id="pedC3">${makePed(ev.third, "3rd", "bronze")}</div>
+      <div class="bp-pedestal-grid" id="pedGridBox">
+        <div class="ped-col" id="pedC1">${makePedInner(ev.first, "1st", "gold")}</div>
+        <div class="ped-col" id="pedC2">${makePedInner(ev.second, "2nd", "silver")}</div>
+        <div class="ped-col" id="pedC3">${makePedInner(ev.third, "3rd", "bronze")}</div>
       </div>`;
 
-    await safeWait(150, runId);
+    await safeWait(100, runId);
     document.getElementById('pedC1')?.classList.add('show');
-    if (!(await safeWait(3850, runId))) return;
+    if (!(await safeWait(2900, runId))) return;
+
     document.getElementById('pedC2')?.classList.add('show');
-    if (!(await safeWait(2000, runId))) return;
+    if (!(await safeWait(3000, runId))) return;
+
     document.getElementById('pedC3')?.classList.add('show');
     if (!(await safeWait(3000, runId))) return;
+
+    document.getElementById('pedGridBox')?.classList.add('animate-out');
+    if (!(await safeWait(3000, runId))) return;
+  }
+
+  // ১০ বার চক্র শেষ হওয়ার পরও অন্য কোনো অ্যাকশন না নিলে অটো Results Loop-এ চলে যাবে
+  if (runId === activeLoopId && autoFallbackToLoop) {
+    startResultsLoop();
   }
 }
+
+async function runBreakingRecent() {
+  activeLoopId++; const runId = activeLoopId; setActiveBtn('btnNum1');
+  document.getElementById('defaultIframe').style.display = 'none';
+  await fetchFirebaseOnce();
+  if (!recentUpdatedEvent) {
+    updateBannerHeader("Breaking Update", "অপেক্ষমান...");
+    document.getElementById('stageArea').innerHTML = `<div class="top-team-card"><div style="font-size:24px;font-weight:700;color:#b91c1c;">⏳ এখনো কোনো রেজাল্ট আপডেট হয়নি</div></div>`;
+    return;
+  }
+  broadcastSyncCommand({ action: 'BREAKING', event: recentUpdatedEvent });
+  await playBreakingPedestal5x(recentUpdatedEvent, runId, "Breaking Update", true);
+}
+
 
 async function playHorizontalCardAnim(ev, runId, modeTitle = "Recent Results") {
   if (!ev || runId !== activeLoopId) return;
