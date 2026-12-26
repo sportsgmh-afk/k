@@ -1720,22 +1720,31 @@ function connectStudioSocket() {
         if (stEl) { stEl.innerText = "Status: Online"; stEl.classList.add('ok'); }
         if (wrap) wrap.innerHTML = `<img src="${msg.frame}">`;
         if (selectedCam === msg.camId) document.getElementById('bgCamImgEl').src = msg.frame;
-      } else { applyIncomingSyncState(msg); }
+      } else {
+        applyIncomingSyncState(msg);
+      }
     } catch (e) {}
   };
-  studioWs.onclose = () => setTimeout(connectStudioSocket, 2000);
+  studioWs.onclose = () => setTimeout(connectStudioSocket, 3000);
 
+  // ডাটাবেসের ওপর চাপ কমাতে শুধু হালকা টাইমস্ট্যাম্প (ts.json) চেক করা হবে
   if (isPublicViewer) {
     setInterval(async () => {
       if (!navigator.onLine) return;
       try {
-        const res = await fetch(`${DB_URL}/studio_state.json?t=${Date.now()}`);
-        const state = await res.json();
-        if (state) applyIncomingSyncState(state);
+        const tsRes = await fetch(`${DB_URL}/studio_state/ts.json`);
+        const remoteTs = await tsRes.json();
+        // শুধুমাত্র ডিরেক্টর নতুন বাটন চাপলে (remoteTs বদলালে) মূল ডেটা আনবে
+        if (remoteTs && remoteTs !== lastAppliedTs) {
+          const res = await fetch(`${DB_URL}/studio_state.json`);
+          const state = await res.json();
+          if (state) applyIncomingSyncState(state);
+        }
       } catch (e) {}
-    }, 1000);
+    }, 3500);
   }
 }
+
 
 processEntriesData();
 refreshStatusPill();
