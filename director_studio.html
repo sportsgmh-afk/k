@@ -249,19 +249,86 @@
   .bp3-card-row { display: flex; align-items: center; width: 100%; }
   .bp3-card-row.left-pic { flex-direction: row-reverse; }
   .bp3-text-box {
-    flex: 1; height: 74px; background: rgba(255,255,255,0.96); border: 3px solid #000; padding: 6px 16px;
-    display: flex; flex-direction: column; justify-content: center; box-shadow: 0 5px 12px rgba(0,0,0,0.45); overflow: hidden;
+    flex: 1;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 3px solid #000;
+    padding: 5px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
   }
-  .bp3-card-row.right-pic .bp3-text-box { border-right: none; border-radius: 10px 0 0 10px; text-align: left; }
-  .bp3-card-row.left-pic .bp3-text-box { border-left: none; border-radius: 0 10px 10px 0; text-align: left; }
-  .bp3-cname { font-size: 23px; font-weight: 700; color: #111827; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bp3-sub-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
-  .bp3-subdiv { font-size: 17px; font-weight: 700; color: #1d4ed8; }
-  .bp3-sch-tag { border: 2px solid #000; background: #fef3c7; padding: 0 8px; font-size: 15px; font-weight: 700; color: #7f1d00; border-radius: 4px; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bp3-card-row.right-pic .bp3-text-box { border-right: none; border-radius: 10px 0 0 10px; }
+  .bp3-card-row.left-pic .bp3-text-box { border-left: none; border-radius: 0 10px 10px 0; }
+
+  .bp3-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .bp3-cname {
+    font-size: 25px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    text-align: left;
+  }
+  .bp3-team-corner {
+    font-size: 19px;
+    font-weight: 700;
+    color: #14532d;
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+    border-radius: 6px;
+    padding: 1px 8px;
+    line-height: 1.1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bp3-sub-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+  }
+  .bp3-sch-tag {
+    border: 2px solid #000;
+    background: #fef3c7;
+    padding: 2px 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #7f1d00;
+    border-radius: 4px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
   .bp3-photo-sq {
-    width: 84px; height: 84px; background: #ffffff; border: 3px solid #000; border-radius: 8px; object-fit: cover;
-    display: flex; align-items: center; justify-content: center; font-size: 36px; flex-shrink: 0; box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+    width: 94px !important;
+    height: 96px !important;
+    background: #ffffff !important;
+    border: 3px solid #000 !important;
+    border-radius: 10px;
+    object-fit: contain !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+    z-index: 2;
   }
+
 
   /* স্লিম অনুভূমিক কার্ড */
   .bp-recent-list { width: 58%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
@@ -1371,7 +1438,7 @@ async function handleDropdownShow() {
   }
 
   if (opt === 'TEAM_RESULTS') {
-    if (!tmVal) return alert("⚠️ প্রথম ড্রপডাউন থেকে একটি Circle / Team সিলেক্ট করুন!");
+    if (!tmVal) return alert("⚠️ প্রথম ড্রপডাউন থেকে একটি Team সিলেক্ট করুন!");
     const teamWinners = rawEntriesList.filter(it => (it.school || '').trim() === tmVal && normalizeRank(it.rank || it.position || it.result));
     if (teamWinners.length === 0) { stage.innerHTML = `<div class="top-team-card">এই দলের কোনো বিজয়ী পাওয়া যায়নি</div>`; return; }
     broadcastSyncCommand({ action: 'TEAM_RESULTS', tmVal, winners: teamWinners });
@@ -1429,18 +1496,42 @@ async function handleDropdownShow() {
 }
 
 
-  function renderBlueprint3Competitors(sec, evName, list) {
+function renderBlueprint3Competitors(sec, evName, list) {
   updateBannerHeader("", "");
   const stage = document.getElementById('stageArea');
-  const flagHTML = `<div class="bp3-flag-banner"><div class="bp3-flag-top">${sec}, ${evName}</div><div class="bp3-flag-bot">List of Competitor</div></div>`;
+  const flagHTML = `
+    <div class="bp3-flag-banner">
+      <div class="bp3-flag-top">${sec}, ${evName}</div>
+      <div class="bp3-flag-bot">List of Competitor</div>
+    </div>`;
+
   const cardsHTML = list.map((c, idx) => {
     const sideCls = (idx % 2 === 1) ? 'left-pic' : 'right-pic';
-    const subDiv = c.subDivision || c.subdivision || sportMeta.subDivision || "";
-    const sch = c.originalSchool || c.school || "";
-    return `<div class="bp3-card-row ${sideCls}"><div class="bp3-text-box"><div class="bp3-cname">${c.name}</div><div class="bp3-sub-row"><span class="bp3-subdiv">${subDiv}</span><span class="bp3-sch-tag">${sch}</span></div></div>${getPicHTML(c, 'bp3-photo-sq')}</div>`;
+    const teamName = (c.school || '').trim();
+    const circleName = (c.circle || c.subDivision || c.subdivision || '').trim();
+    const origSch = (c.originalSchool || '').trim();
+    const schoolWithCircle = origSch
+      ? (circleName ? `${origSch} (${circleName})` : origSch)
+      : (circleName || teamName);
+
+    return `
+      <div class="bp3-card-row ${sideCls}">
+        <div class="bp3-text-box">
+          <div class="bp3-top-row">
+            <span class="bp3-cname">${c.name}</span>
+            ${teamName ? `<span class="bp3-team-corner">${teamName}</span>` : ''}
+          </div>
+          <div class="bp3-sub-row">
+            <span class="bp3-sch-tag">${schoolWithCircle}</span>
+          </div>
+        </div>
+        ${getPicHTML(c, 'bp3-photo-sq')}
+      </div>`;
   }).join('');
+
   stage.innerHTML = `<div class="bp3-comp-grid">${flagHTML}${cardsHTML}</div>`;
 }
+
 
 
 function setVisualLayer(type) {
