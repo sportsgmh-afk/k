@@ -540,7 +540,7 @@ async function saveRelayResultsToDB() {
 }
 
 
-  document.getElementById('downloadAllEventsBtn').addEventListener('click', async function() {
+document.getElementById('downloadAllEventsBtn').addEventListener('click', async function() {
   const adm = JSON.parse(localStorage.getItem('lispoAdmin') || 'null');
   if (!adm || !adm.sportsId) return alert("Admin session পাওয়া যায়নি!");
 
@@ -550,7 +550,7 @@ async function saveRelayResultsToDB() {
   btn.disabled = true;
 
   try {
-    const dbLink = (typeof DB_URL !== 'undefined') ? DB_URL : "https://lispo8609-default-rtdb.firebaseio.com";
+    const dbLink = (typeof DB_URL !== 'undefined') ? DB_URL : "https://firebaseio.com";
     const res = await fetch(dbLink + "/entries/" + adm.sportsId + ".json?t=" + Date.now());
     const data = (await res.json()) || {};
     const allList = Object.values(data).filter(Boolean);
@@ -597,11 +597,11 @@ async function saveRelayResultsToDB() {
           });
 
           allPagesHtml += `
-            <div class="sheet-page">
-              <div class="sheet-top">
+            <div class="all-ev-sheet-page">
+              <div class="all-ev-top">
                 <h2>${(adm.title || '').toUpperCase()}</h2>
                 <p>Organised By: ${adm.organiser || ''} | Venue: ${adm.venue || ''} | Date: ${adm.date || ''}</p>
-                <div class="sub-tag">Group: ${g.group} &nbsp;|&nbsp; Event: ${ev}</div>
+                <div class="all-ev-tag">Group: ${g.group} &nbsp;|&nbsp; Event: ${ev}</div>
               </div>
               <table>
                 <thead>
@@ -624,31 +624,37 @@ async function saveRelayResultsToDB() {
 
     if (pageCount === 0) return alert("❌ কোনো ইভেন্টে প্রতিযোগী পাওয়া যায়নি!");
 
-    const w = window.open('', '_blank', 'width=950,height=850');
-    w.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="UTF-8">
-        <title>All_Events_List_${adm.sportsId}</title>
-        <style>
+    // পপআপ ছাড়াই বর্তমান পেজে প্রিন্ট কন্টেইনার তৈরি করে প্রিন্ট করা
+    let printBox = document.getElementById('lispoAllEventsPrintBox');
+    if (!printBox) {
+      printBox = document.createElement('div');
+      printBox.id = 'lispoAllEventsPrintBox';
+      document.body.appendChild(printBox);
+    }
+
+    printBox.innerHTML = `
+      <style>
+        #lispoAllEventsPrintBox { display: none; }
+        @media print {
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: sans-serif; margin: 0; padding: 0; color: #000; background: #fff; }
-          .sheet-page { page-break-after: always; break-after: page; }
-          .sheet-page:last-child { page-break-after: auto; break-after: auto; }
-          .sheet-top { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 6px; margin-bottom: 10px; }
-          .sheet-top h2 { margin: 0; font-size: 18px; }
-          .sheet-top p { margin: 3px 0 5px; font-size: 12px; font-weight: bold; }
-          .sub-tag { font-size: 14px; font-weight: bold; background: #f2f2f2; display: inline-block; padding: 3px 14px; border: 1px solid #000; }
-          table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-          th, td { border: 1px solid #000; padding: 6px 5px; font-size: 11.5px; text-align: left; }
-          th { background: #eaeaea; text-align: center; font-weight: bold; }
-        </style>
-      </head>
-      <body>${allPagesHtml}</body>
-      </html>`);
-    w.document.close();
-    setTimeout(function() { w.focus(); w.print(); }, 400);
+          body > *:not(#lispoAllEventsPrintBox) { display: none !important; }
+          #lispoAllEventsPrintBox { display: block !important; width: 100%; background: #fff; color: #000; font-family: sans-serif; }
+          .all-ev-sheet-page { page-break-after: always; break-after: page; }
+          .all-ev-sheet-page:last-child { page-break-after: auto; break-after: auto; }
+          .all-ev-top { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 6px; margin-bottom: 10px; }
+          .all-ev-top h2 { margin: 0; font-size: 18px; }
+          .all-ev-top p { margin: 3px 0 5px; font-size: 12px; font-weight: bold; }
+          .all-ev-tag { font-size: 14px; font-weight: bold; background: #f2f2f2; display: inline-block; padding: 3px 14px; border: 1px solid #000; }
+          #lispoAllEventsPrintBox table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+          #lispoAllEventsPrintBox th, #lispoAllEventsPrintBox td { border: 1px solid #000; padding: 6px 5px; font-size: 11.5px; text-align: left; }
+          #lispoAllEventsPrintBox th { background: #eaeaea; text-align: center; font-weight: bold; }
+        }
+      </style>
+      ${allPagesHtml}`;
+
+    setTimeout(function() {
+      window.print();
+    }, 200);
   } catch (err) {
     alert("❌ PDF Error: " + err.message);
   } finally {
@@ -656,6 +662,7 @@ async function saveRelayResultsToDB() {
     btn.disabled = false;
   }
 });
+
 
 </script>
 </body>
