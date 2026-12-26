@@ -638,11 +638,11 @@
       <span style="cursor:pointer;color:#dc2626;" onclick="closeOthersPopup()">✖</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('ATHLETICS')">🏃 1. Athletics (Run & Jump: 5, 3, 2)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('GYMNASTICS')">🤸 2. Gymnastics (5, 3, 2)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('YOGA')">🧘 3. Yoga (5, 3, 2)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('RELAY')">🏅 4. Relay (8, 5, 3)</button>
-      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;background:#fef08a;border-color:#ca8a04;" onclick="selectOthersSheet('OVERALL')">🏆 5. Overall (Athletics + Gym + Yoga + Relay)</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('ATHLETICS')">Athletics</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('GYMNASTICS')">Gymnastics</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('YOGA')">Yoga</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;" onclick="selectOthersSheet('RELAY')">Relay</button>
+      <button type="button" class="about-opt-item" style="justify-content:center;font-size:15px;background:#fef08a;border-color:#ca8a04;" onclick="selectOthersSheet('OVERALL')"> Overall (Ath+Gym+Yoga+Relay)</button>
     </div>
   </div>
 </div>
@@ -945,7 +945,6 @@ function getPointsForRank(rankStr, cat) {
 function renderMasterSheetByCategory(catType) {
   document.getElementById('defaultIframe').style.display = 'none';
   const teams = [...new Set(rawEntriesList.map(it => (it.school || '').trim()).filter(Boolean))];
-
   const rankBadge = idx => idx === 0 ? '🏆 1st' : (idx === 1 ? '🥈 2nd' : (idx === 2 ? '🥉 3rd' : `#${idx + 1}`));
 
   // ৫. OVERALL শিট (Athletics + Gymnastics + Yoga + Relay = Grand Total)
@@ -991,16 +990,109 @@ function renderMasterSheetByCategory(catType) {
     return;
   }
 
-  // ১-৪. নির্দিষ্ট ক্যাটাগরি শিট (৩-স্তরের গ্রুপড হেডার ও লম্বালম্বি ইভেন্ট নামসহ)
+  // ১. ATHLETICS শিট (আপনার দেওয়া নির্দিষ্ট Group A, B, C ও Boys/Girls কলাম অনুযায়ী)
+  if (catType === 'ATHLETICS') {
+    updateBannerHeader("ATHLETICS RESULT SHEET (Run & Jump: 5, 3, 2)", "Sub-Division Wise Points");
+
+    const athCols = [
+      { grp: 'GROUP - A', sub: 'BOYS', label: '75 Mtr Run', key: '75' },
+      { grp: 'GROUP - A', sub: 'BOYS', label: 'Shuttle Race', key: 'shuttle' },
+      { grp: 'GROUP - A', sub: 'BOYS', label: 'Long Jump', key: 'long' },
+      { grp: 'GROUP - A', sub: 'GIRLS', label: '75 Mtr Run', key: '75' },
+      { grp: 'GROUP - A', sub: 'GIRLS', label: 'Shuttle Race', key: 'shuttle' },
+      { grp: 'GROUP - A', sub: 'GIRLS', label: 'Long Jump', key: 'long' },
+
+      { grp: 'GROUP - B', sub: 'BOYS', label: '100 Mtr', key: '100' },
+      { grp: 'GROUP - B', sub: 'BOYS', label: '200 Mtr', key: '200' },
+      { grp: 'GROUP - B', sub: 'BOYS', label: 'Long Jump', key: 'long' },
+      { grp: 'GROUP - B', sub: 'BOYS', label: 'High Jump', key: 'high' },
+      { grp: 'GROUP - B', sub: 'GIRLS', label: '100 Mtr', key: '100' },
+      { grp: 'GROUP - B', sub: 'GIRLS', label: '200 Mtr', key: '200' },
+      { grp: 'GROUP - B', sub: 'GIRLS', label: 'Long Jump', key: 'long' },
+      { grp: 'GROUP - B', sub: 'GIRLS', label: 'High Jump', key: 'high' },
+
+      { grp: 'GROUP - C', sub: 'BOYS', label: '100 Mtr', key: '100' },
+      { grp: 'GROUP - C', sub: 'BOYS', label: '200 Mtr', key: '200' },
+      { grp: 'GROUP - C', sub: 'BOYS', label: 'Long Jump', key: 'long' },
+      { grp: 'GROUP - C', sub: 'BOYS', label: 'High Jump', key: 'high' },
+      { grp: 'GROUP - C', sub: 'GIRLS', label: '100 Mtr', key: '100' },
+      { grp: 'GROUP - C', sub: 'GIRLS', label: '200 Mtr', key: '200' },
+      { grp: 'GROUP - C', sub: 'GIRLS', label: 'Long Jump', key: 'long' },
+      { grp: 'GROUP - C', sub: 'GIRLS', label: 'High Jump', key: 'high' }
+    ];
+
+    const row1 = `
+      <tr class="m-hdr-grp">
+        <th rowspan="3">SL</th><th rowspan="3">SUB-DIVISION</th>
+        <th colspan="6">GROUP - A</th><th colspan="8">GROUP - B</th><th colspan="8">GROUP - C</th>
+        <th rowspan="3" style="background:#0369a1;">TOTAL</th><th rowspan="3" style="background:#b45309;">RANK</th>
+      </tr>`;
+    const row2 = `
+      <tr class="m-hdr-sub">
+        <th colspan="3">BOYS</th><th colspan="3">GIRLS</th>
+        <th colspan="4">BOYS</th><th colspan="4">GIRLS</th>
+        <th colspan="4">BOYS</th><th colspan="4">GIRLS</th>
+      </tr>`;
+    const row3 = `<tr>${athCols.map(c => `<th class="m-hdr-ev"><div class="m-vert-txt">${c.label}</div></th>`).join('')}</tr>`;
+
+    const matchSec = (secRaw, targetGrp, targetSub) => {
+      const s = String(secRaw || '').toLowerCase();
+      const isGirl = s.includes('girl');
+      const isBoy = s.includes('boy') && !isGirl;
+      if (targetSub === 'GIRLS' && !isGirl) return false;
+      if (targetSub === 'BOYS' && !isBoy) return false;
+      // Boys/Girls শব্দটি বাদ দিয়ে Group A, B, C চেক করা যাতে Boys-এর 'B' ভুল না করে
+      const cleanGrp = s.replace(/girls?|boys?/g, '');
+      const letter = targetGrp.slice(-1).toLowerCase();
+      return new RegExp(`\\b${letter}\\b|['"]${letter}['"]`).test(cleanGrp);
+    };
+
+    const matchEv = (evRaw, key) => {
+      const e = String(evRaw || '').toLowerCase();
+      if (key === 'shuttle') return e.includes('shuttle') || e.includes('suttle');
+      return e.includes(key);
+    };
+
+    const rows = teams.map(tm => {
+      let totalPts = 0;
+      const cells = athCols.map(col => {
+        const matches = rawEntriesList.filter(it =>
+          (it.school || '').trim() === tm &&
+          matchSec(it.section, col.grp, col.sub) &&
+          matchEv(it.eventName, col.key)
+        );
+        let evPts = 0;
+        matches.forEach(m => { evPts += getPointsForRank(m.rank || m.position || m.result, 'ATHLETICS'); });
+        totalPts += evPts;
+        return `<td>${evPts > 0 ? evPts : ''}</td>`;
+      }).join('');
+      return { tm, cells, totalPts };
+    }).sort((a, b) => b.totalPts - a.totalPts);
+
+    const tbody = rows.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td class="team-col">${r.tm}</td>
+        ${r.cells}
+        <td class="col-tot-blue">${r.totalPts}</td>
+        <td class="col-rank-gold">${r.totalPts > 0 ? rankBadge(i) : '-'}</td>
+      </tr>`).join('');
+
+    document.getElementById('stageArea').innerHTML = `
+      <div class="master-matrix-wrap">
+        <table class="master-matrix-tbl"><thead>${row1}${row2}${row3}</thead><tbody>${tbody}</tbody></table>
+      </div>`;
+    return;
+  }
+
+  // ২-৪. GYMNASTICS / YOGA / RELAY শিট (Boys-এর B এড়িয়ে সঠিক গ্রুপ শনাক্তকরণসহ)
   const titleMap = {
-    ATHLETICS: "ATHLETICS RESULT SHEET (Run & Jump: 5, 3, 2)",
     GYMNASTICS: "GYMNASTICS RESULT SHEET (5, 3, 2)",
     YOGA: "YOGA RESULT SHEET (5, 3, 2)",
     RELAY: "RELAY RESULT SHEET (8, 5, 3)"
   };
   updateBannerHeader(titleMap[catType] || catType, "Sub-Division Wise Points");
 
-  // প্রতিটি ইউনিক (section + eventName) বের করে Group (A/B/C) ও Gender (BOYS/GIRLS) ভাগ করা
   const rawEvPairs = [];
   const seenKeys = new Set();
   rawEntriesList.forEach(it => {
@@ -1011,9 +1103,9 @@ function renderMasterSheetByCategory(catType) {
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
 
-    // Group (A/B/C) এবং Boys/Girls আলাদা করা
     let mainGrp = 'GENERAL', subGrp = sec.toUpperCase();
-    const m = sec.match(/['"]?([A-C])['"]?/i);
+    const cleanSec = sec.replace(/girls?|boys?/gi, '');
+    const m = cleanSec.match(/['"]?([A-C])['"]?/i);
     if (m) mainGrp = `GROUP - ${m[1].toUpperCase()}`;
     if (/girl/i.test(sec)) subGrp = 'GIRLS';
     else if (/boy/i.test(sec)) subGrp = 'BOYS';
@@ -1021,10 +1113,8 @@ function renderMasterSheetByCategory(catType) {
     rawEvPairs.push({ key, sec, ev, mainGrp, subGrp });
   });
 
-  // Group (A -> B -> C) ও Boys -> Girls ক্রমানুসারে সাজানো
   rawEvPairs.sort((a, b) => a.mainGrp.localeCompare(b.mainGrp) || a.subGrp.localeCompare(b.subGrp));
 
-  // ১ম সারি (Group colspan) ও ২য় সারি (SubGroup colspan) তৈরি
   const grpSpans = [];
   rawEvPairs.forEach(item => {
     const last = grpSpans[grpSpans.length - 1];
@@ -1076,6 +1166,7 @@ function renderMasterSheetByCategory(catType) {
       </table>
     </div>`;
 }
+
 
 
   async function playBreakingPedestal5x(ev, runId, modeTitle = "Breaking Update") {
