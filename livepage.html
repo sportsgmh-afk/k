@@ -108,11 +108,11 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 8px 18px;
+    padding: 8px 16px;
     overflow: hidden;
   }
 
-  /* ব্যানার ও Upcoming Sports (বড় ফন্ট) */
+  /* ব্যানার ও Upcoming Sports */
   .sports-title {
     font-family: 'Galada', cursive;
     font-size: clamp(2rem, 4.2vw, 3.2rem);
@@ -149,7 +149,7 @@
   @keyframes charFadeIn { to { opacity: 1; transform: translateY(0); } }
   @keyframes zoomIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
 
-  /* টপ হেডার ব্যানার (পুরো প্রস্থ জুড়ে ভরাট) */
+  /* ১ম লাল ব্যানার: Sports Title */
   .bp-top-banner {
     width: 98%;
     text-align: center;
@@ -157,73 +157,87 @@
     color: #fff200;
     border: 2.5px solid #ffd700;
     border-radius: 10px;
-    padding: 5px 26px;
+    padding: 4px 20px;
     font-weight: 700;
     font-size: clamp(1.1rem, 2.1vw, 1.65rem);
     margin-bottom: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.45);
-  }
-  .bp-event-banner {
-    width: 98%;
-    text-align: center;
-    background: #fff;
-    color: #b91c1c;
-    border: 3px double #7f1d00;
-    border-radius: 10px;
-    padding: 5px 24px;
-    font-weight: 700;
-    font-size: clamp(1.05rem, 2vw, 1.55rem);
-    margin-bottom: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  /* ব্লুপ্রিন্ট ১: ৩টি বড় ও চওড়া রেজাল্ট রো (কোনো জায়গা ফাঁকা থাকবে না) */
+  /* ২য় সাদা ব্যানার: বামদিকে Live Results & Update, ডানদিকে Group — Event */
+  .bp-event-banner {
+    width: 98%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 3px double #7f1d00;
+    border-radius: 10px;
+    padding: 4px 20px;
+    font-weight: 700;
+    font-size: clamp(1rem, 1.9vw, 1.5rem);
+    margin-bottom: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  }
+  .bp-ev-left { color: #15803d; }
+  .bp-ev-right { color: #b91c1c; }
+
+  /* ৩টি ভরাট রেজাল্ট রো (বামদিকে 1st/2nd/3rd -> মাঝে Name & School -> ডানে Team & Circle -> শেষে Photo) */
   .bp1-list {
     width: 98%;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
   .bp1-row {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(90deg, #ffffff 0%, #fff8eb 100%);
+    gap: 14px;
+    background: linear-gradient(90deg, #ffffff 0%, #fffbeb 100%);
     border: 3px solid #ffd700;
     border-radius: 12px;
-    padding: 8px 18px;
+    padding: 6px 14px;
     box-shadow: 0 6px 14px rgba(0,0,0,0.5);
     opacity: 0;
     transform: translateX(-40px);
     transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .bp1-row.show { opacity: 1; transform: translateX(0); }
-  .bp1-pic {
-    width: clamp(58px, 7vw, 82px);
-    height: clamp(58px, 7vw, 82px);
-    border-radius: 10px;
-    border: 2.5px solid #ff8c00;
-    object-fit: contain;
-    background: #fff;
+
+  /* বাম প্রান্তে গোল পজিশন ব্যাজ (1st, 2nd, 3rd) */
+  .bp1-pos-circle {
+    width: clamp(54px, 6.2vw, 76px);
+    height: clamp(54px, 6.2vw, 76px);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(28px, 3.5vw, 42px);
     flex-shrink: 0;
+    border: 3px solid #111;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35);
   }
-  .bp1-info {
-    flex: 1;
-    padding: 0 18px;
+  .pos-1 { background: linear-gradient(135deg, #fef08a, #eab308); color: #451a03; }
+  .pos-2 { background: linear-gradient(135deg, #f8fafc, #cbd5e1); color: #0f172a; }
+  .pos-3 { background: linear-gradient(135deg, #fed7aa, #d97706); color: #ffffff; }
+
+  /* মাঝখানে Name (উপরে) এবং School Name (নিচে) */
+  .bp1-mid-info {
+    flex: 1.35;
     text-align: left;
     overflow: hidden;
   }
   .bp1-name {
-    font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
     font-weight: 700;
-    font-size: clamp(1.35rem, 2.6vw, 2.15rem);
+    font-size: clamp(1.3rem, 2.45vw, 2.05rem);
     color: #111827;
     white-space: nowrap;
     overflow: hidden;
@@ -231,31 +245,60 @@
     line-height: 1.15;
   }
   .bp1-school {
-    font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
     font-weight: 700;
-    font-size: clamp(1rem, 1.9vw, 1.55rem);
+    font-size: clamp(0.95rem, 1.65vw, 1.38rem);
     color: #b91c1c;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.15;
-    margin-top: 3px;
+    margin-top: 2px;
   }
-  .bp1-pos {
-    padding: 10px 20px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: clamp(1.2rem, 2.2vw, 1.85rem);
-    text-align: center;
-    min-width: clamp(110px, 13vw, 155px);
-    flex-shrink: 0;
-    border: 2.5px solid #333;
-  }
-  .pos-1 { background: linear-gradient(135deg, #fef08a, #eab308); color: #451a03; }
-  .pos-2 { background: linear-gradient(135deg, #f8fafc, #cbd5e1); color: #0f172a; }
-  .pos-3 { background: linear-gradient(135deg, #fed7aa, #d97706); color: #ffffff; }
 
-  /* ব্লুপ্রিন্ট ২: ব্রেকিং আপডেট সিঙ্গেল বড় কার্ড (পুরো স্টেজ ভরাট) */
+  /* ডানদিকে Team Name (উপরে) এবং Circle Name (নিচে) */
+  .bp1-right-team {
+    flex: 0.95;
+    text-align: right;
+    overflow: hidden;
+    padding-right: 6px;
+    border-right: 2px dashed #cbd5e1;
+  }
+  .bp1-team-name {
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw, 1.65rem);
+    color: #14532d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.15;
+  }
+  .bp1-circle-name {
+    font-weight: 700;
+    font-size: clamp(0.9rem, 1.55vw, 1.3rem);
+    color: #1d4ed8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.15;
+    margin-top: 2px;
+  }
+
+  /* একদম ডান প্রান্তে Photo */
+  .bp1-pic {
+    width: clamp(58px, 6.8vw, 80px);
+    height: clamp(58px, 6.8vw, 80px);
+    border-radius: 10px;
+    border: 2.5px solid #000;
+    object-fit: contain;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(28px, 3.5vw, 40px);
+    flex-shrink: 0;
+  }
+
+  /* ব্রেকিং আপডেট সিঙ্গেল বড় কার্ড */
   .bp2-card {
     width: 98%;
     flex: 1;
@@ -266,33 +309,37 @@
     background: linear-gradient(145deg, #ffffff 0%, #fff4e0 100%);
     border: 4px solid #ffd700;
     border-radius: 16px;
-    padding: 20px 30px;
+    padding: 18px 28px;
     text-align: center;
     box-shadow: 0 12px 30px rgba(0,0,0,0.65);
     animation: zoomIn 0.45s ease-out;
   }
   .bp2-pos {
     display: inline-block;
-    padding: 8px 34px;
+    padding: 6px 32px;
     border-radius: 30px;
     font-weight: 700;
-    font-size: clamp(1.3rem, 2.5vw, 2rem);
-    margin-bottom: 12px;
+    font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+    margin-bottom: 10px;
     border: 2.5px solid #333;
   }
   .bp2-name {
-    font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
     font-weight: 700;
-    font-size: clamp(1.8rem, 3.8vw, 3.1rem);
+    font-size: clamp(1.8rem, 3.7vw, 3rem);
     color: #111827;
-    line-height: 1.2;
+    line-height: 1.15;
   }
   .bp2-school {
-    font-family: 'Kalpurush', 'Hind Siliguri', sans-serif;
     font-weight: 700;
-    font-size: clamp(1.3rem, 2.4vw, 2rem);
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
     color: #b91c1c;
-    margin-top: 8px;
+    margin-top: 6px;
+  }
+  .bp2-team-circle {
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw, 1.65rem);
+    color: #1d4ed8;
+    margin-top: 4px;
   }
 
   /* বটম র‍্যাংক মার্কুই ও ফুটার */
@@ -354,8 +401,7 @@
   }
 </style>
 </head>
-
-  <body>
+<body>
 
 <div class="broadcast-frame">
   <div class="bg-grid"></div>
@@ -389,10 +435,8 @@
   </div>
 </div>
 
-    <script src="firebase-config.js"></script>
-
 <script>
-/*const DB_URL = "https://" + ["lispo8609-default-rtdb", "firebaseio", "com"].join(".");*/
+const DB_URL = "https://" + ["lispo8609-default-rtdb", "firebaseio", "com"].join(".");
 let liveSports = [];
 let upcomingSports = [];
 let pastSports = [];
@@ -495,7 +539,8 @@ async function fetchEntries(firstLoad = false) {
     if (!entries) return;
 
     updateTeamRankingMarquee(entries);
-    const validList = groupEntriesToEvents(entries);
+    const curSportObj = liveSports.find(s => s.id === currentSportId);
+    const validList = groupEntriesToEvents(entries, curSportObj ? curSportObj.title : "");
 
     validList.forEach(ev => {
       const sig = `${ev.first?.name || ''}|${ev.second?.name || ''}|${ev.third?.name || ''}`;
@@ -566,41 +611,44 @@ function getAvatarHTML(person) {
   return `<div class="bp1-pic">🏃</div>`;
 }
 
-async function showBlueprint1Result(ev, runId, bannerTitle = "Live Results & Update") {
+// আপনার নতুন ব্লুপ্রিন্ট অনুযায়ী রেজাল্ট রো তৈরি
+function buildResultRowHTML(person, rowId, posLabel, posClass) {
+  if (!person) return '';
+  const schName = (person.originalSchool || person.school || '').trim();
+  const teamName = (person.school || '').trim();
+  const circName = (person.circleName || person.circle || person.subDivision || '').trim();
+
+  return `
+    <div class="bp1-row" id="${rowId}">
+      <div class="bp1-pos-circle ${posClass}">${posLabel}</div>
+      <div class="bp1-mid-info">
+        <div class="bp1-name">${person.name || ''}</div>
+        <div class="bp1-school">${schName}</div>
+      </div>
+      <div class="bp1-right-team">
+        <div class="bp1-team-name">${teamName}</div>
+        <div class="bp1-circle-name">${circName}</div>
+      </div>
+      ${getAvatarHTML(person)}
+    </div>`;
+}
+
+async function showBlueprint1Result(ev, runId, bannerLeftText = "Live Results & Update") {
   if (!ev || runId !== activeRunId) return;
   const stage = document.getElementById('stage');
+  const curSport = liveSports.find(s => s.id === currentSportId);
+  const topSportTitle = ev.sportTitle || (curSport ? curSport.title : "LiSpo Live Broadcast");
 
   stage.innerHTML = `
-    <div class="bp-top-banner">${bannerTitle}</div>
-    <div class="bp-event-banner">${ev.section} — ${ev.eventName}</div>
+    <div class="bp-top-banner">${topSportTitle}</div>
+    <div class="bp-event-banner">
+      <span class="bp-ev-left">${bannerLeftText}</span>
+      <span class="bp-ev-right">${ev.section} — ${ev.eventName}</span>
+    </div>
     <div class="bp1-list">
-      ${ev.first ? `
-      <div class="bp1-row" id="rowPos1">
-        ${getAvatarHTML(ev.first)}
-        <div class="bp1-info">
-          <div class="bp1-name">${ev.first.name}</div>
-          <div class="bp1-school">${ev.first.school}</div>
-        </div>
-        <div class="bp1-pos pos-1">🥇 1st</div>
-      </div>` : ''}
-      ${ev.second ? `
-      <div class="bp1-row" id="rowPos2">
-        ${getAvatarHTML(ev.second)}
-        <div class="bp1-info">
-          <div class="bp1-name">${ev.second.name}</div>
-          <div class="bp1-school">${ev.second.school}</div>
-        </div>
-        <div class="bp1-pos pos-2">🥈 2nd</div>
-      </div>` : ''}
-      ${ev.third ? `
-      <div class="bp1-row" id="rowPos3">
-        ${getAvatarHTML(ev.third)}
-        <div class="bp1-info">
-          <div class="bp1-name">${ev.third.name}</div>
-          <div class="bp1-school">${ev.third.school}</div>
-        </div>
-        <div class="bp1-pos pos-3">🥉 3rd</div>
-      </div>` : ''}
+      ${buildResultRowHTML(ev.first, "rowPos1", "1st", "pos-1")}
+      ${buildResultRowHTML(ev.second, "rowPos2", "2nd", "pos-2")}
+      ${buildResultRowHTML(ev.third, "rowPos3", "3rd", "pos-3")}
     </div>
   `;
 
@@ -627,6 +675,9 @@ async function showBlueprint1Result(ev, runId, bannerTitle = "Live Results & Upd
 async function showBlueprint2Breaking(ev, runId) {
   if (!ev || runId !== activeRunId) return;
   const stage = document.getElementById('stage');
+  const curSport = liveSports.find(s => s.id === currentSportId);
+  const topSportTitle = ev.sportTitle || (curSport ? curSport.title : "LiSpo Live Broadcast");
+
   const ranks = [
     { label: "🥇 1st Position", cls: "pos-1", data: ev.first, time: 4500 },
     { label: "🥈 2nd Position", cls: "pos-2", data: ev.second, time: 3500 },
@@ -635,13 +686,22 @@ async function showBlueprint2Breaking(ev, runId) {
 
   for (const r of ranks) {
     if (runId !== activeRunId) return;
+    const p = r.data;
+    const schName = (p.originalSchool || p.school || '').trim();
+    const teamName = (p.school || '').trim();
+    const circName = (p.circleName || p.circle || '').trim();
+
     stage.innerHTML = `
-      <div class="bp-top-banner">⚡ Breaking Updates ⚡</div>
-      <div class="bp-event-banner">${ev.section} — ${ev.eventName}</div>
+      <div class="bp-top-banner">${topSportTitle}</div>
+      <div class="bp-event-banner">
+        <span class="bp-ev-left">⚡ Breaking Updates ⚡</span>
+        <span class="bp-ev-right">${ev.section} — ${ev.eventName}</span>
+      </div>
       <div class="bp2-card">
         <div class="bp2-pos ${r.cls}">${r.label}</div>
-        <div class="bp2-name">${r.data.name}</div>
-        <div class="bp2-school">${r.data.school}</div>
+        <div class="bp2-name">${p.name}</div>
+        <div class="bp2-school">${schName}</div>
+        <div class="bp2-team-circle">${teamName}${circName ? ' (' + circName + ')' : ''}</div>
       </div>
     `;
     if (!(await wait(r.time, runId))) return;
@@ -701,24 +761,10 @@ async function startBroadcastLoop(runId) {
       if (liveUpdateQueue.length > 0 || runId !== activeRunId) continue;
     }
 
-    if (completedEvents.length > 0) {
-      if (liveEvIdx >= completedEvents.length) liveEvIdx = 0;
-      await showBlueprint1Result(completedEvents[liveEvIdx], runId, "Live Results & Update");
-      liveEvIdx++;
-      if (liveUpdateQueue.length > 0 || runId !== activeRunId) continue;
-    }
-
-    if (upcomingSports.length > 0) {
-      if (upIdx >= upcomingSports.length) upIdx = 0;
-      await showSportBanner(upcomingSports[upIdx], runId, "📅 UPCOMING SPORTS");
-      upIdx++;
-      if (liveUpdateQueue.length > 0 || runId !== activeRunId) continue;
-    }
-
     if (completedEvents.length === 0 && pastEventsPool.length > 0) {
       if (pastEvIdx >= pastEventsPool.length) pastEvIdx = 0;
       const pEv = pastEventsPool[pastEvIdx];
-      await showBlueprint1Result(pEv, runId, `🏆 ${pEv.sportTitle} (Results)`);
+      await showBlueprint1Result(pEv, runId, "Previous Results");
       pastEvIdx++;
     }
   }
