@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitor Passport Photo Sheet - LiSpo</title>
+<style>
+@page{size:A4 portrait;margin:7mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Roboto,sans-serif;margin:0;background:#fff8f1;color:#222}
+.top-bar{background:linear-gradient(135deg,#d84315,#ef6c00);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top-bar h2{margin:0;font-size:19px}
+.top-bar a{background:#fff;color:#bf360c;text-decoration:none;padding:7px 14px;border-radius:4px;font-weight:bold;font-size:13px}
+.control-card{max-width:1100px;margin:15px auto;background:#fff;padding:14px 18px;border-radius:8px;border:1.5px solid #e65100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.control-card select{padding:8px 12px;border:1.5px solid #e65100;border-radius:5px;font-weight:bold;font-size:14px;min-width:230px}
+.btn-print{background:#1b5e20;color:#fff;border:none;padding:10px 20px;border-radius:5px;font-size:14.5px;font-weight:bold;cursor:pointer}
+
+/* A4 Print Sheet Styling */
+.sheet-container{max-width:210mm;margin:10px auto 30px;background:#fff;padding:8mm;border:1.5px solid #ccc;box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.sheet-header{text-align:center;border-bottom:2.5px double #bf360c;padding-bottom:6px;margin-bottom:10px}
+.brand-stylish{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:900;letter-spacing:0.8px;color:#bf360c;text-transform:uppercase;margin:0}
+.brand-url{font-size:10.5px;color:#555;font-weight:bold;margin:1px 0 4px}
+.sports-stylish{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:bold;color:#111;text-transform:uppercase;margin:2px 0}
+.subdiv-badge{display:inline-block;background:#fff3e0;border:1.5px solid #e65100;color:#d84315;padding:3px 16px;border-radius:20px;font-size:13.5px;font-weight:900;margin-top:3px;letter-spacing:0.5px}
+
+/* প্রতি সারিতে ৫টি পাসপোর্ট ছবি */
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:6px;
+}
+.photo-card{
+  border:1.3px solid #222;
+  border-radius:4px;
+  padding:4px;
+  text-align:center;
+  background:#fff;
+  page-break-inside:avoid;
+  break-inside:avoid;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.ev-tag{background:#ffe0b2;color:#bf360c;font-size:8.5px;font-weight:bold;padding:1.5px 3px;border-radius:2px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.passport-frame{
+  width:32mm;
+  height:38mm;
+  margin:0 auto 4px;
+  border:1px solid #444;
+  background:#f5f5f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.passport-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.no-pic-txt{font-size:9px;color:#777;line-height:1.2}
+.details-box{
+  border-top:1px solid #444;
+  padding-top:3px;
+  font-size:8.8px;
+  line-height:1.25;
+  text-align:left;
+}
+.st-name{font-weight:900;color:#000;font-size:9.3px;text-align:center;border-bottom:0.8px dashed #999;padding-bottom:2px;margin-bottom:2px;word-wrap:break-word}
+.st-meta{color:#222;word-wrap:break-word}
+
+.sheet-footer{
+  margin-top:12px;
+  border-top:1.5px solid #bf360c;
+  padding-top:5px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:bold;
+  color:#333;
+}
+
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff}
+  .sheet-container{max-width:100%;margin:0;padding:0;border:none;box-shadow:none}
+  .ev-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .subdiv-badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+  <div class="top-bar no-print">
+  <h2>🖼️ LiSpo Passport Photo Album &amp; PDF Generator</h2>
+  <a href="admin.html">⬅️ Back to Dashboard</a>
+</div>
+
+<div class="control-card no-print">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+    <label style="font-weight:bold;color:#bf360c;">Select Sub-Division:</label>
+    <select id="sdFilterSelect">
+      <option value="ALL">-- All Sub-Divisions --</option>
+    </select>
+    <label style="font-weight:bold;color:#bf360c;">Photo Filter:</label>
+    <select id="photoOnlySelect" style="min-width:170px;">
+      <option value="ONLY_PHOTO" selected>Only With Photo</option>
+      <option value="ALL_COMP">All Competitors</option>
+    </select>
+  </div>
+  <button type="button" onclick="window.print()" class="btn-print">🖨️ Print / Download Photo PDF</button>
+</div>
+
+<div class="sheet-container">
+  <div class="sheet-header">
+    <h1 class="brand-stylish">LiSpo - Live Sports Management</h1>
+    <div class="brand-url" id="headerSiteUrl">https://github.io</div>
+    <div class="sports-stylish" id="headerSportTitle">ANNUAL SPORTS MEET</div>
+    <div class="subdiv-badge" id="headerSubDivName">SUB-DIVISION: ALL</div>
+  </div>
+
+  <div id="photoGridContainer" class="photo-grid">
+    <div style="grid-column:1/-1;text-align:center;padding:30px;font-weight:bold;">ছবি ও তথ্য লোড হচ্ছে...</div>
+  </div>
+
+  <div class="sheet-footer">
+    <span id="footerSiteUrl">🌐 https://github.io</span>
+    <span>📞 Contact No: 8609184459</span>
+  </div>
+</div>
+<script>
+const DB_URL = "https://lispo8609-default-rtdb.firebaseio.com";
+const adminData = JSON.parse(localStorage.getItem('lispoAdmin') || 'null');
+const urlSpId = new URLSearchParams(window.location.search).get('sportsId');
+const activeSportsId = (adminData && adminData.sportsId) ? adminData.sportsId : urlSpId;
+
+if (!activeSportsId) {
+  alert("❌ Sports ID পাওয়া যায়নি!");
+  window.location.href = 'index.html';
+}
+
+const cleanBaseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/'));
+document.getElementById('headerSiteUrl').innerText = cleanBaseUrl;
+document.getElementById('footerSiteUrl').innerText = "🌐 " + cleanBaseUrl;
+
+let allEntriesList = [];
+
+async function loadPhotoData() {
+  try {
+    const [spRes, entRes] = await Promise.all([
+      fetch(DB_URL + "/sports_requests/" + activeSportsId + ".json?t=" + Date.now()),
+      fetch(DB_URL + "/entries/" + activeSportsId + ".json?t=" + Date.now())
+    ]);
+
+    const spInfo = await spRes.json();
+    if (spInfo && spInfo.title) {
+      document.getElementById('headerSportTitle').innerText = spInfo.title.toUpperCase();
+    } else if (adminData && adminData.title) {
+      document.getElementById('headerSportTitle').innerText = adminData.title.toUpperCase();
+    }
+
+    const entObj = (await entRes.json()) || {};
+    allEntriesList = Object.values(entObj).filter(Boolean);
+
+    const sdSet = new Set();
+    allEntriesList.forEach(e => { if (e.school) sdSet.add(e.school.trim().toUpperCase()); });
+    const sdSel = document.getElementById('sdFilterSelect');
+    sdSel.innerHTML = '<option value="ALL">-- All Sub-Divisions --</option>' +
+      Array.from(sdSet).map(sd => `<option value="${sd}">${sd}</option>`).join('');
+
+    renderPhotoGrid();
+  } catch (err) {
+    document.getElementById('photoGridContainer').innerHTML = `<div style="grid-column:1/-1;color:red;text-align:center;">Error: ${err.message}</div>`;
+  }
+}
+
+function renderPhotoGrid() {
+  const selectedSd = document.getElementById('sdFilterSelect').value;
+  const photoMode = document.getElementById('photoOnlySelect').value;
+  const grid = document.getElementById('photoGridContainer');
+
+  document.getElementById('headerSubDivName').innerText =
+    selectedSd === "ALL" ? "ALL SUB-DIVISIONS" : ("SUB-DIVISION: " + selectedSd);
+
+  let filtered = allEntriesList.filter(e => {
+    const matchSd = selectedSd === "ALL" || (e.school || '').trim().toUpperCase() === selectedSd;
+    const matchPic = photoMode === "ALL_COMP" || (e.photo && e.photo.startsWith('data:image'));
+    return matchSd && matchPic;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#666;font-weight:bold;">এই ফিল্টারে কোনো ছবি পাওয়া যায়নি।</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => {
+    const picHtml = (c.photo && c.photo.startsWith('data:image'))
+      ? `<img src="${c.photo}" alt="Photo">`
+      : `<div class="no-pic-txt">No Photo<br>Uploaded</div>`;
+    const mob = c.contactPhone || c.hmPhone || 'N/A';
+
+    return `
+      <div class="photo-card">
+        <div class="ev-tag">${c.section || ''} • ${c.eventName || ''}</div>
+        <div class="passport-frame">${picHtml}</div>
+        <div class="details-box">
+          <div class="st-name">${c.name || ''}</div>
+          <div class="st-meta"><strong>Father:</strong> ${c.fatherName || 'N/A'}</div>
+          <div class="st-meta"><strong>Mob:</strong> ${mob}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+document.getElementById('sdFilterSelect').onchange = renderPhotoGrid;
+document.getElementById('photoOnlySelect').onchange = renderPhotoGrid;
+
+loadPhotoData();
+</script>
+</body>
+</html>
+
+  
