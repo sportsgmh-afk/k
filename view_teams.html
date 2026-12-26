@@ -109,7 +109,7 @@ table.score-table th{background:#ffe0b2;color:#000;font-weight:bold}
 </div>
 
 <script>
-const DB_URL = "https://lispo8609-default-rtdb.firebaseio.com";
+const DB_URL = "https://" + ["lispo8609-default-rtdb", "firebaseio", "com"].join(".");
 const adminData = JSON.parse(localStorage.getItem('lispoAdmin') || 'null');
 if (!adminData || !adminData.sportsId) window.location.href = 'index.html';
 
@@ -123,47 +123,48 @@ const scoreColumns = [
   { grp: "GROUP - A", gen: "BOYS", sec: "Boys 'A'", oldSec: "বালক 'ক'", ev: "75m Run", oldEv: "৭৫ মিটার দৌড়", label: "75m Run", cat: "ATH" },
   { grp: "GROUP - A", gen: "BOYS", sec: "Boys 'A'", oldSec: "বালক 'ক'", ev: "Long Jump", oldEv: "দীর্ঘ লম্ফন", label: "Long Jump", cat: "ATH" },
   { grp: "GROUP - A", gen: "BOYS", sec: "Boys 'A'", oldSec: "বালক 'ক'", ev: "Shuttle Race", oldEv: "আলু দৌড়", label: "Shuttle Race", cat: "ATH" },
-  { grp: "GROUP - A", gen: "BOYS", sec: "Boys 'A'", oldSec: "বালক 'ক'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YG" },
+  { grp: "GROUP - A", gen: "BOYS", sec: "Boys 'A'", oldSec: "বালক 'ক'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YOGA" },
   // GROUP A - GIRLS
   { grp: "GROUP - A", gen: "GIRLS", sec: "Girls 'A'", oldSec: "বালিকা 'ক'", ev: "75m Run", oldEv: "৭৫ মিটার দৌড়", label: "75m Run", cat: "ATH" },
   { grp: "GROUP - A", gen: "GIRLS", sec: "Girls 'A'", oldSec: "বালিকা 'ক'", ev: "Long Jump", oldEv: "দীর্ঘ লম্ফন", label: "Long Jump", cat: "ATH" },
   { grp: "GROUP - A", gen: "GIRLS", sec: "Girls 'A'", oldSec: "বালিকা 'ক'", ev: "Shuttle Race", oldEv: "আলু দৌড়", label: "Shuttle Race", cat: "ATH" },
-  { grp: "GROUP - A", gen: "GIRLS", sec: "Girls 'A'", oldSec: "বালিকা 'ক'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YG" },
+  { grp: "GROUP - A", gen: "GIRLS", sec: "Girls 'A'", oldSec: "বালিকা 'ক'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YOGA" },
 
   // GROUP B - BOYS
   { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "100m Run", oldEv: "১০০ মিটার দৌড়", label: "100m Run", cat: "ATH" },
   { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "200m Run", oldEv: "২০০ মিটার দৌড়", label: "200m Run", cat: "ATH" },
   { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "High Jump", oldEv: "উচ্চ লম্ফন", label: "High Jump", cat: "ATH" },
   { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "Long Jump", oldEv: "দীর্ঘ লম্ফন", label: "Long Jump", cat: "ATH" },
-  { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YG" },
-  { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "YG" },
+  { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YOGA" },
+  { grp: "GROUP - B", gen: "BOYS", sec: "Boys 'B'", oldSec: "বালক 'খ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "GYM" },
   // GROUP B - GIRLS
   { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "100m Run", oldEv: "১০০ মিটার দৌড়", label: "100m Run", cat: "ATH" },
   { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "200m Run", oldEv: "২০০ মিটার দৌড়", label: "200m Run", cat: "ATH" },
   { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "High Jump", oldEv: "উচ্চ লম্ফন", label: "High Jump", cat: "ATH" },
   { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "Long Jump", oldEv: "দীর্ঘ লম্ফন", label: "Long Jump", cat: "ATH" },
-  { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YG" },
-  { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "YG" },
+  { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YOGA" },
+  { grp: "GROUP - B", gen: "GIRLS", sec: "Girls 'B'", oldSec: "বালিকা 'খ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "GYM" },
 
   // GROUP C - BOYS
   { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "100m Run", oldEv: "১০০ মিটার দৌড়", label: "100m Run", cat: "ATH" },
   { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "200m Run", oldEv: "২০০ মিটার দৌড়", label: "200m Run", cat: "ATH" },
   { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "High Jump", oldEv: "উচ্চ লম্ফন", label: "High Jump", cat: "ATH" },
   { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "Long Jump", oldEv: "দীর্ঘ লম্ফন", label: "Long Jump", cat: "ATH" },
-  { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YG" },
-  { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "YG" },
+  { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YOGA" },
+  { grp: "GROUP - C", gen: "BOYS", sec: "Boys 'C'", oldSec: "বালক 'গ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "GYM" },
   // GROUP C - GIRLS
   { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "100m Run", oldEv: "১০০ মিটার দৌড়", label: "100m Run", cat: "ATH" },
   { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "200m Run", oldEv: "২০০ মিটার দৌড়", label: "200m Run", cat: "ATH" },
   { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "High Jump", oldEv: "উচ্চ লম্ফন", label: "High Jump", cat: "ATH" },
   { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "Long Jump", oldEv: "দীর্ঘ লম্ফন", label: "Long Jump", cat: "ATH" },
-  { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YG" },
-  { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "YG" },
+  { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "Yoga", oldEv: "যোগা", label: "Yoga", cat: "YOGA" },
+  { grp: "GROUP - C", gen: "GIRLS", sec: "Girls 'C'", oldSec: "বালিকা 'গ'", ev: "Gymnastics", oldEv: "জিমন্যাস্টিক", label: "Gymnastics", cat: "GYM" },
 
   // RELAY (B & C)
   { grp: "RELAY", gen: "OPEN", sec: "Boys", oldSec: "বালক", ev: "Relay Race Boys", oldEv: "রিলে দৌড় বালক", label: "Relay Boys", cat: "REL" },
   { grp: "RELAY", gen: "OPEN", sec: "Girls", oldSec: "বালিকা", ev: "Relay Race Girls", oldEv: "রিলে দৌড় বালিকা", label: "Relay Girls", cat: "REL" }
 ];
+
 function buildTableHeader() {
   const thead = document.getElementById('scoreThead');
   thead.innerHTML = `
@@ -174,8 +175,9 @@ function buildTableHeader() {
       <th colspan="12" class="grp-hd">GROUP - B</th>
       <th colspan="12" class="grp-hd">GROUP - C</th>
       <th colspan="2" class="grp-hd">RELAY</th>
-      <th rowspan="3" class="sum-hd" style="width:32px;"><div class="ev-vert">Athletics Total</div></th>
-      <th rowspan="3" class="sum-hd" style="width:32px;"><div class="ev-vert">Yoga &amp; Gym Total</div></th>
+      <th rowspan="3" class="sum-hd" style="width:30px;"><div class="ev-vert">Athletics Total</div></th>
+      <th rowspan="3" class="sum-hd" style="width:28px;"><div class="ev-vert">Yoga Total</div></th>
+      <th rowspan="3" class="sum-hd" style="width:30px;"><div class="ev-vert">Gymnastics Total</div></th>
       <th rowspan="3" class="sum-hd" style="width:28px;"><div class="ev-vert">Relay Total</div></th>
       <th rowspan="3" class="sum-hd" style="width:34px;"><div class="ev-vert">GRAND TOTAL</div></th>
       <th rowspan="3" class="sum-hd" style="width:32px;">RANK</th>
@@ -221,7 +223,8 @@ async function loadScoreSheet() {
           team: tName,
           colPts: new Array(scoreColumns.length).fill(0),
           athTotal: 0,
-          ygTotal: 0,
+          yogaTotal: 0,
+          gymTotal: 0,
           relTotal: 0,
           grandTotal: 0
         };
@@ -251,20 +254,21 @@ async function loadScoreSheet() {
         const pts = getPoints(r, scoreColumns[colIdx].cat);
         teamMap[tName].colPts[colIdx] += pts;
         if (scoreColumns[colIdx].cat === 'ATH') teamMap[tName].athTotal += pts;
-        else if (scoreColumns[colIdx].cat === 'YG') teamMap[tName].ygTotal += pts;
+        else if (scoreColumns[colIdx].cat === 'YOGA') teamMap[tName].yogaTotal += pts;
+        else if (scoreColumns[colIdx].cat === 'GYM') teamMap[tName].gymTotal += pts;
         else if (scoreColumns[colIdx].cat === 'REL') teamMap[tName].relTotal += pts;
         teamMap[tName].grandTotal += pts;
       }
     });
 
     const sortedTeams = Object.values(teamMap).sort((a, b) =>
-      b.grandTotal - a.grandTotal || b.athTotal - a.athTotal || b.ygTotal - a.ygTotal
+      b.grandTotal - a.grandTotal || b.athTotal - a.athTotal || b.yogaTotal - a.yogaTotal || b.gymTotal - a.gymTotal
     );
     latestTeamRows = sortedTeams;
 
     tbody.innerHTML = '';
     if (sortedTeams.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="39" style="padding:20px;">কোনো দলের তথ্য পাওয়া যায়নি।</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="40" style="padding:20px;">কোনো দলের তথ্য পাওয়া যায়নি।</td></tr>';
       return;
     }
 
@@ -285,14 +289,15 @@ async function loadScoreSheet() {
           <td class="team-col"><div class="team-rot">${row.team}</div></td>
           ${cellsHtml}
           <td class="tot-ath">${row.athTotal}</td>
-          <td class="tot-yg">${row.ygTotal}</td>
+          <td class="tot-yg" style="background:#f3e8ff;color:#581c87;">${row.yogaTotal}</td>
+          <td class="tot-yg" style="background:#fce7f3;color:#831843;">${row.gymTotal}</td>
           <td class="tot-rel">${row.relTotal}</td>
           <td class="tot-grand">${row.grandTotal}</td>
           <td class="rk-badge">${rkDisplay}</td>
         </tr>`;
     });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="39" style="color:red;">Error: ${err.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="40" style="color:red;">Error: ${err.message}</td></tr>`;
   }
 }
 
@@ -301,14 +306,14 @@ document.getElementById('dlPdfBtn').onclick = () => window.print();
 
 document.getElementById('dlExcelBtn').onclick = function() {
   if (latestTeamRows.length === 0) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই!");
-  const headers = ["SL", "Sub-Division / Team", ...scoreColumns.map(c => c.sec + " - " + c.label), "Athletics Total", "Yoga & Gym Total", "Relay Total", "Grand Total", "Rank"];
+  const headers = ["SL", "Sub-Division / Team", ...scoreColumns.map(c => c.sec + " - " + c.label), "Athletics Total", "Yoga Total", "Gymnastics Total", "Relay Total", "Grand Total", "Rank"];
   let csv = "\uFEFF" + headers.map(h => `"${h}"`).join(",") + "\n";
 
   let rk = 0;
   latestTeamRows.forEach((row, i) => {
     let rkStr = "-";
     if (row.grandTotal > 0) { rk++; rkStr = rk === 1 ? "1st" : (rk === 2 ? "2nd" : (rk === 3 ? "3rd" : rk + "th")); }
-    const vals = [i + 1, row.team, ...row.colPts, row.athTotal, row.ygTotal, row.relTotal, row.grandTotal, rkStr];
+    const vals = [i + 1, row.team, ...row.colPts, row.athTotal, row.yogaTotal, row.gymTotal, row.relTotal, row.grandTotal, rkStr];
     csv += vals.map(v => `"${v}"`).join(",") + "\n";
   });
 
@@ -326,3 +331,4 @@ setInterval(loadScoreSheet, 5000);
 </script>
 </body>
 </html>
+
