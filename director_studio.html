@@ -853,7 +853,13 @@ function setBroadcastState(st) { isBroadcasting = st; refreshStatusPill(); }
 
 function broadcastSyncCommand(payload) {
   if (isPublicViewer) return;
-  const fullData = { type: 'sync', selectedCam, ts: Date.now(), ...payload };
+  const fullData = {
+    type: 'sync',
+    sportsId: sportMeta.id || new URLSearchParams(window.location.search).get('sportsId') || '',
+    selectedCam,
+    ts: Date.now(),
+    ...payload
+  };
   if (localSyncChannel) localSyncChannel.postMessage(fullData);
   if (studioWs && studioWs.readyState === WebSocket.OPEN) studioWs.send(JSON.stringify(fullData));
   if (navigator.onLine) {
@@ -1655,6 +1661,12 @@ function applyIncomingSyncState(msg) {
   if (msg.ts && msg.ts === lastAppliedTs) return;
   if (msg.ts) lastAppliedTs = msg.ts;
   if (msg.selectedCam) selectedCam = msg.selectedCam;
+
+   if (msg.sportsId && sportMeta.id !== msg.sportsId) {
+    sportMeta.id = msg.sportsId;
+    fetchFirebaseOnce();
+  }
+
 
   if (msg.action === 'ABOUT_CUSTOM') renderAboutCustomOverlay(msg.loc, msg.text);
   else if (msg.action === 'LOOP_2') fetchFirebaseOnce().then(() => startResultsLoop());
