@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay Results Manager - LiSpo</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;margin:0;background:#fff8f1;color:#222}
+.top-header{background:linear-gradient(135deg,#d84315,#ef6c00);color:#fff;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top-header h2{margin:0;font-size:20px}
+.top-header p{margin:3px 0 0;font-size:12.5px;opacity:0.95}
+.top-header a{background:#fff;color:#bf360c;text-decoration:none;padding:8px 14px;border-radius:4px;font-weight:bold;font-size:13px}
+.container{max-width:960px;margin:20px auto;padding:0 12px}
+.relay-card{background:#fff;border:2px solid #e65100;border-radius:10px;padding:18px;margin-bottom:20px;box-shadow:0 3px 12px rgba(216,67,21,0.1)}
+.relay-card h3{margin-top:0;color:#bf360c;border-bottom:2px solid #ffe0b2;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.pts-pill{background:#fff3e0;border:1px solid #ef6c00;color:#d84315;padding:3px 10px;border-radius:14px;font-size:12px;font-weight:bold}
+.rank-row{display:grid;grid-template-columns:130px 1fr 1.4fr;gap:10px;align-items:center;padding:10px;border-radius:6px;margin-bottom:10px;border:1px solid #ddd}
+.rk-1{background:#fffde7;border-color:#fbc02d}
+.rk-2{background:#f5f5f5;border-color:#bdbdbd}
+.rk-3{background:#fbe9e7;border-color:#ffab91}
+.rk-label{font-weight:900;font-size:15px}
+select,input[type="text"]{width:100%;padding:9px;border:1.5px solid #e65100;border-radius:5px;font-size:14px;font-weight:bold;text-transform:uppercase}
+.btn-save{width:100%;background:linear-gradient(135deg,#2e7d32,#388e3c);color:#fff;border:none;padding:13px;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 3px 10px rgba(46,125,50,0.25)}
+@media(max-width:650px){
+  .rank-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div>
+    <h2 id="sportTitle">🏃‍♂️ Relay Race Results Manager</h2>
+    <p id="sportSub">Loading...</p>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <a href="view_teams.html">📊 View Overall Score Sheet</a>
+    <a href="admin.html">⬅️ Dashboard</a>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Boys Relay Card -->
+  <div class="relay-card">
+    <h3>
+      <span>🏃‍♂️ RELAY RACE — BOYS (Group B &amp; C)</span>
+      <span class="pts-pill">Points: 1st = 8 | 2nd = 5 | 3rd = 3</span>
+    </h3>
+
+    <div class="rank-row rk-1">
+      <div class="rk-label" style="color:#b8860b;">🥇 1st Position</div>
+      <select id="boys1Team"><option value="">-- Select Sub-Division / Team --</option></select>
+      <input type="text" id="boys1Names" placeholder="4 Runners Names (ঐচ্ছিক, কমা দিয়ে লিখুন)">
+    </div>
+
+    <div class="rank-row rk-2">
+      <div class="rk-label" style="color:#424242;">🥈 2nd Position</div>
+      <select id="boys2Team"><option value="">-- Select Sub-Division / Team --</option></select>
+      <input type="text" id="boys2Names" placeholder="4 Runners Names (ঐচ্ছিক, কমা দিয়ে লিখুন)">
+    </div>
+
+    <div class="rank-row rk-3">
+      <div class="rk-label" style="color:#bf360c;">🥉 3rd Position</div>
+      <select id="boys3Team"><option value="">-- Select Sub-Division / Team --</option></select>
+      <input type="text" id="boys3Names" placeholder="4 Runners Names (ঐচ্ছিক, কমা দিয়ে লিখুন)">
+    </div>
+  </div>
+
+  <!-- Girls Relay Card -->
+  <div class="relay-card">
+    <h3>
+      <span>🏃‍♀️ RELAY RACE — GIRLS (Group B &amp; C)</span>
+      <span class="pts-pill">Points: 1st = 8 | 2nd = 5 | 3rd = 3</span>
+    </h3>
+
+    <div class="rank-row rk-1">
+      <div class="rk-label" style="color:#b8860b;">🥇 1st Position</div>
+      <select id="girls1Team"><option value="">-- Select Sub-Division / Team --</option></select>
+      <input type="text" id="girls1Names" placeholder="4 Runners Names (ঐচ্ছিক, কমা দিয়ে লিখুন)">
+    </div>
+
+    <div class="rank-row rk-2">
+      <div class="rk-label" style="color:#424242;">🥈 2nd Position</div>
+      <select id="girls2Team"><option value="">-- Select Sub-Division / Team --</option></select>
+      <input type="text" id="girls2Names" placeholder="4 Runners Names (ঐচ্ছিক, কমা দিয়ে লিখুন)">
+    </div>
+
+    <div class="rank-row rk-3">
+      <div class="rk-label" style="color:#bf360c;">🥉 3rd Position</div>
+      <select id="girls3Team"><option value="">-- Select Sub-Division / Team --</option></select>
+      <input type="text" id="girls3Names" placeholder="4 Runners Names (ঐচ্ছিক, কমা দিয়ে লিখুন)">
+    </div>
+  </div>
+
+  <button type="button" id="saveRelayBtn" class="btn-save">💾 Save Relay Results &amp; Update Score Sheet</button>
+</div>
+<script>
+const DB_URL = "https://firebaseio.com";
+const adminData = JSON.parse(localStorage.getItem('lispoAdmin') || 'null');
+if (!adminData || !adminData.sportsId) window.location.href = 'index.html';
+
+document.getElementById('sportTitle').innerText = "🏃‍♂️ Relay Race Results — " + (adminData.title || '');
+document.getElementById('sportSub').innerText = "Organiser: " + (adminData.organiser || '') + " | Sports ID: " + adminData.sportsId;
+
+let existingRelayKeys = [];
+
+async function initRelayPage() {
+  try {
+    const [entRes, sdRes] = await Promise.all([
+      fetch(DB_URL + "/entries/" + adminData.sportsId + ".json?t=" + Date.now()),
+      fetch(DB_URL + "/subdivisions/" + adminData.sportsId + ".json?t=" + Date.now())
+    ]);
+
+    const entriesObj = (await entRes.json()) || {};
+    const sdObj = (await sdRes.json()) || {};
+
+    const teamSet = new Set();
+    Object.values(sdObj).forEach(s => { if (s && s.subDivName) teamSet.add(s.subDivName.trim().toUpperCase()); });
+    Object.values(entriesObj).forEach(e => { if (e && e.school) teamSet.add(e.school.trim().toUpperCase()); });
+
+    const teamOptions = '<option value="">-- Select Sub-Division / Team --</option>' +
+      Array.from(teamSet).sort().map(t => `<option value="${t}">${t}</option>`).join('');
+
+    ['boys1Team', 'boys2Team', 'boys3Team', 'girls1Team', 'girls2Team', 'girls3Team'].forEach(id => {
+      document.getElementById(id).innerHTML = teamOptions;
+    });
+
+    // আগে সেভ করা রিলে ফলাফল লোড করা
+    existingRelayKeys = [];
+    Object.keys(entriesObj).forEach(k => {
+      const e = entriesObj[k];
+      if (!e) return;
+      const ev = (e.eventName || '').trim();
+      if (ev === 'Relay Race Boys' || ev === 'Relay Race Girls') {
+        existingRelayKeys.push(k);
+        const prefix = ev === 'Relay Race Boys' ? 'boys' : 'girls';
+        const rk = String(e.rank || '');
+        if (rk === '1' || rk === '2' || rk === '3') {
+          document.getElementById(prefix + rk + 'Team').value = (e.school || '').trim().toUpperCase();
+          document.getElementById(prefix + rk + 'Names').value = (e.name || '').trim();
+        }
+      }
+    });
+  } catch (err) {
+    alert("Error loading data: " + err.message);
+  }
+}
+
+document.getElementById('saveRelayBtn').onclick = async function() {
+  const bTeams = [document.getElementById('boys1Team').value, document.getElementById('boys2Team').value, document.getElementById('boys3Team').value].filter(Boolean);
+  const gTeams = [document.getElementById('girls1Team').value, document.getElementById('girls2Team').value, document.getElementById('girls3Team').value].filter(Boolean);
+
+  if (new Set(bTeams).size !== bTeams.length) return alert("⚠️ Boys Relay-তে একই দলকে একাধিক পজিশনে দেওয়া যাবে না!");
+  if (new Set(gTeams).size !== gTeams.length) return alert("⚠️ Girls Relay-তে একই দলকে একাধিক পজিশনে দেওয়া যাবে না!");
+
+  const btn = this;
+  btn.innerText = "⏳ Saving Relay Results...";
+  btn.disabled = true;
+
+  try {
+    // পুরনো রিলে এন্ট্রিগুলো মুছে নতুন করে পরিষ্কারভাবে সেভ করা
+    for (const oldKey of existingRelayKeys) {
+      await fetch(DB_URL + "/entries/" + adminData.sportsId + "/" + oldKey + ".json", { method: 'DELETE' });
+    }
+
+    const toSave = [
+      { sec: 'Boys', ev: 'Relay Race Boys', rk: '1', tm: document.getElementById('boys1Team').value, nm: document.getElementById('boys1Names').value },
+      { sec: 'Boys', ev: 'Relay Race Boys', rk: '2', tm: document.getElementById('boys2Team').value, nm: document.getElementById('boys2Names').value },
+      { sec: 'Boys', ev: 'Relay Race Boys', rk: '3', tm: document.getElementById('boys3Team').value, nm: document.getElementById('boys3Names').value },
+      { sec: 'Girls', ev: 'Relay Race Girls', rk: '1', tm: document.getElementById('girls1Team').value, nm: document.getElementById('girls1Names').value },
+      { sec: 'Girls', ev: 'Relay Race Girls', rk: '2', tm: document.getElementById('girls2Team').value, nm: document.getElementById('girls2Names').value },
+      { sec: 'Girls', ev: 'Relay Race Girls', rk: '3', tm: document.getElementById('girls3Team').value, nm: document.getElementById('girls3Names').value }
+    ];
+
+    for (const item of toSave) {
+      if (!item.tm) continue;
+      const payload = {
+        school: item.tm.trim().toUpperCase(),
+        originalSchool: item.tm.trim().toUpperCase(),
+        section: item.sec,
+        eventName: item.ev,
+        name: (item.nm.trim() || (item.tm + " RELAY TEAM")).toUpperCase(),
+        rank: item.rk
+      };
+      const r = await fetch(DB_URL + "/entries/" + adminData.sportsId + ".json", {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) throw new Error("টুর্নামেন্ট LOCK করা থাকতে পারে!");
+    }
+
+    alert("✅ Relay Results সফলভাবে সেভ হয়েছে এবং Overall Score Sheet-এ (8, 5, 3 পয়েন্ট) যুক্ত হয়ে গেছে!");
+    await initRelayPage();
+  } catch (err) {
+    alert("❌ Save Error: " + err.message);
+  } finally {
+    btn.innerText = "💾 Save Relay Results & Update Score Sheet";
+    btn.disabled = false;
+  }
+};
+
+initRelayPage();
+</script>
+</body>
+</html>
