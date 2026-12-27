@@ -95,8 +95,11 @@ select,input[type="text"]{width:100%;padding:9px;border:1.5px solid #e65100;bord
 
   <button type="button" id="saveRelayBtn" class="btn-save">💾 Save Relay Results &amp; Update Score Sheet</button>
 </div>
+
+<script src="firebase-config.js"></script>
+  
 <script>
-const DB_URL = "https://firebaseio.com";
+/*const DB_URL = "https://firebaseio.com";*/
 const adminData = JSON.parse(localStorage.getItem('lispoAdmin') || 'null');
 if (!adminData || !adminData.sportsId) window.location.href = 'index.html';
 
